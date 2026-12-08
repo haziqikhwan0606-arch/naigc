@@ -1679,7 +1679,7 @@ body.mq4-body,
         gtag('config', window.gaMeasurementId);
     </script>
         
-        <link rel="preload" as="style" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust87" /><link rel="preload" as="style" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust87" /><link rel="preload" as="style" href="./build/assets/base-1TS_FbK1.css?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/landing-v4-CgTD28v7.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/rolldown-runtime-aKtaBQYM.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/runtime-core.esm-bundler-CE0GsRnh.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/runtime-dom.esm-bundler-PTqzRU-W.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/preload-helper-B6JZccWF.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/locale-BHLa_1Ho.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/copy-BLElftI0.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/BookingSheet-5otsHkC-.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/publicApi-CduXlFWy.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/packages-CMmxrLYM.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/brandLook-31QvgI2K.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/quality-BEk81Qwz.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/model-DrggQNlr.js?v=bust87" /><link rel="stylesheet" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust87" /><link rel="stylesheet" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust87" /><link rel="stylesheet" href="./build/assets/base-1TS_FbK1.css?v=bust87" /><script type="module" src="./build/assets/landing-v4-CgTD28v7.js?v=bust87"></script><style>
+        <link rel="preload" as="style" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust95" /><link rel="preload" as="style" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust95" /><link rel="preload" as="style" href="./build/assets/base-1TS_FbK1.css?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/landing-v4-CgTD28v7.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/rolldown-runtime-aKtaBQYM.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/runtime-core.esm-bundler-CE0GsRnh.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/runtime-dom.esm-bundler-PTqzRU-W.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/preload-helper-B6JZccWF.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/locale-BHLa_1Ho.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/copy-BLElftI0.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/BookingSheet-5otsHkC-.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/publicApi-CduXlFWy.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/packages-CMmxrLYM.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/brandLook-31QvgI2K.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/quality-BEk81Qwz.js?v=bust95" /><link rel="modulepreload" as="script" href="./build/assets/model-DrggQNlr.js?v=bust95" /><link rel="stylesheet" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust95" /><link rel="stylesheet" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust95" /><link rel="stylesheet" href="./build/assets/base-1TS_FbK1.css?v=bust95" /><script type="module" src="./build/assets/landing-v4-CgTD28v7.js?v=bust95"></script><style>
 #games,
 #opties,
 #pakketten,
@@ -2478,35 +2478,58 @@ body.mq4-body,
 
   if (!heroEl || !video) return;
 
-  // Idle hover loop start point in intro_naigc.mp4 (~62% = 8.27s)
-  const IDLE_LOOP_START = 8.27;
+  // At ~62% (8.27s), mascot settles into hover -> reveal 8 pillars & crossfade to live 3D cursor-tracking mascot
+  const REVEAL_TIME = 8.27;
   let pillarsRevealed = false;
   let introStarted = false;
+  let crossfadedTo3D = false;
 
   let isReturning = false;
   try {
     isReturning = sessionStorage.getItem('naigc_return_to_stage') === 'true';
   } catch (e) {}
 
-  function revealPillars() {
+  function ensureScrolledToMascotStage() {
+    document.documentElement.classList.remove('mq4-lock');
+    let attempts = 0;
+    const timer = setInterval(() => {
+      attempts++;
+      window.scrollTo(0, 5120);
+      if (window.__naigcUpdateStage) window.__naigcUpdateStage();
+      if (window.scrollY >= 4250 || attempts > 30) {
+        clearInterval(timer);
+      }
+    }, 50);
+  }
+
+  function revealPillarsAndCrossfadeTo3D() {
     if (pillarsRevealed) return;
     pillarsRevealed = true;
     window.__naigcIntroDone = true;
-    window.scrollTo(0, 5120);
-    if (window.__naigcUpdateStage) window.__naigcUpdateStage();
+    ensureScrolledToMascotStage();
+
+    if (!crossfadedTo3D) {
+      crossfadedTo3D = true;
+      heroEl.style.transition = 'opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1)';
+      heroEl.style.opacity = '0';
+      setTimeout(() => {
+        heroEl.style.visibility = 'hidden';
+        heroEl.style.display = 'none';
+        try { video.pause(); } catch (e) {}
+      }, 950);
+    }
   }
 
-  function startVideo(fromTime) {
+  function startVideo() {
     if (introStarted) return;
     introStarted = true;
-    window.scrollTo(0, 5120);
-    if (window.__naigcUpdateStage) window.__naigcUpdateStage();
+    ensureScrolledToMascotStage();
 
     const setAndPlay = () => {
-      try { video.currentTime = fromTime; } catch (e) {}
+      try { video.currentTime = 0; } catch (e) {}
       const p = video.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => { revealPillars(); });
+        p.catch(() => { revealPillarsAndCrossfadeTo3D(); });
       }
     };
 
@@ -2517,33 +2540,25 @@ body.mq4-body,
     }
   }
 
-  // Loop the last idle segment seamlessly & reveal 8 pillars at ~62%
+  // Reveal 8 pillars & crossfade to live 3D cursor-tracking mascot at ~8.27s
   video.addEventListener('timeupdate', () => {
     if (!video.duration || !Number.isFinite(video.duration)) return;
-
-    // At 62% (~8.27s), reveal the 8 pillars on left & right of the mascot
-    if (!pillarsRevealed && video.currentTime >= IDLE_LOOP_START) {
-      revealPillars();
-    }
-
-    // Seamlessly loop the idle part (8.27s -> end) so mascot stays idling
-    if (video.currentTime >= video.duration - 0.12) {
-      video.currentTime = IDLE_LOOP_START;
-      if (video.paused) video.play().catch(() => {});
+    if (!pillarsRevealed && video.currentTime >= REVEAL_TIME) {
+      revealPillarsAndCrossfadeTo3D();
     }
   });
 
-  video.addEventListener('ended', () => {
-    revealPillars();
-    video.currentTime = IDLE_LOOP_START;
-    video.play().catch(() => {});
-  });
+  video.addEventListener('ended', revealPillarsAndCrossfadeTo3D);
+  video.addEventListener('error', revealPillarsAndCrossfadeTo3D);
 
-  // If returning from a pillar page, jump straight into the idle loop & show 8 pillars
+  // If returning from a pillar page, skip intro video and show live 3D mascot + 8 pillars directly
   if (isReturning) {
     window.__naigcIntroDone = true;
     pillarsRevealed = true;
-    startVideo(IDLE_LOOP_START);
+    crossfadedTo3D = true;
+    heroEl.style.display = 'none';
+    heroEl.style.opacity = '0';
+    heroEl.style.visibility = 'hidden';
     return;
   }
 
@@ -2559,13 +2574,13 @@ body.mq4-body,
 
     if (loaderGone && hasPillars) {
       clearInterval(loaderCheckTimer);
-      startVideo(0);
+      startVideo();
     }
   }, 100);
 
   setTimeout(() => {
     clearInterval(loaderCheckTimer);
-    if (!introStarted) startVideo(0);
+    if (!introStarted) startVideo();
   }, 12000);
 })();
 </script>
