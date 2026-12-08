@@ -421,18 +421,19 @@ body.mq4-body,
 
 /* 8 Pillars Overall Grid Container */
 .naigc-pillars-container {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
   display: grid;
   grid-template-columns: minmax(380px, 490px) minmax(240px, 1fr) minmax(380px, 490px);
   width: 100%;
   max-width: 1640px;
   height: calc(100vh - 100px);
   max-height: 870px;
-  margin: 0 auto;
   align-items: center;
   box-sizing: border-box;
   padding: 0 1.5rem;
-  z-index: 12;
-  position: relative;
+  z-index: 20 !important;
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   /* Hidden strictly until scroll enters 8-pillars ecosystem stage */
   opacity: 0 !important;
@@ -2256,7 +2257,8 @@ body.mq4-body,
       stageWasActive = isStage;
       if (isStage) {
         cachedPillars.classList.add('is-stage-active');
-        cachedAtmo.classList.add('is-active');
+        // Keep bright video background unobscured (no dark atmosphere overlay)
+        cachedAtmo.classList.remove('is-active');
       } else {
         cachedPillars.classList.remove('is-stage-active');
         cachedAtmo.classList.remove('is-active');
@@ -2268,11 +2270,15 @@ body.mq4-body,
   let ecoObserver = null;
   function mountEcosystem() {
     ensureLayers();
-    const introBody = document.querySelector('.mq4-intro__body');
-    if (introBody && !document.getElementById('naigc-pillars')) {
-      introBody.innerHTML = pillarsMarkup;
-      cachedPillars = document.getElementById('naigc-pillars');
-      updateStage();
+    if (!document.getElementById('naigc-pillars')) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = pillarsMarkup;
+      const pillarsEl = wrap.firstElementChild;
+      if (pillarsEl) {
+        document.body.appendChild(pillarsEl);
+        cachedPillars = pillarsEl;
+        updateStage();
+      }
     }
   }
 
@@ -2356,12 +2362,6 @@ body.mq4-body,
 
     if (isReturning || window.scrollY >= 4250) {
       window.__naigcIntroDone = true;
-      const heroIntro = document.getElementById('naigc-hero-scrolltide');
-      if (heroIntro) {
-        heroIntro.style.display = 'none';
-        heroIntro.style.opacity = '0';
-        heroIntro.style.visibility = 'hidden';
-      }
       const loader = document.getElementById('mq4-loader');
       if (loader) {
         loader.style.display = 'none';
@@ -2447,7 +2447,7 @@ body.mq4-body,
 </script>
 
 <!-- ==========================================================================
-     AUTO-PLAYING HERO VIDEO INTRO (intro_naigc.mp4 -> IDLE MASCOT -> 8 PILLARS)
+     AUTO-PLAYING HERO VIDEO INTRO (intro_naigc.mp4 -> IDLE LOOP + 8 PILLARS)
      ========================================================================== -->
 <div id="naigc-hero-scrolltide" class="naigc-hero-scrolltide" aria-label="NAIGC Hero Intro">
   <video
@@ -2458,8 +2458,6 @@ body.mq4-body,
     playsinline
     preload="auto"
   ></video>
-  <div class="naigc-hero-vignette" aria-hidden="true"></div>
-  <div class="naigc-hero-grid-overlay" aria-hidden="true"></div>
 
   <!-- Top-Left Brand & Telemetry -->
   <div class="naigc-hero-topbar">
@@ -2467,29 +2465,9 @@ body.mq4-body,
       <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" class="naigc-hero-logo" />
       <div class="naigc-hero-brand-meta">
         <span class="naigc-hero-brand-name">NAIGC</span>
-        <span class="naigc-hero-brand-coords">3°09'N 101°42'E &bull; SYSTEM INITIALIZATION</span>
+        <span class="naigc-hero-brand-coords">3°09'N 101°42'E &bull; NATIONAL AI GENERATION CENTRE</span>
       </div>
     </div>
-  </div>
-
-  <!-- Bottom Controls & Playback Telemetry -->
-  <div class="naigc-hero-bottom" style="justify-content: space-between;">
-    <div class="naigc-hero-progress-wrap">
-      <div class="naigc-hero-progress-meta">
-        <span>INTRO SEQUENCE</span>
-        <span id="naigc-hero-pct">00%</span>
-      </div>
-      <div class="naigc-hero-progress-bar">
-        <div class="naigc-hero-progress-fill" id="naigc-hero-progress-fill"></div>
-      </div>
-    </div>
-
-    <button type="button" class="naigc-hero-skip-btn" id="naigc-hero-skip-btn" style="position: static;">
-      <span>SKIP INTRO</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
   </div>
 </div>
 
@@ -2497,100 +2475,81 @@ body.mq4-body,
 (function() {
   const heroEl = document.getElementById('naigc-hero-scrolltide');
   const video = document.getElementById('naigc-hero-video');
-  const progressFill = document.getElementById('naigc-hero-progress-fill');
-  const pctEl = document.getElementById('naigc-hero-pct');
-  const skipBtn = document.getElementById('naigc-hero-skip-btn');
 
   if (!heroEl || !video) return;
+
+  // Idle hover loop start point in intro_naigc.mp4 (~62% = 8.27s)
+  const IDLE_LOOP_START = 8.27;
+  let pillarsRevealed = false;
+  let introStarted = false;
 
   let isReturning = false;
   try {
     isReturning = sessionStorage.getItem('naigc_return_to_stage') === 'true';
   } catch (e) {}
 
-  // If returning from a pillar page, skip intro video and show idle mascot + 8 pillars directly
-  if (isReturning) {
+  function revealPillars() {
+    if (pillarsRevealed) return;
+    pillarsRevealed = true;
     window.__naigcIntroDone = true;
-    heroEl.style.display = 'none';
-    heroEl.style.opacity = '0';
-    heroEl.style.visibility = 'hidden';
-    return;
-  }
-
-  window.__naigcIntroDone = false;
-  let introStarted = false;
-  let introFinished = false;
-  let stagePositioned = false;
-
-  function positionMascotStageBehindIntro() {
-    if (stagePositioned) return;
-    stagePositioned = true;
-    // Scroll underlying 3D stage to 5120 so the mascot is centered on the Quantum Emitter pad
     window.scrollTo(0, 5120);
     if (window.__naigcUpdateStage) window.__naigcUpdateStage();
   }
 
-  function finishIntroAndRevealMascot() {
-    if (introFinished) return;
-    introFinished = true;
-
-    positionMascotStageBehindIntro();
-
-    // 1. Fade out intro video to reveal the looping idle 3D mascot
-    heroEl.style.transition = 'opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
-    heroEl.style.opacity = '0';
-    if (skipBtn) skipBtn.style.pointerEvents = 'none';
-
-    // 2. Right after mascot is revealed, bring in the 8 pillars on left & right
-    setTimeout(() => {
-      window.__naigcIntroDone = true;
-      window.scrollTo(0, 5120);
-      if (window.__naigcUpdateStage) window.__naigcUpdateStage();
-    }, 450);
-
-    // 3. Remove video overlay from interaction once fade completes
-    setTimeout(() => {
-      heroEl.style.visibility = 'hidden';
-      heroEl.style.display = 'none';
-      try { video.pause(); } catch (e) {}
-    }, 900);
-  }
-
-  function startIntroPlayback() {
-    if (introStarted || introFinished) return;
+  function startVideo(fromTime) {
+    if (introStarted) return;
     introStarted = true;
-    positionMascotStageBehindIntro();
-    video.currentTime = 0;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Fallback if browser blocks autoplay: reveal mascot & pillars cleanly
-        finishIntroAndRevealMascot();
-      });
+    window.scrollTo(0, 5120);
+    if (window.__naigcUpdateStage) window.__naigcUpdateStage();
+
+    const setAndPlay = () => {
+      try { video.currentTime = fromTime; } catch (e) {}
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => { revealPillars(); });
+      }
+    };
+
+    if (video.readyState >= 1) {
+      setAndPlay();
+    } else {
+      video.addEventListener('loadedmetadata', setAndPlay, { once: true });
     }
   }
 
-  // Update intro playback progress bar
+  // Loop the last idle segment seamlessly & reveal 8 pillars at ~62%
   video.addEventListener('timeupdate', () => {
-    if (introFinished || !video.duration) return;
-    const p = Math.min(1, Math.max(0, video.currentTime / video.duration));
-    const pct = Math.round(p * 100);
-    if (progressFill) progressFill.style.transform = `scaleX(${p})`;
-    if (pctEl) pctEl.textContent = (pct < 10 ? '0' : '') + pct + '%';
+    if (!video.duration || !Number.isFinite(video.duration)) return;
+
+    // At 62% (~8.27s), reveal the 8 pillars on left & right of the mascot
+    if (!pillarsRevealed && video.currentTime >= IDLE_LOOP_START) {
+      revealPillars();
+    }
+
+    // Seamlessly loop the idle part (8.27s -> end) so mascot stays idling
+    if (video.currentTime >= video.duration - 0.12) {
+      video.currentTime = IDLE_LOOP_START;
+      if (video.paused) video.play().catch(() => {});
+    }
   });
 
-  video.addEventListener('ended', finishIntroAndRevealMascot);
-  video.addEventListener('error', finishIntroAndRevealMascot);
+  video.addEventListener('ended', () => {
+    revealPillars();
+    video.currentTime = IDLE_LOOP_START;
+    video.play().catch(() => {});
+  });
 
-  if (skipBtn) {
-    skipBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      finishIntroAndRevealMascot();
-    });
+  // If returning from a pillar page, jump straight into the idle loop & show 8 pillars
+  if (isReturning) {
+    window.__naigcIntroDone = true;
+    pillarsRevealed = true;
+    startVideo(IDLE_LOOP_START);
+    return;
   }
 
-  // Wait until #mq4-loader finishes opening/removing and 3D stage is mounted, then play intro_naigc.mp4
+  window.__naigcIntroDone = false;
+
+  // Wait until #mq4-loader finishes, then automatically play intro_naigc.mp4 from 0s
   const loaderCheckTimer = setInterval(() => {
     const loader = document.getElementById('mq4-loader');
     const hasPillars = !!document.querySelector('a[data-pillar="1"]');
@@ -2600,14 +2559,13 @@ body.mq4-body,
 
     if (loaderGone && hasPillars) {
       clearInterval(loaderCheckTimer);
-      startIntroPlayback();
+      startVideo(0);
     }
   }, 100);
 
-  // Safety fallback in case loader takes longer than 12s
   setTimeout(() => {
     clearInterval(loaderCheckTimer);
-    if (!introStarted) startIntroPlayback();
+    if (!introStarted) startVideo(0);
   }, 12000);
 })();
 </script>
