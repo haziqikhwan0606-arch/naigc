@@ -421,16 +421,16 @@ function buildCurvedVisor(hm,neckNode){
   let wBox=new (hm.geometry.boundingBox.constructor)().setFromObject(hm);
   let wCenter=new x,wSize=new x;wBox.getCenter(wCenter);wBox.getSize(wSize);
   let pCenter=neckNode.worldToLocal(wCenter.clone());
-  let pFront=neckNode.worldToLocal(new x(wCenter.x,wCenter.y-wSize.y*.06,wBox.max.z));
-  let pRight=neckNode.worldToLocal(new x(wCenter.x+wSize.x*.37,wCenter.y,wCenter.z));
-  let pTop=neckNode.worldToLocal(new x(wCenter.x,wCenter.y+wSize.y*.23,wCenter.z));
+  let pFront=neckNode.worldToLocal(new x(wCenter.x,wCenter.y-wSize.y*.065,wBox.max.z));
+  let pRight=neckNode.worldToLocal(new x(wCenter.x+wSize.x*.465,wCenter.y,wCenter.z));
+  let pTop=neckNode.worldToLocal(new x(wCenter.x,wCenter.y+wSize.y*.295,wCenter.z));
   let rx=pRight.clone().sub(pCenter),ry=pTop.clone().sub(pCenter),rf=pFront.clone().sub(pCenter);
-  let segX=18,segY=12,pos=[],uvs=[],idx=[];
+  let segX=20,segY=14,pos=[],uvs=[],idx=[];
   for(let j0=0;j0<=segY;j0++){
     let v=j0/segY,ny=(v-.5)*2;
     for(let i0=0;i0<=segX;i0++){
       let u=i0/segX,nx=(u-.5)*2;
-      let depth=1.06-(nx*nx*.26+ny*ny*.20)*.32;
+      let depth=1.06-(nx*nx*.32+ny*ny*.26)*.36;
       let pt=pCenter.clone().addScaledVector(rx,nx).addScaledVector(ry,ny).addScaledVector(rf,depth);
       pos.push(pt.x,pt.y,pt.z);uvs.push(u,v);
     }
@@ -444,42 +444,43 @@ function buildCurvedVisor(hm,neckNode){
   let geo=new _BufGeo;geo.setAttribute("position",new _BufAttr(new Float32Array(pos),3));geo.setAttribute("uv",new _BufAttr(new Float32Array(uvs),2));geo.setIndex(idx);geo.computeVertexNormals();
   visorCanvas=document.createElement("canvas");visorCanvas.width=512;visorCanvas.height=256;
   visorTex=new _CanvasTex(visorCanvas);visorTex.needsUpdate=!0;
-  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:1.4,roughness:.08,metalness:.35,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:2});
+  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.95,roughness:.06,metalness:.15,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:2});
   let vm=new y(geo,mat);vm.name="NAIGC_Visor_Screen";vm.renderOrder=5;neckNode.add(vm);return vm;
 }
 function buildChestBadge(cm){
   let c=document.createElement("canvas");c.width=512;c.height=256;let ctx=c.getContext("2d");
-  let grd=ctx.createLinearGradient(0,0,0,256);grd.addColorStop(0,"#0d6efd");grd.addColorStop(1,"#052c65");
+  let grd=ctx.createLinearGradient(0,0,0,256);grd.addColorStop(0,"#0a58ca");grd.addColorStop(1,"#032354");
   ctx.fillStyle=grd;ctx.fillRect(0,0,512,256);
-  ctx.fillStyle="#ffffff";ctx.font="900 108px 'Plus Jakarta Sans',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.shadowColor="rgba(0,225,255,0.85)";ctx.shadowBlur=18;ctx.fillText("NAIGC",256,128);
+  ctx.fillStyle="#ffffff";ctx.font="900 104px 'Plus Jakarta Sans',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.shadowColor="rgba(0,225,255,0.65)";ctx.shadowBlur=12;ctx.fillText("NAIGC",256,128);
   let tex=new _CanvasTex(c);tex.flipY=!1;tex.needsUpdate=!0;
-  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:.65,roughness:.25,metalness:.4});
+  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:.22,roughness:.28,metalness:.3});
 }
 function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   if(!visorCanvas||!visorTex)return;
   let ctx=visorCanvas.getContext("2d"),w=512,h=256;
   ctx.clearRect(0,0,w,h);
   ctx.save();
-  ctx.beginPath();ctx.roundRect(14,14,w-28,h-28,96);ctx.clip();
-  let bg=ctx.createRadialGradient(w/2,h/2,20,w/2,h/2,260);
-  bg.addColorStop(0,"#071128");bg.addColorStop(1,"#02050d");
+  ctx.beginPath();ctx.roundRect(4,4,w-8,h-8,118);ctx.clip();
+  let bg=ctx.createRadialGradient(w/2,h/2,18,w/2,h/2,265);
+  bg.addColorStop(0,"#061229");bg.addColorStop(1,"#02040a");
   ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   let blinkCycle=tMs%3800,blinkScale=blinkCycle<150?Math.max(0.08,1-Math.sin((blinkCycle/150)*Math.PI)*0.92):1;
-  let ox=eyeShiftX*26,oy=eyeShiftY*14;
-  ctx.shadowColor="#00f0ff";ctx.shadowBlur=28;ctx.fillStyle="#5ceeff";
-  [-82,82].forEach(dx=>{
-    ctx.save();ctx.translate(w/2+dx+ox,h/2-26+oy);ctx.scale(1,blinkScale);
-    ctx.beginPath();ctx.ellipse(0,0,28,32,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  let ox=eyeShiftX*24,oy=eyeShiftY*12;
+  ctx.shadowColor="#00e5ff";ctx.shadowBlur=22;ctx.fillStyle="#5ceeff";
+  [-74,74].forEach(dx=>{
+    ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);ctx.scale(1,blinkScale);
+    ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,Math.PI*2);ctx.fill();ctx.restore();
   });
   ctx.beginPath();ctx.strokeStyle="#5ceeff";ctx.lineWidth=18;ctx.lineCap="round";
-  ctx.arc(w/2+ox,h/2+14+oy,68,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
+  ctx.arc(w/2+ox,h/2+12+oy,62,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
   ctx.restore();
   visorTex.needsUpdate=!0;
 }
 let pendingVisorHelmet=null;
 body.traverse(e=>{
   if(e.isMesh){
+    if(/^pCube1[78]/i.test(e.name)){e.visible=!1;return}
     e.castShadow=!0,e.receiveShadow=!0;
     if(/^Helmet/i.test(e.name)&&!pendingVisorHelmet){pendingVisorHelmet=e}
     else if(e.name==="Suit_Chest_Logo"){buildChestBadge(e)}
