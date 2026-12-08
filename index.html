@@ -1678,7 +1678,7 @@ body.mq4-body,
         gtag('config', window.gaMeasurementId);
     </script>
         
-        <link rel="preload" as="style" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust82" /><link rel="preload" as="style" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust82" /><link rel="preload" as="style" href="./build/assets/base-1TS_FbK1.css?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/landing-v4-CgTD28v7.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/rolldown-runtime-aKtaBQYM.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/runtime-core.esm-bundler-CE0GsRnh.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/runtime-dom.esm-bundler-PTqzRU-W.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/preload-helper-B6JZccWF.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/locale-BHLa_1Ho.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/copy-BLElftI0.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/BookingSheet-5otsHkC-.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/publicApi-CduXlFWy.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/packages-CMmxrLYM.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/brandLook-31QvgI2K.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/quality-BEk81Qwz.js?v=bust82" /><link rel="modulepreload" as="script" href="./build/assets/model-DrggQNlr.js?v=bust82" /><link rel="stylesheet" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust82" /><link rel="stylesheet" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust82" /><link rel="stylesheet" href="./build/assets/base-1TS_FbK1.css?v=bust82" /><script type="module" src="./build/assets/landing-v4-CgTD28v7.js?v=bust82"></script><style>
+        <link rel="preload" as="style" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust87" /><link rel="preload" as="style" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust87" /><link rel="preload" as="style" href="./build/assets/base-1TS_FbK1.css?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/landing-v4-CgTD28v7.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/rolldown-runtime-aKtaBQYM.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/runtime-core.esm-bundler-CE0GsRnh.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/runtime-dom.esm-bundler-PTqzRU-W.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/preload-helper-B6JZccWF.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/locale-BHLa_1Ho.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/copy-BLElftI0.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/BookingSheet-5otsHkC-.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/publicApi-CduXlFWy.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/packages-CMmxrLYM.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/brandLook-31QvgI2K.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/quality-BEk81Qwz.js?v=bust87" /><link rel="modulepreload" as="script" href="./build/assets/model-DrggQNlr.js?v=bust87" /><link rel="stylesheet" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust87" /><link rel="stylesheet" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust87" /><link rel="stylesheet" href="./build/assets/base-1TS_FbK1.css?v=bust87" /><script type="module" src="./build/assets/landing-v4-CgTD28v7.js?v=bust87"></script><style>
 #games,
 #opties,
 #pakketten,
@@ -2250,7 +2250,8 @@ body.mq4-body,
     if (!cachedAtmo) cachedAtmo = document.getElementById('naigc-stage-atmosphere');
     if (!cachedPillars || !cachedAtmo) return;
 
-    const isStage = window.scrollY >= 4250;
+    const introDone = window.__naigcIntroDone === true;
+    const isStage = introDone && window.scrollY >= 4250;
     if (isStage !== stageWasActive) {
       stageWasActive = isStage;
       if (isStage) {
@@ -2262,6 +2263,7 @@ body.mq4-body,
       }
     }
   }
+  window.__naigcUpdateStage = updateStage;
 
   let ecoObserver = null;
   function mountEcosystem() {
@@ -2353,6 +2355,13 @@ body.mq4-body,
     } catch(e) {}
 
     if (isReturning || window.scrollY >= 4250) {
+      window.__naigcIntroDone = true;
+      const heroIntro = document.getElementById('naigc-hero-scrolltide');
+      if (heroIntro) {
+        heroIntro.style.display = 'none';
+        heroIntro.style.opacity = '0';
+        heroIntro.style.visibility = 'hidden';
+      }
       const loader = document.getElementById('mq4-loader');
       if (loader) {
         loader.style.display = 'none';
@@ -2434,6 +2443,172 @@ body.mq4-body,
       window.location.href = `${href}?from=${isLeft ? 'left' : 'right'}`;
     }, 360);
   });
+})();
+</script>
+
+<!-- ==========================================================================
+     AUTO-PLAYING HERO VIDEO INTRO (intro_naigc.mp4 -> IDLE MASCOT -> 8 PILLARS)
+     ========================================================================== -->
+<div id="naigc-hero-scrolltide" class="naigc-hero-scrolltide" aria-label="NAIGC Hero Intro">
+  <video
+    id="naigc-hero-video"
+    class="naigc-hero-video"
+    src="./intro_naigc.mp4"
+    muted
+    playsinline
+    preload="auto"
+  ></video>
+  <div class="naigc-hero-vignette" aria-hidden="true"></div>
+  <div class="naigc-hero-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Top-Left Brand & Telemetry -->
+  <div class="naigc-hero-topbar">
+    <div class="naigc-hero-brand">
+      <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" class="naigc-hero-logo" />
+      <div class="naigc-hero-brand-meta">
+        <span class="naigc-hero-brand-name">NAIGC</span>
+        <span class="naigc-hero-brand-coords">3°09'N 101°42'E &bull; SYSTEM INITIALIZATION</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Controls & Playback Telemetry -->
+  <div class="naigc-hero-bottom" style="justify-content: space-between;">
+    <div class="naigc-hero-progress-wrap">
+      <div class="naigc-hero-progress-meta">
+        <span>INTRO SEQUENCE</span>
+        <span id="naigc-hero-pct">00%</span>
+      </div>
+      <div class="naigc-hero-progress-bar">
+        <div class="naigc-hero-progress-fill" id="naigc-hero-progress-fill"></div>
+      </div>
+    </div>
+
+    <button type="button" class="naigc-hero-skip-btn" id="naigc-hero-skip-btn" style="position: static;">
+      <span>SKIP INTRO</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const heroEl = document.getElementById('naigc-hero-scrolltide');
+  const video = document.getElementById('naigc-hero-video');
+  const progressFill = document.getElementById('naigc-hero-progress-fill');
+  const pctEl = document.getElementById('naigc-hero-pct');
+  const skipBtn = document.getElementById('naigc-hero-skip-btn');
+
+  if (!heroEl || !video) return;
+
+  let isReturning = false;
+  try {
+    isReturning = sessionStorage.getItem('naigc_return_to_stage') === 'true';
+  } catch (e) {}
+
+  // If returning from a pillar page, skip intro video and show idle mascot + 8 pillars directly
+  if (isReturning) {
+    window.__naigcIntroDone = true;
+    heroEl.style.display = 'none';
+    heroEl.style.opacity = '0';
+    heroEl.style.visibility = 'hidden';
+    return;
+  }
+
+  window.__naigcIntroDone = false;
+  let introStarted = false;
+  let introFinished = false;
+  let stagePositioned = false;
+
+  function positionMascotStageBehindIntro() {
+    if (stagePositioned) return;
+    stagePositioned = true;
+    // Scroll underlying 3D stage to 5120 so the mascot is centered on the Quantum Emitter pad
+    window.scrollTo(0, 5120);
+    if (window.__naigcUpdateStage) window.__naigcUpdateStage();
+  }
+
+  function finishIntroAndRevealMascot() {
+    if (introFinished) return;
+    introFinished = true;
+
+    positionMascotStageBehindIntro();
+
+    // 1. Fade out intro video to reveal the looping idle 3D mascot
+    heroEl.style.transition = 'opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+    heroEl.style.opacity = '0';
+    if (skipBtn) skipBtn.style.pointerEvents = 'none';
+
+    // 2. Right after mascot is revealed, bring in the 8 pillars on left & right
+    setTimeout(() => {
+      window.__naigcIntroDone = true;
+      window.scrollTo(0, 5120);
+      if (window.__naigcUpdateStage) window.__naigcUpdateStage();
+    }, 450);
+
+    // 3. Remove video overlay from interaction once fade completes
+    setTimeout(() => {
+      heroEl.style.visibility = 'hidden';
+      heroEl.style.display = 'none';
+      try { video.pause(); } catch (e) {}
+    }, 900);
+  }
+
+  function startIntroPlayback() {
+    if (introStarted || introFinished) return;
+    introStarted = true;
+    positionMascotStageBehindIntro();
+    video.currentTime = 0;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Fallback if browser blocks autoplay: reveal mascot & pillars cleanly
+        finishIntroAndRevealMascot();
+      });
+    }
+  }
+
+  // Update intro playback progress bar
+  video.addEventListener('timeupdate', () => {
+    if (introFinished || !video.duration) return;
+    const p = Math.min(1, Math.max(0, video.currentTime / video.duration));
+    const pct = Math.round(p * 100);
+    if (progressFill) progressFill.style.transform = `scaleX(${p})`;
+    if (pctEl) pctEl.textContent = (pct < 10 ? '0' : '') + pct + '%';
+  });
+
+  video.addEventListener('ended', finishIntroAndRevealMascot);
+  video.addEventListener('error', finishIntroAndRevealMascot);
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      finishIntroAndRevealMascot();
+    });
+  }
+
+  // Wait until #mq4-loader finishes opening/removing and 3D stage is mounted, then play intro_naigc.mp4
+  const loaderCheckTimer = setInterval(() => {
+    const loader = document.getElementById('mq4-loader');
+    const hasPillars = !!document.querySelector('a[data-pillar="1"]');
+    const loaderGone = !loader ||
+      window.getComputedStyle(loader).display === 'none' ||
+      window.getComputedStyle(loader).opacity === '0';
+
+    if (loaderGone && hasPillars) {
+      clearInterval(loaderCheckTimer);
+      startIntroPlayback();
+    }
+  }, 100);
+
+  // Safety fallback in case loader takes longer than 12s
+  setTimeout(() => {
+    clearInterval(loaderCheckTimer);
+    if (!introStarted) startIntroPlayback();
+  }, 12000);
 })();
 </script>
 
@@ -2582,6 +2757,401 @@ body.mq4-body,
   transform: perspective(1000px) translate3d(-30px, 0, 20px) rotateY(4deg);
   opacity: 0.6;
   transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   SCROLLTIDE EAGLE-STYLE HERO VIDEO INTRO (GPU-ACCELERATED)
+   ========================================================================== */
+.naigc-hero-scrolltide {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 8;
+  overflow: hidden;
+  background: #020612;
+  pointer-events: none;
+  will-change: opacity;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+.naigc-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.naigc-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(2, 6, 18, 0.72) 0%, rgba(2, 6, 18, 0.15) 28%, rgba(2, 6, 18, 0.25) 68%, rgba(2, 6, 18, 0.88) 100%),
+    radial-gradient(circle at 50% 50%, transparent 35%, rgba(2, 6, 18, 0.65) 100%);
+  pointer-events: none;
+}
+
+.naigc-hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* Top-Left Brand Badge */
+.naigc-hero-topbar {
+  position: absolute;
+  top: clamp(1.25rem, 3vh, 2.25rem);
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+}
+
+.naigc-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.naigc-hero-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.6));
+}
+
+.naigc-hero-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.naigc-hero-brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: #FFFFFF;
+}
+
+.naigc-hero-brand-coords {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: rgba(0, 217, 255, 0.85);
+}
+
+/* Right Vertical Scroll Progress Rail */
+.naigc-hero-rail {
+  position: absolute;
+  right: clamp(1.2rem, 3vw, 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Mono', monospace;
+}
+
+.naigc-hero-rail-pct {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #00D9FF;
+}
+
+.naigc-hero-rail-track {
+  width: 2px;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.naigc-hero-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #00D9FF 0%, #E5B869 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.naigc-hero-rail-time {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Scroll-Driven Editorial Story Beats */
+.naigc-hero-beats {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.naigc-hero-beat {
+  position: absolute;
+  max-width: min(680px, 84vw);
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.naigc-hero-beat.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.naigc-hero-beat.is-center {
+  left: 50%;
+  bottom: clamp(5.5rem, 13vh, 8rem);
+  transform: translate3d(-50%, 24px, 0);
+  text-align: center;
+  width: min(820px, 88vw);
+  max-width: 88vw;
+}
+
+.naigc-hero-beat.is-center.is-active {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.naigc-hero-beat.is-left {
+  left: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: clamp(5.5rem, 13vh, 8.5rem);
+  max-width: min(440px, 34vw);
+  text-align: left;
+}
+
+.naigc-hero-beat.is-right {
+  right: clamp(4.2rem, 6.5vw, 6rem);
+  bottom: clamp(5.5rem, 13vh, 8.5rem);
+  max-width: min(440px, 34vw);
+  text-align: right;
+}
+
+.naigc-beat-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #00D9FF;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+  text-shadow: 0 0 14px rgba(0, 217, 255, 0.5);
+}
+
+.naigc-beat-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.95rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 0.9rem 0;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+}
+
+.naigc-beat-title--compact {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: 0.14em;
+}
+
+.naigc-beat-accent {
+  background: linear-gradient(90deg, #FFFFFF 0%, #00D9FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.naigc-beat-gold {
+  background: linear-gradient(90deg, #FFFFFF 0%, #E5B869 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.naigc-beat-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  line-height: 1.55;
+  color: rgba(226, 238, 250, 0.85);
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Bottom Controls */
+.naigc-hero-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.4rem, 3.5vh, 2.4rem);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+
+.naigc-hero-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  transition: opacity 0.35s ease;
+}
+
+.naigc-cue-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.naigc-cue-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, #00D9FF 0%, transparent 100%);
+  animation: naigcCuePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes naigcCuePulse {
+  0%, 100% { transform: scaleY(0.65); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.naigc-hero-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(260px, 52vw);
+  pointer-events: none;
+}
+
+.naigc-hero-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(0, 217, 255, 0.85);
+}
+
+.naigc-hero-progress-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.naigc-hero-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #00D9FF 0%, #E5B869 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.naigc-hero-skip-btn {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(6, 20, 44, 0.72);
+  border: 1px solid rgba(0, 217, 255, 0.45);
+  color: #00D9FF;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.naigc-hero-skip-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.naigc-hero-skip-btn:hover {
+  background: #00D9FF;
+  color: #020612;
+  box-shadow: 0 0 24px rgba(0, 217, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .naigc-hero-rail {
+    right: 0.85rem;
+  }
+  .naigc-hero-beat.is-left,
+  .naigc-hero-beat.is-right {
+    left: 1.25rem;
+    right: 2.8rem;
+    text-align: left;
+    bottom: 5.5rem;
+  }
+  .naigc-hero-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(260px, 52vw);
+  pointer-events: none;
+}
+
+.naigc-hero-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(0, 217, 255, 0.85);
+}
+
+.naigc-hero-progress-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.naigc-hero-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #00D9FF 0%, #E5B869 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.naigc-hero-skip-btn {
+    display: none;
+  }
 }
 </style>
 
