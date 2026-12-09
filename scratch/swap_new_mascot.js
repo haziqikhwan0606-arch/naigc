@@ -34,7 +34,7 @@ if (sIdx === -1 || eIdx === -1) {
   throw new Error(`Could not find armature block markers: sIdx=${sIdx}, eIdx=${eIdx}`);
 }
 
-const newArmatureBlock = `let root=new Te;root.name="NAIGC_Mascot_Root";let body=we.scene;body.rotation.y=0;body.position.set(0,0,0);let rigJoints={},leftShoulder=null,rightShoulder=null,leftElbow=null,rightElbow=null,lowerNeck=null,upperNeck=null,visorMesh=null,visorCanvas=null,visorTex=null;
+const newArmatureBlock = `let root=new Te;root.name="NAIGC_Mascot_Root";let body=we.scene;body.rotation.y=0;body.position.set(0,0,0);let rigJoints={},leftShoulder=null,rightShoulder=null,leftElbow=null,rightElbow=null,lowerNeck=null,upperNeck=null,headJoint=null,helmetGroup=null,headGroupItem=null,visorMesh=null,visorCanvas=null,visorTex=null;
 function buildCurvedVisor(hm,neckNode){
   body.updateMatrixWorld(true);
   hm.geometry.computeBoundingBox();
@@ -171,10 +171,12 @@ body.traverse(e=>{
       if(/^Helmet/i.test(sn)&&!pendingVisorHelmet){pendingVisorHelmet=e}
     }
   }
+  if(!e.isMesh&&sn==="Helmet"&&!helmetGroup){helmetGroup=e}
   if(sn&&/Joint/i.test(sn)){
     let hasChildElbow=e.children?.some(c=>/Elbow_Joint/i.test(c.name));
     if(sn==="Upper_Neck_Joint"){upperNeck={node:e,q:e.quaternion.clone()}}
     else if(sn==="Lower_Neck_Joint"){lowerNeck={node:e,q:e.quaternion.clone()}}
+    else if(sn==="Head_Joint"){headJoint=e}
     else if(/^Left_Elbow_Joint/i.test(sn)){if(hasChildElbow){leftShoulder={node:e,q:e.quaternion.clone()}}else{leftElbow={node:e,q:e.quaternion.clone()}}}
     else if(/^Right_Elbow_Joint/i.test(sn)){if(hasChildElbow){rightShoulder={node:e,q:e.quaternion.clone()}}else{rightElbow={node:e,q:e.quaternion.clone()}}}
     else if(!rigJoints[sn]){rigJoints[sn]={node:e,rx:e.rotation.x,ry:e.rotation.y,rz:e.rotation.z}}
@@ -183,6 +185,16 @@ body.traverse(e=>{
 toRemove.forEach(n=>n.parent&&n.parent.remove(n));
 if(pendingVisorHelmet&&upperNeck){visorMesh=buildCurvedVisor(pendingVisorHelmet,upperNeck.node)}
 drawVisorFace(0,0,0);
+if(upperNeck){
+  body.updateMatrixWorld(!0);
+  let hg=new Te;hg.name="NAIGC_Head_Helmet_Group";
+  upperNeck.node.add(hg);
+  if(helmetGroup)hg.attach(helmetGroup);
+  else if(pendingVisorHelmet)hg.attach(pendingVisorHelmet);
+  if(headJoint)hg.attach(headJoint);
+  if(visorMesh)hg.attach(visorMesh);
+  headGroupItem={node:hg,q:hg.quaternion.clone()};
+}
 if(pendingVisorHelmet){
   body.updateMatrixWorld(!0);
   pendingVisorHelmet.geometry.computeBoundingBox();
@@ -204,7 +216,7 @@ function rotateWorld(item,axis,angle){
   }
 }
 let worldZAxis=new x(0,0,1),worldXAxis=new x(1,0,0),worldYAxis=new x(0,1,0),helmet=upperNeck?upperNeck.node:null,targetHeadYaw=0,targetHeadPitch=0,targetHeadRoll=0,curHeadYaw=0,curHeadPitch=0,curHeadRoll=0;
-if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.28,Math.min(0.28,nx*0.26)),targetHeadPitch=Math.max(-0.10,Math.min(0.10,-ny*0.095)),targetHeadRoll=-nx*0.03},{passive:!0})}`;
+if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.30,Math.min(0.30,nx*0.28)),targetHeadPitch=Math.max(-0.14,Math.min(0.14,ny*0.13)),targetHeadRoll=-nx*0.03},{passive:!0})}`;
 
 engineCode = engineCode.substring(0, sIdx) + newArmatureBlock + engineCode.substring(eIdx);
 console.log('Replaced armature block cleanly');
@@ -216,7 +228,20 @@ engineCode = engineCode.replace(oldScreenGlass, newScreenGlass);
 
 // Replace per-frame update with hovering idle + Upper_Neck_Joint 3D head tracking + blinking OLED visor face
 const oldHeadUpdate = 'helmet&&(()=>{let e=Boolean(q>.25),t=e?targetHeadYaw:0,a=e?targetHeadPitch:0,o=e?targetHeadRoll:0,s=Math.min(1,Math.max(.01,(i||.016)*7.5));curHeadYaw+=(t-curHeadYaw)*s,curHeadPitch+=(a-curHeadPitch)*s,curHeadRoll+=(o-curHeadRoll)*s,helmet.rotation.y=curHeadYaw,helmet.rotation.x=curHeadPitch,helmet.rotation.z=curHeadRoll})()';
-const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,s=Math.min(1,Math.max(.01,(i||.016)*7.5));root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.025;let jp=.88+Math.sin(t*14)*.12;jetCoreL.scale.set(1,jp,1);jetCoreR.scale.set(1,jp,1);if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){rotateWorld(leftShoulder,worldZAxis,-.78+Math.sin(t*1.5)*.025)}if(rightShoulder){rotateWorld(rightShoulder,worldZAxis,.78-Math.sin(t*1.5)*.025)}if(leftElbow){rotateWorld(leftElbow,worldZAxis,.68+Math.cos(t*1.3)*.018)}if(rightElbow){rotateWorld(rightElbow,worldZAxis,-.68-Math.cos(t*1.3)*.018)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(upperNeck){upperNeck.node.quaternion.copy(upperNeck.q);upperNeck.node.rotateOnWorldAxis(worldYAxis,curHeadYaw+Math.sin(t*.85)*.015);upperNeck.node.rotateOnWorldAxis(worldXAxis,curHeadPitch+Math.sin(t*1.4)*.01);upperNeck.node.rotateOnWorldAxis(worldZAxis,curHeadRoll)}drawVisorFace(nowMs,curHeadYaw*2.0,-curHeadPitch*3.8)})()`;
+const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,s=Math.min(1,Math.max(.01,(i||.016)*7.5));root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.025;let jp=.88+Math.sin(t*14)*.12;jetCoreL.scale.set(1,jp,1);jetCoreR.scale.set(1,jp,1);if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){rotateWorld(leftShoulder,worldZAxis,-.78+Math.sin(t*1.5)*.025)}if(rightShoulder){rotateWorld(rightShoulder,worldZAxis,.78-Math.sin(t*1.5)*.025)}if(leftElbow){rotateWorld(leftElbow,worldZAxis,.68+Math.cos(t*1.3)*.018)}if(rightElbow){rotateWorld(rightElbow,worldZAxis,-.68-Math.cos(t*1.3)*.018)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(headGroupItem){
+  let n=headGroupItem.node,Q=n.quaternion.constructor;
+  n.quaternion.copy(headGroupItem.q);
+  if(n.parent){
+    n.parent.updateMatrixWorld(!0);
+    let pq=new Q;n.parent.getWorldQuaternion(pq);pq.invert();
+    let ly=worldYAxis.clone().applyQuaternion(pq).normalize();
+    let lx=worldXAxis.clone().applyQuaternion(pq).normalize();
+    let lz=worldZAxis.clone().applyQuaternion(pq).normalize();
+    n.quaternion.premultiply(new Q().setFromAxisAngle(ly,curHeadYaw+Math.sin(t*.85)*.015));
+    n.quaternion.premultiply(new Q().setFromAxisAngle(lx,curHeadPitch+Math.sin(t*1.4)*.01));
+    n.quaternion.premultiply(new Q().setFromAxisAngle(lz,curHeadRoll));
+  }
+}drawVisorFace(nowMs,curHeadYaw*2.0,curHeadPitch*3.2)})()`;
 
 if (engineCode.includes(oldHeadUpdate)) {
   engineCode = engineCode.replace(oldHeadUpdate, newIdleUpdate);
