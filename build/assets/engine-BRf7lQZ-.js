@@ -504,11 +504,13 @@ function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   let bg=ctx.createRadialGradient(w/2,h/2,18,w/2,h/2,265);
   bg.addColorStop(0,"#030c1e");bg.addColorStop(1,"#010308");
   ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  let blinkCycle=tMs%3800,blinkScale=blinkCycle<150?Math.max(0.08,1-Math.sin((blinkCycle/150)*Math.PI)*0.92):1;
-  let ox=eyeShiftX*32,oy=eyeShiftY*24;
+  let blinkCycle=tMs%2600,blinkScale=1;
+  if(blinkCycle<220)blinkScale=Math.max(0.06,1-Math.sin((blinkCycle/220)*Math.PI)*0.94);
+  else if(blinkCycle>=310&&blinkCycle<510)blinkScale=Math.max(0.06,1-Math.sin(((blinkCycle-310)/200)*Math.PI)*0.94);
+  let ox=eyeShiftX*32,oy=eyeShiftY*24,sx=1+(1-blinkScale)*0.16;
   ctx.shadowColor="#00e5ff";ctx.shadowBlur=16;ctx.fillStyle="#66f2ff";
   [-74,74].forEach(dx=>{
-    ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);ctx.scale(1,blinkScale);
+    ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);ctx.scale(sx,blinkScale);
     ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,Math.PI*2);ctx.fill();ctx.restore();
   });
   ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=18;ctx.lineCap="round";
