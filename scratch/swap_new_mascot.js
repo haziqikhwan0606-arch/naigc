@@ -50,7 +50,7 @@ function buildCurvedVisor(hm,neckNode){
     let v=j0/segY,ny=(v-.5)*2;
     for(let i0=0;i0<=segX;i0++){
       let u=i0/segX,nx=(u-.5)*2;
-      let depth=1.06-(nx*nx*.32+ny*ny*.26)*.36;
+      let depth=1.16-(nx*nx*.24+ny*ny*.12)*.24;
       let pt=pCenter.clone().addScaledVector(rx,nx).addScaledVector(ry,ny).addScaledVector(rf,depth);
       pos.push(pt.x,pt.y,pt.z);uvs.push(u,v);
     }
@@ -188,7 +188,12 @@ drawVisorFace(0,0,0);
 if(upperNeck){
   body.updateMatrixWorld(!0);
   let hg=new Te;hg.name="NAIGC_Head_Helmet_Group";
-  upperNeck.node.add(hg);
+  let p=upperNeck.node.parent||body;
+  p.add(hg);
+  hg.position.copy(upperNeck.node.position);
+  hg.quaternion.copy(upperNeck.node.quaternion);
+  hg.scale.copy(upperNeck.node.scale);
+  hg.attach(upperNeck.node);
   if(helmetGroup)hg.attach(helmetGroup);
   else if(pendingVisorHelmet)hg.attach(pendingVisorHelmet);
   if(headJoint)hg.attach(headJoint);
@@ -216,7 +221,7 @@ function rotateWorld(item,axis,angle){
   }
 }
 let worldZAxis=new x(0,0,1),worldXAxis=new x(1,0,0),worldYAxis=new x(0,1,0),helmet=upperNeck?upperNeck.node:null,targetHeadYaw=0,targetHeadPitch=0,targetHeadRoll=0,curHeadYaw=0,curHeadPitch=0,curHeadRoll=0;
-if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.42,Math.min(0.42,nx*0.40)),targetHeadPitch=Math.max(-0.20,Math.min(0.20,ny*0.19)),targetHeadRoll=-nx*0.045},{passive:!0})}`;
+if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.42,Math.min(0.42,nx*0.40)),targetHeadPitch=Math.max(-0.11,Math.min(0.11,ny*0.105)),targetHeadRoll=-nx*0.045},{passive:!0})}`;
 
 engineCode = engineCode.substring(0, sIdx) + newArmatureBlock + engineCode.substring(eIdx);
 console.log('Replaced armature block cleanly');
