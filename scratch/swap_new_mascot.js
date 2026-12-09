@@ -216,7 +216,7 @@ function rotateWorld(item,axis,angle){
   }
 }
 let worldZAxis=new x(0,0,1),worldXAxis=new x(1,0,0),worldYAxis=new x(0,1,0),helmet=upperNeck?upperNeck.node:null,targetHeadYaw=0,targetHeadPitch=0,targetHeadRoll=0,curHeadYaw=0,curHeadPitch=0,curHeadRoll=0;
-if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.30,Math.min(0.30,nx*0.28)),targetHeadPitch=Math.max(-0.14,Math.min(0.14,ny*0.13)),targetHeadRoll=-nx*0.03},{passive:!0})}`;
+if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.42,Math.min(0.42,nx*0.40)),targetHeadPitch=Math.max(-0.20,Math.min(0.20,ny*0.19)),targetHeadRoll=-nx*0.045},{passive:!0})}`;
 
 engineCode = engineCode.substring(0, sIdx) + newArmatureBlock + engineCode.substring(eIdx);
 console.log('Replaced armature block cleanly');
@@ -228,7 +228,7 @@ engineCode = engineCode.replace(oldScreenGlass, newScreenGlass);
 
 // Replace per-frame update with hovering idle + Upper_Neck_Joint 3D head tracking + blinking OLED visor face
 const oldHeadUpdate = 'helmet&&(()=>{let e=Boolean(q>.25),t=e?targetHeadYaw:0,a=e?targetHeadPitch:0,o=e?targetHeadRoll:0,s=Math.min(1,Math.max(.01,(i||.016)*7.5));curHeadYaw+=(t-curHeadYaw)*s,curHeadPitch+=(a-curHeadPitch)*s,curHeadRoll+=(o-curHeadRoll)*s,helmet.rotation.y=curHeadYaw,helmet.rotation.x=curHeadPitch,helmet.rotation.z=curHeadRoll})()';
-const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,s=Math.min(1,Math.max(.01,(i||.016)*7.5));root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.025;let jp=.88+Math.sin(t*14)*.12;jetCoreL.scale.set(1,jp,1);jetCoreR.scale.set(1,jp,1);if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){rotateWorld(leftShoulder,worldZAxis,-.78+Math.sin(t*1.5)*.025)}if(rightShoulder){rotateWorld(rightShoulder,worldZAxis,.78-Math.sin(t*1.5)*.025)}if(leftElbow){rotateWorld(leftElbow,worldZAxis,.68+Math.cos(t*1.3)*.018)}if(rightElbow){rotateWorld(rightElbow,worldZAxis,-.68-Math.cos(t*1.3)*.018)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(headGroupItem){
+const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,dt=Math.min(.05,Math.max(.001,i||.016)),s=1-Math.exp(-dt*14.5);root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.022+curHeadYaw*.12;let jp=.88+Math.sin(t*14)*.12;jetCoreL.scale.set(1,jp,1);jetCoreR.scale.set(1,jp,1);if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){rotateWorld(leftShoulder,worldZAxis,-.78+Math.sin(t*1.5)*.025)}if(rightShoulder){rotateWorld(rightShoulder,worldZAxis,.78-Math.sin(t*1.5)*.025)}if(leftElbow){rotateWorld(leftElbow,worldZAxis,.68+Math.cos(t*1.3)*.018)}if(rightElbow){rotateWorld(rightElbow,worldZAxis,-.68-Math.cos(t*1.3)*.018)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(headGroupItem){
   let n=headGroupItem.node,Q=n.quaternion.constructor;
   n.quaternion.copy(headGroupItem.q);
   if(n.parent){
@@ -237,11 +237,11 @@ const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,s=Math.
     let ly=worldYAxis.clone().applyQuaternion(pq).normalize();
     let lx=worldXAxis.clone().applyQuaternion(pq).normalize();
     let lz=worldZAxis.clone().applyQuaternion(pq).normalize();
-    n.quaternion.premultiply(new Q().setFromAxisAngle(ly,curHeadYaw+Math.sin(t*.85)*.015));
-    n.quaternion.premultiply(new Q().setFromAxisAngle(lx,curHeadPitch+Math.sin(t*1.4)*.01));
+    n.quaternion.premultiply(new Q().setFromAxisAngle(ly,curHeadYaw+Math.sin(t*.85)*.012));
+    n.quaternion.premultiply(new Q().setFromAxisAngle(lx,curHeadPitch+Math.sin(t*1.4)*.008));
     n.quaternion.premultiply(new Q().setFromAxisAngle(lz,curHeadRoll));
   }
-}drawVisorFace(nowMs,curHeadYaw*2.0,curHeadPitch*3.2)})()`;
+}drawVisorFace(nowMs,curHeadYaw*1.65,curHeadPitch*2.8)})()`;
 
 if (engineCode.includes(oldHeadUpdate)) {
   engineCode = engineCode.replace(oldHeadUpdate, newIdleUpdate);
