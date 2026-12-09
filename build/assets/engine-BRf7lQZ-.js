@@ -493,7 +493,7 @@ function buildChestBadge(cm){
   ectx.restore();
   let tex=new _CanvasTex(c);tex.colorSpace="srgb";tex.flipY=!1;tex.needsUpdate=!0;
   let etex=new _CanvasTex(ec);etex.colorSpace="srgb";etex.flipY=!1;etex.needsUpdate=!0;
-  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:etex,emissive:16777215,emissiveIntensity:.35,roughness:.18,metalness:.10,envMapIntensity:.45});
+  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:etex,emissive:16777215,emissiveIntensity:.35,roughness:.18,metalness:.10,envMapIntensity:.45,side:2});
 }
 function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   if(!visorCanvas||!visorTex)return;
@@ -539,24 +539,25 @@ function buildThrusterJet(rad,len){
 }
 let pendingVisorHelmet=null,toRemove=[];
 body.traverse(e=>{
+  let sn=(e.name||"").replace(/^.*RIG[:_]?/i,"");
   if(e.isMesh){
-    if(/^pCube1[78]/i.test(e.name)){toRemove.push(e);return}
+    if(/^pCube1[78]/i.test(sn)){toRemove.push(e);return}
     e.castShadow=!0,e.receiveShadow=!0;
     if(e.geometry)smoothMeshNormals(e.geometry);
-    if(e.name==="Suit_Chest_Logo"){buildChestBadge(e)}
+    if(sn==="Suit_Chest_Logo"){buildChestBadge(e)}
     else{
       let mats=Array.isArray(e.material)?e.material:[e.material];
       mats.forEach(m=>{if(m){m.flatShading=!1;if(typeof m.metalness==="number")m.metalness=Math.min(m.metalness,.22);if(typeof m.roughness==="number")m.roughness=Math.min(m.roughness,.32);m.envMapIntensity=.55;m.needsUpdate=!0}});
-      if(/^Helmet/i.test(e.name)&&!pendingVisorHelmet){pendingVisorHelmet=e}
+      if(/^Helmet/i.test(sn)&&!pendingVisorHelmet){pendingVisorHelmet=e}
     }
   }
-  if(e.name&&/Joint/i.test(e.name)){
+  if(sn&&/Joint/i.test(sn)){
     let hasChildElbow=e.children?.some(c=>/Elbow_Joint/i.test(c.name));
-    if(e.name==="Upper_Neck_Joint"){upperNeck={node:e,q:e.quaternion.clone()}}
-    else if(e.name==="Lower_Neck_Joint"){lowerNeck={node:e,q:e.quaternion.clone()}}
-    else if(e.name==="Left_Elbow_Joint"){if(hasChildElbow){leftShoulder={node:e,q:e.quaternion.clone()}}else{leftElbow={node:e,q:e.quaternion.clone()}}}
-    else if(e.name==="Right_Elbow_Joint"){if(hasChildElbow){rightShoulder={node:e,q:e.quaternion.clone()}}else{rightElbow={node:e,q:e.quaternion.clone()}}}
-    else if(!rigJoints[e.name]){rigJoints[e.name]={node:e,rx:e.rotation.x,ry:e.rotation.y,rz:e.rotation.z}}
+    if(sn==="Upper_Neck_Joint"){upperNeck={node:e,q:e.quaternion.clone()}}
+    else if(sn==="Lower_Neck_Joint"){lowerNeck={node:e,q:e.quaternion.clone()}}
+    else if(/^Left_Elbow_Joint/i.test(sn)){if(hasChildElbow){leftShoulder={node:e,q:e.quaternion.clone()}}else{leftElbow={node:e,q:e.quaternion.clone()}}}
+    else if(/^Right_Elbow_Joint/i.test(sn)){if(hasChildElbow){rightShoulder={node:e,q:e.quaternion.clone()}}else{rightElbow={node:e,q:e.quaternion.clone()}}}
+    else if(!rigJoints[sn]){rigJoints[sn]={node:e,rx:e.rotation.x,ry:e.rotation.y,rz:e.rotation.z}}
   }
 });
 toRemove.forEach(n=>n.parent&&n.parent.remove(n));
