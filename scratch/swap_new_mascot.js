@@ -25,7 +25,7 @@ engineCode = engineCode.replace('var Me=new x(0,1,0)', 'var _CanvasTex=O,_BufGeo
 // Adjust podium camera distance so mascot matches Image 1 hover proportions between the 8 pillars
 engineCode = engineCode.replace(/podium:\{yaw:2,dist:1\.60,/g, 'podium:{yaw:0,dist:1.42,');
 engineCode = engineCode.replace(/lift:\.01,look:0,shift:0/g, 'lift:-0.01,look:-0.01,shift:0');
-engineCode = engineCode.replace(/toneMappingExposure=0\.92/g, 'toneMappingExposure=1.12');
+engineCode = engineCode.replace(/toneMappingExposure=0\.92/g, 'toneMappingExposure=1.28');
 
 const startMarker = 'let root=new Te;root.name="Full_Cyborg_Armature";';
 const endMarker = 'h?.(.9);let P=be(C,root);';
