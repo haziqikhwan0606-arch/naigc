@@ -126,14 +126,21 @@ function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   let bg=ctx.createRadialGradient(w/2,h/2,18,w/2,h/2,265);
   bg.addColorStop(0,"#030c1e");bg.addColorStop(1,"#010308");
   ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  let blinkCycle=tMs%2600,blinkScale=1;
-  if(blinkCycle<220)blinkScale=Math.max(0.06,1-Math.sin((blinkCycle/220)*Math.PI)*0.94);
-  else if(blinkCycle>=310&&blinkCycle<510)blinkScale=Math.max(0.06,1-Math.sin(((blinkCycle-310)/200)*Math.PI)*0.94);
-  let ox=eyeShiftX*32,oy=eyeShiftY*24,sx=1+(1-blinkScale)*0.16;
-  ctx.shadowColor="#00e5ff";ctx.shadowBlur=16;ctx.fillStyle="#66f2ff";
+  let blinkCycle=tMs%2400,blinkScale=1;
+  if(blinkCycle<360)blinkScale=Math.max(0.05,1-Math.sin((blinkCycle/360)*Math.PI)*0.95);
+  else if(blinkCycle>=480&&blinkCycle<820)blinkScale=Math.max(0.05,1-Math.sin(((blinkCycle-480)/340)*Math.PI)*0.95);
+  let ox=eyeShiftX*32,oy=eyeShiftY*24,sx=1+(1-blinkScale)*0.18;
+  ctx.shadowColor="#00e5ff";ctx.shadowBlur=6+10*blinkScale;ctx.fillStyle="#66f2ff";
   [-74,74].forEach(dx=>{
-    ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);ctx.scale(sx,blinkScale);
-    ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);
+    if(blinkScale<0.28){
+      ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=12;ctx.lineCap="round";
+      ctx.moveTo(-26,4);ctx.quadraticCurveTo(0,-10,26,4);ctx.stroke();
+    }else{
+      ctx.scale(sx,blinkScale);
+      ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
   });
   ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=18;ctx.lineCap="round";
   ctx.arc(w/2+ox,h/2+12+oy,62,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
@@ -299,7 +306,7 @@ engineCode = engineCode.replace(oldScreenGlass, newScreenGlass);
 
 // Replace per-frame update with hovering idle + Upper_Neck_Joint 3D head tracking + blinking OLED visor face
 const oldHeadUpdate = 'helmet&&(()=>{let e=Boolean(q>.25),t=e?targetHeadYaw:0,a=e?targetHeadPitch:0,o=e?targetHeadRoll:0,s=Math.min(1,Math.max(.01,(i||.016)*7.5));curHeadYaw+=(t-curHeadYaw)*s,curHeadPitch+=(a-curHeadPitch)*s,curHeadRoll+=(o-curHeadRoll)*s,helmet.rotation.y=curHeadYaw,helmet.rotation.x=curHeadPitch,helmet.rotation.z=curHeadRoll})()';
-const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,dt=Math.min(.05,Math.max(.001,i||.016)),s=1-Math.exp(-dt*14.5);let pillarsEl=typeof document<"u"?document.getElementById("naigc-pillars"):null,stageUp=Boolean(pillarsEl&&parseFloat(getComputedStyle(pillarsEl).opacity||"0")>.5);if(stageUp){if(nextWaveAt<0)nextWaveAt=t+1.5;if(t>=nextWaveAt){waveStart=t;nextWaveAt=t+20}}let wt=t-waveStart,waveDur=3.4,waveEnv=0,waveOsc=0;if(wt>=0&&wt<=waveDur){let ease=u=>u*u*(3-2*u);if(wt<.55)waveEnv=ease(wt/.55);else if(wt>waveDur-.65)waveEnv=ease((waveDur-wt)/.65);else waveEnv=1;waveOsc=Math.sin(Math.max(0,wt-.35)*11.5)*.30*waveEnv}root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.022+curHeadYaw*.12;drawBlueFireTex(t);let fl=.92+Math.sin(t*19)*.12,fr=.92+Math.sin(t*19+1.7)*.12;if(fireL){fireL.scale.set(1+Math.cos(t*17)*.07,fl,1+Math.cos(t*17)*.07)}if(fireR){fireR.scale.set(1+Math.sin(t*17)*.07,fr,1+Math.sin(t*17)*.07)}if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){let baseArm=-.78+Math.sin(t*1.5)*.025,hiArm=.05+waveOsc*.22;rotateWorld(leftShoulder,worldZAxis,baseArm+(hiArm-baseArm)*waveEnv)}if(rightShoulder){rotateWorld(rightShoulder,worldZAxis,.78-Math.sin(t*1.5)*.025)}if(leftElbow){let baseElb=.68+Math.cos(t*1.3)*.018,hiElb=1.05+waveOsc;rotateWorld2(leftElbow,worldXAxis,-1.45*waveEnv,worldZAxis,baseElb+(hiElb-baseElb)*waveEnv)}if(rightElbow){rotateWorld(rightElbow,worldZAxis,-.68-Math.cos(t*1.3)*.018)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll+waveEnv*.07;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(headGroupItem){
+const newIdleUpdate = `(()=>{let nowMs=performance.now(),t=nowMs*.001,dt=Math.min(.05,Math.max(.001,i||.016)),s=1-Math.exp(-dt*14.5);let pillarsEl=typeof document<"u"?document.getElementById("naigc-pillars"):null,stageUp=Boolean(pillarsEl&&parseFloat(getComputedStyle(pillarsEl).opacity||"0")>.5);if(stageUp){if(nextWaveAt<0)nextWaveAt=t+1.5;if(t>=nextWaveAt){waveStart=t;nextWaveAt=t+20}}let wt=t-waveStart,waveDur=3.4,waveEnv=0,waveOsc=0;if(wt>=0&&wt<=waveDur){let ease=u=>u*u*(3-2*u);if(wt<.55)waveEnv=ease(wt/.55);else if(wt>waveDur-.65)waveEnv=ease((waveDur-wt)/.65);else waveEnv=1;waveOsc=Math.sin(Math.max(0,wt-.35)*11.5)*.30*waveEnv}root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.022+curHeadYaw*.12;drawBlueFireTex(t);let fl=.92+Math.sin(t*19)*.12,fr=.92+Math.sin(t*19+1.7)*.12;if(fireL){fireL.scale.set(1+Math.cos(t*17)*.07,fl,1+Math.cos(t*17)*.07)}if(fireR){fireR.scale.set(1+Math.sin(t*17)*.07,fr,1+Math.sin(t*17)*.07)}if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){let baseArm=-.78+Math.sin(t*1.5)*.025,hiArm=.05+waveOsc*.22;rotateWorld(leftShoulder,worldZAxis,baseArm+(hiArm-baseArm)*waveEnv)}if(rightShoulder){rotateWorld(rightShoulder,worldZAxis,.78-Math.sin(t*1.5)*.025)}if(leftElbow){let baseElb=.68+Math.cos(t*1.3)*.018,hiElb=1.05+waveOsc;rotateWorld2(leftElbow,worldXAxis,-1.45*waveEnv,worldZAxis,baseElb+(hiElb-baseElb)*waveEnv)}if(rightElbow){rotateWorld(rightElbow,worldZAxis,-.68-Math.cos(t*1.3)*.018)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll+waveEnv*.07;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(headGroupItem){
   let n=headGroupItem.node,Q=n.quaternion.constructor;
   n.quaternion.copy(headGroupItem.q);
   if(n.parent){
