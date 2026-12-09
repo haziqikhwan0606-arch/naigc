@@ -1,3 +1,4 @@
+
 const fs = require('fs');
 const cp = require('child_process');
 
@@ -24,6 +25,7 @@ engineCode = engineCode.replace('var Me=new x(0,1,0)', 'var _CanvasTex=O,_BufGeo
 // Adjust podium camera distance so mascot matches Image 1 hover proportions between the 8 pillars
 engineCode = engineCode.replace(/podium:\{yaw:2,dist:1\.60,/g, 'podium:{yaw:0,dist:1.42,');
 engineCode = engineCode.replace(/lift:\.01,look:0,shift:0/g, 'lift:-0.01,look:-0.01,shift:0');
+engineCode = engineCode.replace(/toneMappingExposure=0\.92/g, 'toneMappingExposure=1.12');
 
 const startMarker = 'let root=new Te;root.name="Full_Cyborg_Armature";';
 const endMarker = 'h?.(.9);let P=be(C,root);';
@@ -212,7 +214,7 @@ body.traverse(e=>{
     if(sn==="Suit_Chest_Logo"){buildChestBadge(e)}
     else{
       let mats=Array.isArray(e.material)?e.material:[e.material];
-      mats.forEach(m=>{if(m){m.flatShading=!1;if(typeof m.metalness==="number")m.metalness=Math.min(m.metalness,.22);if(typeof m.roughness==="number")m.roughness=Math.min(m.roughness,.32);m.envMapIntensity=.55;m.needsUpdate=!0}});
+      mats.forEach(m=>{if(m){m.flatShading=!1;if(typeof m.metalness==="number")m.metalness=Math.min(m.metalness,.22);if(typeof m.roughness==="number")m.roughness=Math.min(m.roughness,.32);m.envMapIntensity=.72;m.needsUpdate=!0}});
       if(/^Helmet/i.test(sn)&&!pendingVisorHelmet){pendingVisorHelmet=e}
     }
   }
