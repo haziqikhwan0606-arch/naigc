@@ -68,13 +68,16 @@ function buildCurvedVisor(hm,neckNode){
   let vm=new y(geo,mat);vm.name="NAIGC_Visor_Screen";vm.renderOrder=5;neckNode.add(vm);return vm;
 }
 function buildChestBadge(cm){
-  let c=document.createElement("canvas");c.width=512;c.height=256;let ctx=c.getContext("2d");
-  let grd=ctx.createLinearGradient(0,0,0,256);grd.addColorStop(0,"#0a58ca");grd.addColorStop(1,"#032354");
-  ctx.fillStyle=grd;ctx.fillRect(0,0,512,256);
-  ctx.fillStyle="#ffffff";ctx.font="900 104px 'Plus Jakarta Sans',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.shadowColor="rgba(0,225,255,0.45)";ctx.shadowBlur=8;ctx.fillText("NAIGC",256,128);
+  let c=document.createElement("canvas");c.width=512;c.height=512;let ctx=c.getContext("2d");
+  let grd=ctx.createLinearGradient(0,40,0,300);grd.addColorStop(0,"#1274f5");grd.addColorStop(0.55,"#0a58ca");grd.addColorStop(1,"#032354");
+  ctx.fillStyle=grd;ctx.fillRect(0,0,512,512);
+  ctx.save();ctx.translate(256,164);ctx.scale(1.25,1);
+  ctx.fillStyle="#ffffff";ctx.font="900 68px 'Plus Jakarta Sans',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  if("letterSpacing"in ctx)ctx.letterSpacing="4px";
+  ctx.shadowColor="rgba(0,225,255,0.55)";ctx.shadowBlur=10;ctx.fillText("NAIGC",0,0);
+  ctx.restore();
   let tex=new _CanvasTex(c);tex.flipY=!1;tex.needsUpdate=!0;
-  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:.14,roughness:.48,metalness:.06,envMapIntensity:.18});
+  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:.18,roughness:.42,metalness:.06,envMapIntensity:.18});
 }
 function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   if(!visorCanvas||!visorTex)return;
