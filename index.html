@@ -283,8 +283,7 @@ body {
   z-index: 0 !important;
   pointer-events: none !important;
   background: 
-    linear-gradient(180deg, rgba(14, 45, 90, 0.12) 0%, rgba(12, 38, 80, 0.04) 35%, rgba(8, 24, 56, 0.20) 75%, rgba(4, 14, 38, 0.60) 100%),
-    url('./build/assets/kl_skyline_day.jpg') no-repeat center center / cover !important;
+    url('./build/assets/kl_skyline_hero_clean.jpg') no-repeat center center / cover !important;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
 }
@@ -670,14 +669,20 @@ body.mq4-body,
 .naigc-pad-node.n4 { right: 0; top: 50%; transform: translate(50%, -50%); background: #F6D365; box-shadow: 0 0 10px #F6D365; }
 
 .naigc-pad-light-shaft {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 3px;
-  height: 240px;
-  background: linear-gradient(to top, rgba(255, 255, 255, 0.8) 0%, rgba(0, 217, 255, 0.45) 50%, transparent 100%);
-  opacity: 0.8;
+  display: none !important;
+}
+
+.naigc-pad-disc-stage {
+  background: radial-gradient(ellipse at center, rgba(10, 18, 36, 0.36) 0%, rgba(10, 18, 36, 0.14) 48%, transparent 72%) !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: rotateX(76deg) scaleY(0.75) !important;
+}
+
+.naigc-pad-ring,
+.naigc-pad-core-glow,
+.naigc-pad-nodes {
+  opacity: 0.18 !important;
 }
 
 .naigc-pad-readout {
@@ -1679,7 +1684,7 @@ body.mq4-body,
         gtag('config', window.gaMeasurementId);
     </script>
         
-        <link rel="preload" as="style" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust98" /><link rel="preload" as="style" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust98" /><link rel="preload" as="style" href="./build/assets/base-1TS_FbK1.css?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/landing-v4-CgTD28v7.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/rolldown-runtime-aKtaBQYM.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/runtime-core.esm-bundler-CE0GsRnh.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/runtime-dom.esm-bundler-PTqzRU-W.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/preload-helper-B6JZccWF.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/locale-BHLa_1Ho.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/copy-BLElftI0.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/BookingSheet-5otsHkC-.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/publicApi-CduXlFWy.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/packages-CMmxrLYM.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/brandLook-31QvgI2K.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/quality-BEk81Qwz.js?v=bust98" /><link rel="modulepreload" as="script" href="./build/assets/model-DrggQNlr.js?v=bust98" /><link rel="stylesheet" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust98" /><link rel="stylesheet" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust98" /><link rel="stylesheet" href="./build/assets/base-1TS_FbK1.css?v=bust98" /><script type="module" src="./build/assets/landing-v4-CgTD28v7.js?v=bust98"></script><style>
+        <link rel="preload" as="style" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust99" /><link rel="preload" as="style" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust99" /><link rel="preload" as="style" href="./build/assets/base-1TS_FbK1.css?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/landing-v4-CgTD28v7.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/rolldown-runtime-aKtaBQYM.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/runtime-core.esm-bundler-CE0GsRnh.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/runtime-dom.esm-bundler-PTqzRU-W.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/preload-helper-B6JZccWF.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/locale-BHLa_1Ho.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/copy-BLElftI0.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/BookingSheet-5otsHkC-.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/publicApi-CduXlFWy.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/packages-CMmxrLYM.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/brandLook-31QvgI2K.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/quality-BEk81Qwz.js?v=bust99" /><link rel="modulepreload" as="script" href="./build/assets/model-DrggQNlr.js?v=bust99" /><link rel="stylesheet" href="./build/assets/BookingSheet-DBj0dt9Q.css?v=bust99" /><link rel="stylesheet" href="./build/assets/landing-v4-CHFFzEKb.css?v=bust99" /><link rel="stylesheet" href="./build/assets/base-1TS_FbK1.css?v=bust99" /><script type="module" src="./build/assets/landing-v4-CgTD28v7.js?v=bust99"></script><style>
 #games,
 #opties,
 #pakketten,

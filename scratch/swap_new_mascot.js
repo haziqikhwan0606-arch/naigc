@@ -21,9 +21,9 @@ let engineCode = fs.readFileSync(enginePath, 'utf8');
 // Save top-level CanvasTexture (O), BufferGeometry (k), BufferAttribute (j) before createEngine shadows them
 engineCode = engineCode.replace('var Me=new x(0,1,0)', 'var _CanvasTex=O,_BufGeo=k,_BufAttr=j,Me=new x(0,1,0)');
 
-// Adjust podium camera distance so mascot matches video hover framing between the 8 pillars
-engineCode = engineCode.replace(/podium:\{yaw:2,dist:1\.60,/g, 'podium:{yaw:2,dist:1.54,');
-engineCode = engineCode.replace(/lift:\.01,look:0,shift:0/g, 'lift:0.01,look:0.01,shift:0');
+// Adjust podium camera distance so mascot matches Image 1 hover proportions between the 8 pillars
+engineCode = engineCode.replace(/podium:\{yaw:2,dist:1\.60,/g, 'podium:{yaw:2,dist:1.42,');
+engineCode = engineCode.replace(/lift:\.01,look:0,shift:0/g, 'lift:-0.01,look:-0.01,shift:0');
 
 const startMarker = 'let root=new Te;root.name="Full_Cyborg_Armature";';
 const endMarker = 'h?.(.9);let P=be(C,root);';
@@ -64,7 +64,7 @@ function buildCurvedVisor(hm,neckNode){
   let geo=new _BufGeo;geo.setAttribute("position",new _BufAttr(new Float32Array(pos),3));geo.setAttribute("uv",new _BufAttr(new Float32Array(uvs),2));geo.setIndex(idx);geo.computeVertexNormals();
   visorCanvas=document.createElement("canvas");visorCanvas.width=512;visorCanvas.height=256;
   visorTex=new _CanvasTex(visorCanvas);visorTex.needsUpdate=!0;
-  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.95,roughness:.06,metalness:.15,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:2});
+  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.95,roughness:.16,metalness:.06,envMapIntensity:.12,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:2});
   let vm=new y(geo,mat);vm.name="NAIGC_Visor_Screen";vm.renderOrder=5;neckNode.add(vm);return vm;
 }
 function buildChestBadge(cm){
@@ -72,9 +72,9 @@ function buildChestBadge(cm){
   let grd=ctx.createLinearGradient(0,0,0,256);grd.addColorStop(0,"#0a58ca");grd.addColorStop(1,"#032354");
   ctx.fillStyle=grd;ctx.fillRect(0,0,512,256);
   ctx.fillStyle="#ffffff";ctx.font="900 104px 'Plus Jakarta Sans',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.shadowColor="rgba(0,225,255,0.65)";ctx.shadowBlur=12;ctx.fillText("NAIGC",256,128);
+  ctx.shadowColor="rgba(0,225,255,0.45)";ctx.shadowBlur=8;ctx.fillText("NAIGC",256,128);
   let tex=new _CanvasTex(c);tex.flipY=!1;tex.needsUpdate=!0;
-  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:.22,roughness:.28,metalness:.3});
+  cm.material=new ae({name:"NAIGC_Chest_Badge",map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:.14,roughness:.48,metalness:.06,envMapIntensity:.18});
 }
 function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   if(!visorCanvas||!visorTex)return;
@@ -83,19 +83,40 @@ function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   ctx.save();
   ctx.beginPath();ctx.roundRect(4,4,w-8,h-8,118);ctx.clip();
   let bg=ctx.createRadialGradient(w/2,h/2,18,w/2,h/2,265);
-  bg.addColorStop(0,"#061229");bg.addColorStop(1,"#02040a");
+  bg.addColorStop(0,"#051128");bg.addColorStop(1,"#02040a");
   ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   let blinkCycle=tMs%3800,blinkScale=blinkCycle<150?Math.max(0.08,1-Math.sin((blinkCycle/150)*Math.PI)*0.92):1;
   let ox=eyeShiftX*32,oy=eyeShiftY*24;
-  ctx.shadowColor="#00e5ff";ctx.shadowBlur=22;ctx.fillStyle="#5ceeff";
+  ctx.shadowColor="#00e5ff";ctx.shadowBlur=16;ctx.fillStyle="#66f2ff";
   [-74,74].forEach(dx=>{
     ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);ctx.scale(1,blinkScale);
     ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,Math.PI*2);ctx.fill();ctx.restore();
   });
-  ctx.beginPath();ctx.strokeStyle="#5ceeff";ctx.lineWidth=18;ctx.lineCap="round";
+  ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=18;ctx.lineCap="round";
   ctx.arc(w/2+ox,h/2+12+oy,62,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
   ctx.restore();
   visorTex.needsUpdate=!0;
+}
+function buildThrusterJet(rad,len){
+  let seg=12,pos=[],uvs=[],idx=[];
+  for(let j0=0;j0<=1;j0++){
+    let y0=-j0*len,r0=j0===0?rad:0.0001;
+    for(let i0=0;i0<=seg;i0++){
+      let a=(i0/seg)*Math.PI*2;
+      pos.push(Math.cos(a)*r0,y0,Math.sin(a)*r0);uvs.push(i0/seg,j0);
+    }
+  }
+  for(let i0=0;i0<seg;i0++){
+    let a=i0,b=i0+1,c=seg+1+i0,d=c+1;
+    idx.push(a,b,d,a,d,c);
+  }
+  let g=new _BufGeo;g.setAttribute("position",new _BufAttr(new Float32Array(pos),3));g.setAttribute("uv",new _BufAttr(new Float32Array(uvs),2));g.setIndex(idx);
+  let c=document.createElement("canvas");c.width=32;c.height=128;let ctx=c.getContext("2d");
+  let grd=ctx.createLinearGradient(0,0,0,128);grd.addColorStop(0,"rgba(200,250,255,0.95)");grd.addColorStop(0.4,"rgba(0,225,255,0.75)");grd.addColorStop(1,"rgba(0,180,255,0)");
+  ctx.fillStyle=grd;ctx.fillRect(0,0,32,128);
+  let tex=new _CanvasTex(c);tex.needsUpdate=!0;
+  let m=new ae({map:tex,emissiveMap:tex,emissive:16777215,emissiveIntensity:1.6,transparent:!0,depthWrite:!1,blending:2,side:2});
+  return new y(g,m);
 }
 let pendingVisorHelmet=null;
 body.traverse(e=>{
@@ -115,6 +136,10 @@ body.traverse(e=>{
 });
 if(pendingVisorHelmet&&upperNeck){visorMesh=buildCurvedVisor(pendingVisorHelmet,upperNeck.node)}
 drawVisorFace(0,0,0);
+let jetL=buildThrusterJet(.0016,.009),jetR=buildThrusterJet(.0016,.009),jetCoreL=buildThrusterJet(.0022,.014),jetCoreR=buildThrusterJet(.0022,.014);
+jetL.position.set(.0098,.0105,.0008);jetR.position.set(-.0098,.0105,.0008);
+jetCoreL.position.set(.0024,.009,.0005);jetCoreR.position.set(-.0024,.009,.0005);
+root.add(jetL,jetR,jetCoreL,jetCoreR);
 root.add(body);
 let worldZAxis=new x(0,0,1),worldXAxis=new x(1,0,0),worldYAxis=new x(0,1,0),helmet=upperNeck?upperNeck.node:null,targetHeadYaw=0,targetHeadPitch=0,targetHeadRoll=0,curHeadYaw=0,curHeadPitch=0,curHeadRoll=0;
 if(typeof window<"u"){window.addEventListener("pointermove",e=>{let nx=(e.clientX/(window.innerWidth||1))*2-1,ny=(e.clientY/(window.innerHeight||1))*2-1;targetHeadYaw=Math.max(-0.28,Math.min(0.28,nx*0.26)),targetHeadPitch=Math.max(-0.07,Math.min(0.07,-ny*0.065)),targetHeadRoll=-nx*0.03},{passive:!0})}`;
@@ -129,7 +154,7 @@ engineCode = engineCode.replace(oldScreenGlass, newScreenGlass);
 
 // Replace per-frame update with hovering idle + Upper_Neck_Joint 3D head tracking + blinking OLED visor face
 const oldHeadUpdate = 'helmet&&(()=>{let e=Boolean(q>.25),t=e?targetHeadYaw:0,a=e?targetHeadPitch:0,o=e?targetHeadRoll:0,s=Math.min(1,Math.max(.01,(i||.016)*7.5));curHeadYaw+=(t-curHeadYaw)*s,curHeadPitch+=(a-curHeadPitch)*s,curHeadRoll+=(o-curHeadRoll)*s,helmet.rotation.y=curHeadYaw,helmet.rotation.x=curHeadPitch,helmet.rotation.z=curHeadRoll})()';
-const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,s=Math.min(1,Math.max(.01,(i||.016)*7.5));root.position.y=-.0005+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.03;if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){leftShoulder.node.quaternion.copy(leftShoulder.q);leftShoulder.node.rotateOnWorldAxis(worldZAxis,.82+Math.sin(t*1.5)*.035)}if(rightShoulder){rightShoulder.node.quaternion.copy(rightShoulder.q);rightShoulder.node.rotateOnWorldAxis(worldZAxis,-.82-Math.sin(t*1.5)*.035)}if(leftElbow){leftElbow.node.quaternion.copy(leftElbow.q);leftElbow.node.rotateOnWorldAxis(worldXAxis,-.18+Math.cos(t*1.3)*.025)}if(rightElbow){rightElbow.node.quaternion.copy(rightElbow.q);rightElbow.node.rotateOnWorldAxis(worldXAxis,-.18+Math.cos(t*1.3)*.025)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(upperNeck){upperNeck.node.quaternion.copy(upperNeck.q);upperNeck.node.rotateOnWorldAxis(worldYAxis,curHeadYaw+Math.sin(t*.85)*.015);upperNeck.node.rotateOnWorldAxis(worldXAxis,curHeadPitch+Math.sin(t*1.4)*.01);upperNeck.node.rotateOnWorldAxis(worldZAxis,curHeadRoll)}drawVisorFace(nowMs,curHeadYaw*2.4,-curHeadPitch*6.5)})()`;
+const newIdleUpdate = `(()=>{let nowMs=r||performance.now(),t=nowMs*.001,s=Math.min(1,Math.max(.01,(i||.016)*7.5));root.position.y=.0008+Math.sin(t*2.1)*.0006;root.rotation.y=Math.sin(t*.65)*.025;let jp=.88+Math.sin(t*14)*.12;jetL.scale.set(1,jp,1);jetR.scale.set(1,jp,1);jetCoreL.scale.set(1,jp,1);jetCoreR.scale.set(1,jp,1);if(rigJoints.Chest_Joint){let j=rigJoints.Chest_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1)*.022}if(rigJoints.Stomach_Joint){let j=rigJoints.Stomach_Joint;j.node.rotation.x=j.rx+Math.sin(t*2.1-.4)*.015}if(leftShoulder){leftShoulder.node.quaternion.copy(leftShoulder.q);leftShoulder.node.rotateOnWorldAxis(worldZAxis,.68+Math.sin(t*1.5)*.03)}if(rightShoulder){rightShoulder.node.quaternion.copy(rightShoulder.q);rightShoulder.node.rotateOnWorldAxis(worldZAxis,-.68-Math.sin(t*1.5)*.03)}if(leftElbow){leftElbow.node.quaternion.copy(leftElbow.q);leftElbow.node.rotateOnWorldAxis(worldXAxis,-.15+Math.cos(t*1.3)*.02)}if(rightElbow){rightElbow.node.quaternion.copy(rightElbow.q);rightElbow.node.rotateOnWorldAxis(worldXAxis,-.15+Math.cos(t*1.3)*.02)}let ty=targetHeadYaw,tp=targetHeadPitch,tr=targetHeadRoll;curHeadYaw+=(ty-curHeadYaw)*s,curHeadPitch+=(tp-curHeadPitch)*s,curHeadRoll+=(tr-curHeadRoll)*s;if(upperNeck){upperNeck.node.quaternion.copy(upperNeck.q);upperNeck.node.rotateOnWorldAxis(worldYAxis,curHeadYaw+Math.sin(t*.85)*.015);upperNeck.node.rotateOnWorldAxis(worldXAxis,curHeadPitch+Math.sin(t*1.4)*.01);upperNeck.node.rotateOnWorldAxis(worldZAxis,curHeadRoll)}drawVisorFace(nowMs,curHeadYaw*2.4,-curHeadPitch*6.5)})()`;
 
 if (engineCode.includes(oldHeadUpdate)) {
   engineCode = engineCode.replace(oldHeadUpdate, newIdleUpdate);
