@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NAIGC · Vision</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css">
+</head>
+<body>
+  <header class="naigc-topbar">
+    <div class="naigc-topbar-left">
+      <a href="./index.html" class="naigc-back-btn" id="naigc-back-home">&larr; Back</a>
+      <div class="naigc-brand-pill">
+        <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" />
+        <span>NAIGC</span>
+      </div>
+    </div>
+    <nav class="naigc-subnav" aria-label="NAIGC Pages">
+      <a href="./about.html">01 About</a>
+      <a href="./vision.html" class="is-active">02 Vision</a>
+      <a href="./mission.html">03 Mission</a>
+      <a href="./contact.html">04 Contact</a>
+    </nav>
+  </header>
+
+  <main class="naigc-main">
+    <div class="naigc-kicker">02 // Vision</div>
+    <h1 class="naigc-hero-title">Driving National AI Leadership &amp; Sustainable Growth</h1>
+    <p class="naigc-lead">
+      Establishing Malaysia as a competitive, trusted, and high-impact artificial intelligence hub for the region and beyond.
+    </p>
+
+    <section class="naigc-quote-card">
+      <div class="naigc-card-num">NAIGC VISION STATEMENT</div>
+      <p class="naigc-quote-text">
+        TO BE A LEADING NATIONAL AI HUB THAT DRIVES INNOVATION, TALENT DEVELOPMENT AND SUSTAINABLE ECONOMIC GROWTH.
+      </p>
+    </section>
+
+    <div class="naigc-section-head">
+      <h2>Five Strategic Objectives</h2>
+      <span class="naigc-section-tag">CORE DIRECTION</span>
+    </div>
+    <div class="naigc-grid">
+      <div class="naigc-card">
+        <span class="naigc-card-num">OBJECTIVE 01</span>
+        <h3>Develop AI Talent</h3>
+        <p>Build a skilled and future-ready workforce equipped with practical AI literacy, certifications and industry-ready capabilities.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OBJECTIVE 02</span>
+        <h3>Drive Business Adoption</h3>
+        <p>Help SMEs and corporations apply AI for higher productivity, operational efficiency and sustainable growth.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OBJECTIVE 03</span>
+        <h3>Foster Innovation</h3>
+        <p>Support research, development, technology localisation and commercialisation of practical AI solutions and intellectual property.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OBJECTIVE 04</span>
+        <h3>Create Economic Value</h3>
+        <p>Generate new industries, AI-driven entrepreneurship, one-person companies (OPCs) and high-value employment opportunities.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OBJECTIVE 05</span>
+        <h3>Position Malaysia Globally</h3>
+        <p>Build a competitive and trusted AI ecosystem with strong regional and international reach.</p>
+      </div>
+    </div>
+
+    <div class="naigc-section-head">
+      <h2>Expected Value &amp; Ecosystem Outcomes</h2>
+      <span class="naigc-section-tag">NATIONAL IMPACT</span>
+    </div>
+    <div class="naigc-grid-4">
+      <div class="naigc-card">
+        <span class="naigc-card-num">OUTCOME 01</span>
+        <h3>Higher Productivity</h3>
+        <p>Streamlined operations and AI-enabled workflows across SMEs, enterprises and public agencies.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OUTCOME 02</span>
+        <h3>Skilled Employment</h3>
+        <p>Direct talent matching, certification and industry placement for Malaysia’s future workforce.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OUTCOME 03</span>
+        <h3>New Businesses &amp; Startups</h3>
+        <p>Incubation and acceleration of AI-native startups and One-Person Companies (OPCs).</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OUTCOME 04</span>
+        <h3>Industry Transformation</h3>
+        <p>Large-scale digitalisation, smart government services and national AI content assets.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OUTCOME 05</span>
+        <h3>Sustainable &amp; Inclusive Growth</h3>
+        <p>Green AI, ESG alignment and broad access to AI tools across communities and sectors.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">OUTCOME 06</span>
+        <h3>Regional &amp; Global Reach</h3>
+        <p>Positioning Malaysia as a regional hub for AI content, innovation and digital talent.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('naigc-back-home').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (window.history.length > 1) {
+        window.history.back();
+        setTimeout(function () { window.location.href = './index.html'; }, 350);
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+  </script>
+</body>
+</html>

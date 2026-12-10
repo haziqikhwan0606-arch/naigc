@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NAIGC · Contact</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css">
+</head>
+<body>
+  <header class="naigc-topbar">
+    <div class="naigc-topbar-left">
+      <a href="./index.html" class="naigc-back-btn" id="naigc-back-home">&larr; Back</a>
+      <div class="naigc-brand-pill">
+        <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" />
+        <span>NAIGC</span>
+      </div>
+    </div>
+    <nav class="naigc-subnav" aria-label="NAIGC Pages">
+      <a href="./about.html">01 About</a>
+      <a href="./vision.html">02 Vision</a>
+      <a href="./mission.html">03 Mission</a>
+      <a href="./contact.html" class="is-active">04 Contact</a>
+    </nav>
+  </header>
+
+  <main class="naigc-main">
+    <div class="naigc-kicker">04 // Contact</div>
+    <h1 class="naigc-hero-title">Connect with NAIGC</h1>
+    <p class="naigc-lead">
+      Engage with the National Artificial Intelligence Centre Initiative for industry collaboration, government deployment, training programmes or ecosystem partnerships.
+    </p>
+
+    <div class="naigc-grid">
+      <div class="naigc-card">
+        <span class="naigc-card-num">LOCATION · CONCEPTUAL HUB</span>
+        <h3>Kuala Lumpur, Malaysia</h3>
+        <p>Coordinates: 3°09'N 101°42'E</p>
+        <p style="margin-top:8px;">Planned Infrastructure &amp; Facilities: KLEH / Menara Olympia (13,000 sqft – conceptual) housing AI Studio, Training, R&amp;D, Data &amp; Innovation spaces.</p>
+      </div>
+      <div class="naigc-card">
+        <span class="naigc-card-num">PARTNERSHIP TRACKS</span>
+        <h3>Commercial &amp; Partnership Approach</h3>
+        <ul>
+          <li><strong>Industry Collaboration:</strong> Co-development, solution deployment &amp; market expansion</li>
+          <li><strong>Government Engagement:</strong> Strategic projects, grants, co-funding &amp; programme implementation</li>
+          <li><strong>Ecosystem Partnership:</strong> Technology providers, investors, training providers &amp; industry associations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="naigc-section-head">
+      <h2>Send an Inquiry</h2>
+      <span class="naigc-section-tag">ECOSYSTEM ENGAGEMENT DESK</span>
+    </div>
+    <div class="naigc-card">
+      <form class="naigc-form" id="naigc-contact-form">
+        <div class="naigc-form-row">
+          <div class="naigc-field">
+            <label for="c-name">Full Name</label>
+            <input id="c-name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="naigc-field">
+            <label for="c-email">Email Address</label>
+            <input id="c-email" type="email" required placeholder="name@organisation.my" />
+          </div>
+        </div>
+        <div class="naigc-form-row">
+          <div class="naigc-field">
+            <label for="c-org">Organisation / Agency</label>
+            <input id="c-org" type="text" placeholder="Company, university or government agency" />
+          </div>
+          <div class="naigc-field">
+            <label for="c-track">Pillar / Partnership Track</label>
+            <select id="c-track">
+              <option>Industry Collaboration</option>
+              <option>Government Engagement</option>
+              <option>Ecosystem Partnership</option>
+              <option>Pillar 01 · AI Academy</option>
+              <option>Pillar 02 · AI Creative Studio</option>
+              <option>Pillar 03 · AI Workforce &amp; Talent</option>
+              <option>Pillar 04 · AI Business Solutions</option>
+              <option>Pillar 05 · AI Enterprise &amp; Govt Solutions</option>
+              <option>Pillar 06 · AI Entrepreneurship &amp; OPC</option>
+              <option>Pillar 07 · AI Research &amp; Innovation</option>
+              <option>Pillar 08 · AI Future Technology</option>
+            </select>
+          </div>
+        </div>
+        <div class="naigc-field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" rows="4" required placeholder="Share your project scope, training needs or partnership proposal..."></textarea>
+        </div>
+        <div>
+          <button type="submit" class="naigc-submit-btn">Submit Inquiry</button>
+          <p id="c-status" style="margin-top:12px;font-size:14px;color:#00f0ff;display:none;"></p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('naigc-back-home').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (window.history.length > 1) {
+        window.history.back();
+        setTimeout(function () { window.location.href = './index.html'; }, 350);
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+    document.getElementById('naigc-contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('c-name').value.trim();
+      var track = document.getElementById('c-track').value;
+      var st = document.getElementById('c-status');
+      st.textContent = 'Thank you, ' + name + '. Your inquiry for "' + track + '" has been recorded.';
+      st.style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
