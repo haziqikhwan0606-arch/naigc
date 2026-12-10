@@ -121,48 +121,72 @@ function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
 let fireCanvas=null,fireTex=null,fireMat=null;
 function drawBlueFireTex(t){
   if(!fireCanvas){
-    fireCanvas=document.createElement("canvas");fireCanvas.width=128;fireCanvas.height=256;
+    fireCanvas=document.createElement("canvas");fireCanvas.width=160;fireCanvas.height=288;
     fireTex=new _CanvasTex(fireCanvas);fireTex.colorSpace="srgb";
   }
-  let ctx=fireCanvas.getContext("2d"),w=128,h=256;
+  let ctx=fireCanvas.getContext("2d"),w=160,h=288;
   ctx.clearRect(0,0,w,h);
-  let flicker=.9+Math.sin(t*18)*.06+Math.cos(t*31)*.04;
-  let sway=Math.sin(t*13)*6;
-  let og=ctx.createRadialGradient(w/2+sway*.3,24,6,w/2+sway,126,68*flicker);
-  og.addColorStop(0,"rgba(80,235,255,0.98)");
-  og.addColorStop(0.28,"rgba(0,130,255,0.95)");
-  og.addColorStop(0.62,"rgba(0,55,230,0.72)");
+  let flicker=.92+Math.sin(t*22)*.05+Math.cos(t*37)*.03;
+  let sway=Math.sin(t*14)*6;
+  // Soft outer electric-blue aura
+  let aura=ctx.createRadialGradient(w/2,44,8,w/2+sway*.4,148,84*flicker);
+  aura.addColorStop(0,"rgba(40,215,255,0.85)");
+  aura.addColorStop(0.35,"rgba(0,115,255,0.68)");
+  aura.addColorStop(0.7,"rgba(15,45,215,0.32)");
+  aura.addColorStop(1,"rgba(0,15,120,0)");
+  ctx.fillStyle=aura;
+  ctx.beginPath();ctx.ellipse(w/2+sway*.3,120,62*flicker,118*flicker,0,0,Math.PI*2);ctx.fill();
+  // Main plasma jet plume
+  let og=ctx.createLinearGradient(w/2,8,w/2+sway,h*flicker);
+  og.addColorStop(0,"rgba(180,250,255,0.98)");
+  og.addColorStop(0.18,"rgba(0,210,255,0.96)");
+  og.addColorStop(0.48,"rgba(0,110,255,0.88)");
+  og.addColorStop(0.78,"rgba(25,50,225,0.52)");
   og.addColorStop(1,"rgba(0,20,140,0)");
   ctx.fillStyle=og;
   ctx.beginPath();
-  ctx.moveTo(w*0.16,10);
-  ctx.bezierCurveTo(w*0.06,85,w*0.24+sway,185,w*0.5+sway*1.2,248*flicker);
-  ctx.bezierCurveTo(w*0.76+sway,185,w*0.94,85,w*0.84,10);
+  ctx.moveTo(w*0.18,8);
+  ctx.bezierCurveTo(w*0.08,76,w*0.24+sway,190,w*0.5+sway*1.2,276*flicker);
+  ctx.bezierCurveTo(w*0.76+sway,190,w*0.92,76,w*0.82,8);
   ctx.closePath();ctx.fill();
+  // Side plasma tongues
   for(let k=-1;k<=1;k+=2){
-    let tw=Math.sin(t*16+k*2)*8;
-    let tg=ctx.createLinearGradient(w/2+k*14,16,w/2+k*10+tw,185);
-    tg.addColorStop(0,"rgba(0,180,255,0.9)");
-    tg.addColorStop(0.5,"rgba(0,75,245,0.68)");
-    tg.addColorStop(1,"rgba(0,25,160,0)");
+    let tw=Math.sin(t*19+k*2.1)*9;
+    let tg=ctx.createLinearGradient(w/2+k*16,14,w/2+k*12+tw,210);
+    tg.addColorStop(0,"rgba(80,230,255,0.9)");
+    tg.addColorStop(0.45,"rgba(0,120,255,0.65)");
+    tg.addColorStop(1,"rgba(10,30,180,0)");
     ctx.fillStyle=tg;
     ctx.beginPath();
-    ctx.moveTo(w/2+k*6,12);
-    ctx.quadraticCurveTo(w/2+k*30+tw,88,w/2+k*12+tw*.7,188);
-    ctx.quadraticCurveTo(w/2+k*2,98,w/2+k*6,12);
+    ctx.moveTo(w/2+k*8,10);
+    ctx.quadraticCurveTo(w/2+k*38+tw,86,w/2+k*14+tw*.7,212);
+    ctx.quadraticCurveTo(w/2+k*3,104,w/2+k*8,10);
     ctx.fill();
   }
-  let ig=ctx.createRadialGradient(w/2,22,2,w/2+sway*.3,68,32*flicker);
+  // Pulsing Mach shock diamonds inside the jet
+  for(let d=0;d<3;d++){
+    let dp=((t*2.6+d*0.33)%1);
+    let dy=22+dp*135,ds=(1-dp*0.65),da=(1-dp)*0.85;
+    let dg=ctx.createRadialGradient(w/2+sway*dp*.5,dy,1,w/2+sway*dp*.5,dy,22*ds);
+    dg.addColorStop(0,"rgba(255,255,255,"+da.toFixed(2)+")");
+    dg.addColorStop(0.45,"rgba(110,240,255,"+(da*.8).toFixed(2)+")");
+    dg.addColorStop(1,"rgba(0,140,255,0)");
+    ctx.fillStyle=dg;
+    ctx.beginPath();ctx.ellipse(w/2+sway*dp*.5,dy,22*ds,11*ds,0,0,Math.PI*2);ctx.fill();
+  }
+  // White-hot thruster core at boot sole
+  let ig=ctx.createRadialGradient(w/2,20,3,w/2+sway*.2,58,36*flicker);
   ig.addColorStop(0,"rgba(255,255,255,1)");
-  ig.addColorStop(0.38,"rgba(150,245,255,0.95)");
-  ig.addColorStop(0.75,"rgba(0,150,255,0.4)");
-  ig.addColorStop(1,"rgba(0,100,255,0)");
+  ig.addColorStop(0.32,"rgba(190,250,255,0.98)");
+  ig.addColorStop(0.68,"rgba(0,190,255,0.55)");
+  ig.addColorStop(1,"rgba(0,110,255,0)");
   ctx.fillStyle=ig;
-  ctx.beginPath();ctx.ellipse(w/2+sway*.2,56,19*flicker,46*flicker,0,0,Math.PI*2);ctx.fill();
-  for(let p=0;p<5;p++){
-    let pr=((t*1.9+p*.21)%1),px=w/2+Math.sin(p*3.7+t*8)*20,py=36+pr*200,pa=(1-pr)*.95;
-    ctx.fillStyle="rgba(60,220,255,"+pa.toFixed(2)+")";
-    ctx.beginPath();ctx.arc(px,py,2.6*(1-pr*.45),0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(w/2+sway*.15,48,24*flicker,44*flicker,0,0,Math.PI*2);ctx.fill();
+  // Plasma sparks
+  for(let p=0;p<7;p++){
+    let pr=((t*2.2+p*.15)%1),px=w/2+Math.sin(p*4.1+t*9)*24,py=28+pr*230,pa=(1-pr)*.95;
+    ctx.fillStyle="rgba(130,240,255,"+pa.toFixed(2)+")";
+    ctx.beginPath();ctx.arc(px,py,2.8*(1-pr*.45),0,Math.PI*2);ctx.fill();
   }
   fireTex.needsUpdate=!0;
 }
@@ -171,17 +195,19 @@ function makeBootFire(bootMesh){
   if(!fm.isMesh)bootMesh.traverse(c=>{if(c.isMesh&&!fm.isMesh)fm=c});
   fm.geometry.computeBoundingBox();
   let b=new (fm.geometry.boundingBox.constructor)().setFromObject(bootMesh);
-  let bw=Math.max(.004,b.max.x-b.min.x),fh=bw*2.0,fw=bw*1.25;
+  let bw=Math.max(.004,b.max.x-b.min.x),fh=bw*2.55,fw=bw*1.45;
   let geo=new re(fw,fh);
   if(!fireMat){
     drawBlueFireTex(0);
-    fireMat=new ae({map:fireTex,emissiveMap:fireTex,emissive:16777215,emissiveIntensity:1.85,toneMapped:!1,transparent:!0,depthWrite:!1,side:2});
+    fireMat=new ae({map:fireTex,emissiveMap:fireTex,emissive:16777215,emissiveIntensity:2.1,toneMapped:!1,transparent:!0,depthWrite:!1,side:2});
   }
-  let p1=new y(geo,fireMat),p2=new y(geo,fireMat);
-  p2.rotation.y=Math.PI/2;
-  p1.position.y=-fh*.42;p2.position.y=-fh*.42;
-  g.add(p1,p2);
-  g.position.set((b.min.x+b.max.x)*.5,b.min.y,(b.min.z+b.max.z)*.5-(b.max.z-b.min.z)*.08);
+  for(let k=0;k<3;k++){
+    let p=new y(geo,fireMat);
+    p.rotation.y=(k*Math.PI)/3;
+    p.position.y=-fh*.42;
+    g.add(p);
+  }
+  g.position.set((b.min.x+b.max.x)*.5,b.min.y+fh*.03,(b.min.z+b.max.z)*.5-(b.max.z-b.min.z)*.08);
   return g;
 }
 let pendingVisorHelmet=null,leftBoot=null,rightBoot=null,toRemove=[];
