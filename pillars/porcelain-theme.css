@@ -1,0 +1,154 @@
+:root {
+  --at-bg: #F4F7FB !important;
+  --at-cyan: #2563EB !important;
+  --at-cyan-dim: rgba(37, 99, 235, 0.72) !important;
+  --at-cyan-glow: rgba(37, 99, 235, 0.2) !important;
+  --at-gold: #7C3AED !important;
+  --at-gold-glow: rgba(124, 58, 237, 0.22) !important;
+  --at-white: #0F172A !important;
+  --at-gray: #475569 !important;
+  --at-glass: rgba(255, 255, 255, 0.82) !important;
+  --at-glass-border: rgba(37, 99, 235, 0.2) !important;
+  --at-glass-card: rgba(255, 255, 255, 0.88) !important;
+}
+
+html, body {
+  background-color: #F4F7FB !important;
+  color: #0F172A !important;
+}
+
+.at-vignette {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(37, 99, 235, 0.08), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(124, 58, 237, 0.09), transparent 48%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(226, 232, 240, 0.5) 100%) !important;
+  box-shadow: none !important;
+}
+
+.at-nav-home-btn,
+.at-menu-capsule,
+.at-left-console,
+.at-carousel-dial-bar,
+.at-pillar-dock,
+.at-sub-pill {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(37, 99, 235, 0.2) !important;
+  color: #0F172A !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+
+.at-nav-home-btn:hover {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+.at-logo-title,
+.at-card-title,
+.at-stage-title,
+.at-modal-title {
+  color: #0F172A !important;
+  text-shadow: none !important;
+}
+
+.at-logo-sub,
+.at-console-header,
+.at-dial-indicator {
+  color: #2563EB !important;
+}
+
+.at-menu-item {
+  color: #475569 !important;
+}
+
+.at-menu-item.is-active,
+.at-console-btn.is-active,
+.at-dock-node.is-current,
+.at-btn-select {
+  background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25) !important;
+}
+
+.at-console-btn {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #475569 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.at-ask-capsule {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border-color: rgba(37, 99, 235, 0.25) !important;
+  color: #2563EB !important;
+}
+
+.at-card,
+.at-card.is-center,
+.at-card-3d,
+.at-module-card,
+.at-detail-modal,
+.at-modal-card,
+.at-search-box {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(37, 99, 235, 0.24) !important;
+  color: #0F172A !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12) !important;
+}
+
+.at-card-visual-header {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(124, 58, 237, 0.14)) !important;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.16) !important;
+}
+
+.at-card-visual-icon {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+  color: #2563EB !important;
+}
+
+.at-card-visual-icon svg {
+  stroke: #2563EB !important;
+}
+
+.at-card-title,
+.at-metric-val,
+.at-card h2,
+.at-card h3,
+.at-card h4,
+.at-card span:not(.at-card-tag),
+.at-card [class*="title"],
+.at-card [class*="val"],
+.at-detail-modal h2,
+.at-detail-modal h3,
+.at-detail-modal p,
+.at-detail-modal li,
+.at-detail-modal span {
+  color: #0F172A !important;
+}
+
+.at-sound-toggle {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(37, 99, 235, 0.22) !important;
+  color: #0F172A !important;
+}
+
+.at-card-desc,
+.at-metric-label,
+.at-syllabus-item,
+.at-dock-node,
+.at-dock-home-btn {
+  color: #475569 !important;
+}
+
+.at-metric-value,
+.at-card-tag {
+  color: #2563EB !important;
+}
+
+.at-dial-dot {
+  background: rgba(15, 23, 42, 0.18) !important;
+}
+
+.at-dial-dot.is-active {
+  background: linear-gradient(90deg, #2563EB, #7C3AED) !important;
+}

@@ -1537,6 +1537,7 @@
       cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="./porcelain-theme.css?v=bust161">
 </head>
 <body>
 
@@ -2571,9 +2572,9 @@
         const positions = new Float32Array(particleCount * 3);
         const colors = new Float32Array(particleCount * 3);
 
-        const colorCyan = new THREE.Color(0x00F0FF);
-        const colorGold = new THREE.Color(0xFFB800);
-        const colorWhite = new THREE.Color(0xFFFFFF);
+        const colorCyan = new THREE.Color(0x2563EB);
+        const colorGold = new THREE.Color(0x7C3AED);
+        const colorWhite = new THREE.Color(0x60A5FA);
 
         for (let i = 0; i < particleCount; i++) {
           positions[i * 3] = (Math.random() - 0.5) * 1600;
@@ -2594,7 +2595,7 @@
           vertexColors: true,
           transparent: true,
           opacity: 0.75,
-          blending: THREE.AdditiveBlending
+          blending: THREE.NormalBlending
         });
 
         particles = new THREE.Points(geometry, particleMaterial);
@@ -2603,11 +2604,11 @@
         // Active Theory Signature Interactive Liquid Mesh Wave Plane (GPU-Accelerated)
         const planeGeo = new THREE.PlaneGeometry(1600, 1100, 16, 12);
         const planeMat = new THREE.MeshBasicMaterial({
-          color: 0x00F0FF,
+          color: 0x2563EB,
           wireframe: true,
           transparent: true,
-          opacity: 0.045,
-          blending: THREE.AdditiveBlending
+          opacity: 0.08,
+          blending: THREE.NormalBlending
         });
         meshPlane = new THREE.Mesh(planeGeo, planeMat);
         meshPlane.position.z = -350;
