@@ -38,40 +38,11 @@ if (sIdx === -1 || eIdx === -1) {
 }
 
 const newArmatureBlock = `let root=new Te;root.name="NAIGC_Mascot_Root";let body=we.scene;body.rotation.y=0;body.position.set(0,0,0);let rigJoints={},leftShoulder=null,rightShoulder=null,leftElbow=null,rightElbow=null,lowerNeck=null,upperNeck=null,headJoint=null,helmetGroup=null,headGroupItem=null,visorMesh=null,visorCanvas=null,visorTex=null;
-function buildCurvedVisor(hm,neckNode){
-  body.updateMatrixWorld(true);
-  let fm=hm.isMesh?hm:null;
-  if(!fm)hm.traverse(c=>{if(c.isMesh&&!fm)fm=c});
-  if(!fm||!fm.geometry)return null;
-  fm.geometry.computeBoundingBox();
-  let wBox=new (fm.geometry.boundingBox.constructor)().setFromObject(hm);
-  let wCenter=new x,wSize=new x;wBox.getCenter(wCenter);wBox.getSize(wSize);
-  let pCenter=neckNode.worldToLocal(wCenter.clone());
-  let pFront=neckNode.worldToLocal(new x(wCenter.x,wCenter.y-wSize.y*.06,wBox.max.z));
-  let pRight=neckNode.worldToLocal(new x(wCenter.x+wSize.x*.375,wCenter.y,wCenter.z));
-  let pTop=neckNode.worldToLocal(new x(wCenter.x,wCenter.y+wSize.y*.245,wCenter.z));
-  let rx=pRight.clone().sub(pCenter),ry=pTop.clone().sub(pCenter),rf=pFront.clone().sub(pCenter);
-  let segX=20,segY=14,pos=[],uvs=[],idx=[];
-  for(let j0=0;j0<=segY;j0++){
-    let v=j0/segY,ny=(v-.5)*2;
-    for(let i0=0;i0<=segX;i0++){
-      let u=i0/segX,nx=(u-.5)*2;
-      let depth=1.08-(nx*nx*.24+ny*ny*.12)*.24;
-      let pt=pCenter.clone().addScaledVector(rx,nx).addScaledVector(ry,ny).addScaledVector(rf,depth);
-      pos.push(pt.x,pt.y,pt.z);uvs.push(u,v);
-    }
-  }
-  for(let j0=0;j0<segY;j0++){
-    for(let i0=0;i0<segX;i0++){
-      let a=j0*(segX+1)+i0,b=a+1,c=a+(segX+1),d=c+1;
-      idx.push(a,b,d,a,d,c);
-    }
-  }
-  let geo=new _BufGeo;geo.setAttribute("position",new _BufAttr(new Float32Array(pos),3));geo.setAttribute("uv",new _BufAttr(new Float32Array(uvs),2));geo.setIndex(idx);geo.computeVertexNormals();
-  visorCanvas=document.createElement("canvas");visorCanvas.width=512;visorCanvas.height=256;
-  visorTex=new _CanvasTex(visorCanvas);visorTex.colorSpace="srgb";visorTex.needsUpdate=!0;
-  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.95,roughness:.15,metalness:.05,envMapIntensity:.06,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-8,polygonOffsetUnits:-8,side:2});
-  let vm=new y(geo,mat);vm.name="NAIGC_Visor_Screen";vm.renderOrder=5;neckNode.add(vm);return vm;
+function attachOrigVisor(vm){
+  visorCanvas=document.createElement("canvas");visorCanvas.width=512;visorCanvas.height=512;
+  visorTex=new _CanvasTex(visorCanvas);visorTex.colorSpace="srgb";visorTex.flipY=!1;visorTex.needsUpdate=!0;
+  vm.material=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.55,roughness:.14,metalness:.08,envMapIntensity:.45});
+  return vm;
 }
 function smoothMeshNormals(geo){
   let pos=geo.attributes.position,norm=geo.attributes.normal;
@@ -123,31 +94,27 @@ function buildChestBadge(cm){
 }
 function drawVisorFace(tMs,eyeShiftX,eyeShiftY){
   if(!visorCanvas||!visorTex)return;
-  let ctx=visorCanvas.getContext("2d"),w=512,h=256;
-  ctx.clearRect(0,0,w,h);
-  ctx.save();
-  ctx.beginPath();ctx.roundRect(4,4,w-8,h-8,118);ctx.clip();
-  let bg=ctx.createRadialGradient(w/2,h/2,18,w/2,h/2,265);
-  bg.addColorStop(0,"#030c1e");bg.addColorStop(1,"#010308");
-  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  let ctx=visorCanvas.getContext("2d"),w=512,h=512;
+  ctx.fillStyle="#0a1632";ctx.fillRect(0,0,w,h);
   let blinkCycle=tMs%2400,blinkScale=1;
   if(blinkCycle<360)blinkScale=Math.max(0.05,1-Math.sin((blinkCycle/360)*Math.PI)*0.95);
   else if(blinkCycle>=480&&blinkCycle<820)blinkScale=Math.max(0.05,1-Math.sin(((blinkCycle-480)/340)*Math.PI)*0.95);
-  let ox=eyeShiftX*32,oy=eyeShiftY*24,sx=1+(1-blinkScale)*0.18;
-  ctx.shadowColor="#00e5ff";ctx.shadowBlur=6+10*blinkScale;ctx.fillStyle="#66f2ff";
-  [-74,74].forEach(dx=>{
-    ctx.save();ctx.translate(w/2+dx+ox,h/2-24+oy);
+  let ox=eyeShiftX*18,oy=eyeShiftY*14,sx=1+(1-blinkScale)*0.18;
+  ctx.save();
+  ctx.shadowColor="#00e5ff";ctx.shadowBlur=8+12*blinkScale;ctx.fillStyle="#66f2ff";
+  [-66,66].forEach(dx=>{
+    ctx.save();ctx.translate(256+dx+ox,130+oy);
     if(blinkScale<0.28){
-      ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=12;ctx.lineCap="round";
-      ctx.moveTo(-26,4);ctx.quadraticCurveTo(0,-10,26,4);ctx.stroke();
+      ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=11;ctx.lineCap="round";
+      ctx.moveTo(-24,4);ctx.quadraticCurveTo(0,-10,24,4);ctx.stroke();
     }else{
       ctx.scale(sx,blinkScale);
-      ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(0,0,22,26,0,0,Math.PI*2);ctx.fill();
     }
     ctx.restore();
   });
   ctx.beginPath();ctx.strokeStyle="#66f2ff";ctx.lineWidth=18;ctx.lineCap="round";
-  ctx.arc(w/2+ox,h/2+12+oy,62,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
+  ctx.arc(256+ox,176+oy,66,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
   ctx.restore();
   visorTex.needsUpdate=!0;
 }
@@ -218,6 +185,7 @@ function makeBootFire(bootMesh){
   return g;
 }
 let pendingVisorHelmet=null,leftBoot=null,rightBoot=null,toRemove=[];
+let origVisorMesh=null;
 body.traverse(e=>{
   let sn=(e.name||"").replace(/^.*ONLY_RIG[:_]?/i,"");
   if(e.isMesh){
@@ -225,10 +193,10 @@ body.traverse(e=>{
     e.castShadow=!0,e.receiveShadow=!0;
     if(e.geometry)smoothMeshNormals(e.geometry);
     if(sn==="Suit_Chest_Logo"){buildChestBadge(e)}
+    else if(e.material&&((e.material.name||"")==="Material.004"||/HELMET_UVMAP/i.test(e.material.map?.name||""))&&!origVisorMesh){origVisorMesh=e}
     else{
       let mats=Array.isArray(e.material)?e.material:[e.material];
       mats.forEach(m=>{if(m){m.flatShading=!1;if(typeof m.metalness==="number")m.metalness=Math.min(m.metalness,.22);if(typeof m.roughness==="number")m.roughness=Math.min(m.roughness,.32);m.envMapIntensity=.72;m.needsUpdate=!0}});
-      if(/^Helmet/i.test(sn)&&!pendingVisorHelmet){pendingVisorHelmet=e}
     }
   }
   if(sn==="Left_Boot"&&!leftBoot){leftBoot=e}
@@ -246,7 +214,7 @@ body.traverse(e=>{
   }
 });
 toRemove.forEach(n=>n.parent&&n.parent.remove(n));
-if(pendingVisorHelmet&&upperNeck){visorMesh=buildCurvedVisor(pendingVisorHelmet,upperNeck.node)}
+if(origVisorMesh){visorMesh=attachOrigVisor(origVisorMesh)}
 drawVisorFace(0,0,0);
 if(upperNeck){
   body.updateMatrixWorld(!0);
