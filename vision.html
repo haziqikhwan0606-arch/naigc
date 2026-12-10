@@ -11,115 +11,105 @@
   <link rel="stylesheet" href="./build/assets/naigc-subpage.css">
 </head>
 <body>
-  <header class="naigc-topbar">
-    <div class="naigc-topbar-left">
-      <a href="./index.html" class="naigc-back-btn" id="naigc-back-home">&larr; Back</a>
-      <div class="naigc-brand-pill">
-        <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" />
-        <span>NAIGC</span>
-      </div>
-    </div>
-    <nav class="naigc-subnav" aria-label="NAIGC Pages">
-      <a href="./about.html">01 About</a>
-      <a href="./vision.html" class="is-active">02 Vision</a>
-      <a href="./mission.html">03 Mission</a>
-      <a href="./contact.html">04 Contact</a>
-    </nav>
-  </header>
+  <canvas id="at-canvas"></canvas>
+  <div class="at-vignette"></div>
 
-  <main class="naigc-main">
-    <div class="naigc-kicker">02 // Vision</div>
-    <h1 class="naigc-hero-title">Driving National AI Leadership &amp; Sustainable Growth</h1>
-    <p class="naigc-lead">
-      Establishing Malaysia as a competitive, trusted, and high-impact artificial intelligence hub for the region and beyond.
-    </p>
+  <div class="at-hud-layer">
+    <header class="at-top-bar">
+      <div class="at-top-left-cluster">
+        <button class="at-nav-home-btn" id="at-btn-back-home" title="Back to Home (Esc)">
+          <svg class="at-home-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>BACK TO HOME</span>
+        </button>
+        <a href="./index.html" class="at-logo-group">
+          <div class="at-logo-brand">
+            <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" class="at-logo-img">
+            <span class="at-logo-title">NAIGC</span>
+          </div>
+          <span class="at-logo-sub">3°09'N 101°42'E &bull; SYS//PAGE.02 VISION</span>
+        </a>
+      </div>
+      <nav class="at-menu-capsule" aria-label="NAIGC Pages">
+        <a href="./about.html" class="at-menu-item">01 ABOUT</a>
+        <a href="./vision.html" class="at-menu-item is-active">02 VISION</a>
+        <a href="./mission.html" class="at-menu-item">03 MISSION</a>
+        <a href="./contact.html" class="at-menu-item">04 CONTACT</a>
+      </nav>
+    </header>
 
-    <section class="naigc-quote-card">
-      <div class="naigc-card-num">NAIGC VISION STATEMENT</div>
-      <p class="naigc-quote-text">
-        TO BE A LEADING NATIONAL AI HUB THAT DRIVES INNOVATION, TALENT DEVELOPMENT AND SUSTAINABLE ECONOMIC GROWTH.
-      </p>
-    </section>
-
-    <div class="naigc-section-head">
-      <h2>Five Strategic Objectives</h2>
-      <span class="naigc-section-tag">CORE DIRECTION</span>
-    </div>
-    <div class="naigc-grid">
-      <div class="naigc-card">
-        <span class="naigc-card-num">OBJECTIVE 01</span>
-        <h3>Develop AI Talent</h3>
-        <p>Build a skilled and future-ready workforce equipped with practical AI literacy, certifications and industry-ready capabilities.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OBJECTIVE 02</span>
-        <h3>Drive Business Adoption</h3>
-        <p>Help SMEs and corporations apply AI for higher productivity, operational efficiency and sustainable growth.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OBJECTIVE 03</span>
-        <h3>Foster Innovation</h3>
-        <p>Support research, development, technology localisation and commercialisation of practical AI solutions and intellectual property.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OBJECTIVE 04</span>
-        <h3>Create Economic Value</h3>
-        <p>Generate new industries, AI-driven entrepreneurship, one-person companies (OPCs) and high-value employment opportunities.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OBJECTIVE 05</span>
-        <h3>Position Malaysia Globally</h3>
-        <p>Build a competitive and trusted AI ecosystem with strong regional and international reach.</p>
+    <div class="at-workspace">
+      <aside class="at-left-console">
+        <div class="at-console-header">EXPLORE // VISION</div>
+        <ul class="at-console-menu">
+          <li><button class="at-console-btn is-active" data-index="0">01. VISION STATEMENT</button></li>
+          <li><button class="at-console-btn" data-index="1">02. STRATEGIC OBJECTIVES</button></li>
+          <li><button class="at-console-btn" data-index="2">03. EXPECTED OUTCOMES</button></li>
+        </ul>
+      </aside>
+      <div class="at-stage-wrap">
+        <section class="at-stage-card" id="at-stage-card"></section>
       </div>
     </div>
 
-    <div class="naigc-section-head">
-      <h2>Expected Value &amp; Ecosystem Outcomes</h2>
-      <span class="naigc-section-tag">NATIONAL IMPACT</span>
+    <div class="at-bottom-center-group">
+      <div class="at-carousel-dial-bar">
+        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 03 //</span>
+        <div class="at-dial-dots">
+          <span class="at-dial-dot is-active"></span>
+          <span class="at-dial-dot"></span>
+          <span class="at-dial-dot"></span>
+        </div>
+      </div>
+      <nav class="at-pillar-dock" aria-label="Page Dock">
+        <button class="at-dock-home-btn" id="at-dock-home-btn">
+          <svg class="at-dock-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>HOME</span>
+        </button>
+        <a href="./about.html" class="at-dock-node">01</a>
+        <a href="./vision.html" class="at-dock-node is-current">02</a>
+        <a href="./mission.html" class="at-dock-node">03</a>
+        <a href="./contact.html" class="at-dock-node">04</a>
+      </nav>
     </div>
-    <div class="naigc-grid-4">
-      <div class="naigc-card">
-        <span class="naigc-card-num">OUTCOME 01</span>
-        <h3>Higher Productivity</h3>
-        <p>Streamlined operations and AI-enabled workflows across SMEs, enterprises and public agencies.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OUTCOME 02</span>
-        <h3>Skilled Employment</h3>
-        <p>Direct talent matching, certification and industry placement for Malaysia’s future workforce.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OUTCOME 03</span>
-        <h3>New Businesses &amp; Startups</h3>
-        <p>Incubation and acceleration of AI-native startups and One-Person Companies (OPCs).</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OUTCOME 04</span>
-        <h3>Industry Transformation</h3>
-        <p>Large-scale digitalisation, smart government services and national AI content assets.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OUTCOME 05</span>
-        <h3>Sustainable &amp; Inclusive Growth</h3>
-        <p>Green AI, ESG alignment and broad access to AI tools across communities and sectors.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">OUTCOME 06</span>
-        <h3>Regional &amp; Global Reach</h3>
-        <p>Positioning Malaysia as a regional hub for AI content, innovation and digital talent.</p>
-      </div>
-    </div>
-  </main>
+  </div>
 
-  <script>
-    document.getElementById('naigc-back-home').addEventListener('click', function (e) {
-      e.preventDefault();
-      if (window.history.length > 1) {
-        window.history.back();
-        setTimeout(function () { window.location.href = './index.html'; }, 350);
-      } else {
-        window.location.href = './index.html';
-      }
+  <script type="module">
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js';
+    initNaigc3DPage({
+      modules: [
+        {
+          html: `
+            <div class="at-card-kicker">01 // NAIGC VISION</div>
+            <h1 class="at-card-title">National AI Leadership &amp; Sustainable Growth</h1>
+            <div class="at-quote-banner">TO BE A LEADING NATIONAL AI HUB THAT DRIVES INNOVATION, TALENT DEVELOPMENT AND SUSTAINABLE ECONOMIC GROWTH.</div>
+            <p class="at-card-lead">Establishing Malaysia as a competitive and trusted AI ecosystem with regional and international reach across education, creative media, enterprise adoption and frontier technologies.</p>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">02 // CORE DIRECTION</div>
+            <h1 class="at-card-title">Five Strategic Objectives</h1>
+            <div class="at-mini-grid">
+              <div class="at-mini-box"><span class="num">OBJECTIVE 01</span><h4>Develop AI Talent</h4><p>Build a skilled and future-ready workforce.</p></div>
+              <div class="at-mini-box"><span class="num">OBJECTIVE 02</span><h4>Drive Business Adoption</h4><p>Help SMEs and corporations apply AI for productivity and growth.</p></div>
+              <div class="at-mini-box"><span class="num">OBJECTIVE 03</span><h4>Foster Innovation</h4><p>Support research, development and commercialisation of AI solutions.</p></div>
+              <div class="at-mini-box"><span class="num">OBJECTIVE 04</span><h4>Create Economic Value</h4><p>Generate new industries, entrepreneurship and employment opportunities.</p></div>
+              <div class="at-mini-box"><span class="num">OBJECTIVE 05</span><h4>Position Malaysia Globally</h4><p>Build a competitive and trusted AI ecosystem with regional and international reach.</p></div>
+            </div>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">03 // NATIONAL IMPACT</div>
+            <h1 class="at-card-title">Expected Value &amp; Ecosystem Outcomes</h1>
+            <div class="at-mini-grid">
+              <div class="at-mini-box"><span class="num">VALUE 01</span><h4>Higher Productivity</h4><p>Streamlined workflows and AI automation across SMEs, enterprises and agencies.</p></div>
+              <div class="at-mini-box"><span class="num">VALUE 02</span><h4>Skilled Employment</h4><p>Certification, upskilling and direct industry talent placement.</p></div>
+              <div class="at-mini-box"><span class="num">VALUE 03</span><h4>New Businesses &amp; Startups</h4><p>Incubation of AI startups and One-Person Companies (OPCs).</p></div>
+              <div class="at-mini-box"><span class="num">VALUE 04</span><h4>Industry Transformation</h4><p>Smart government services, digitalisation and national AI content assets.</p></div>
+              <div class="at-mini-box"><span class="num">VALUE 05</span><h4>Sustainable &amp; Inclusive Growth</h4><p>ESG-aligned, green and accessible AI adoption across Malaysia.</p></div>
+              <div class="at-mini-box"><span class="num">VALUE 06</span><h4>Regional &amp; Global Reach</h4><p>Positioning Malaysia as a regional hub for AI content, innovation and talent.</p></div>
+            </div>`
+        }
+      ]
     });
   </script>
 </body>

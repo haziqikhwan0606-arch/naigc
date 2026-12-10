@@ -11,140 +11,121 @@
   <link rel="stylesheet" href="./build/assets/naigc-subpage.css">
 </head>
 <body>
-  <header class="naigc-topbar">
-    <div class="naigc-topbar-left">
-      <a href="./index.html" class="naigc-back-btn" id="naigc-back-home">&larr; Back</a>
-      <div class="naigc-brand-pill">
-        <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" />
-        <span>NAIGC</span>
-      </div>
-    </div>
-    <nav class="naigc-subnav" aria-label="NAIGC Pages">
-      <a href="./about.html">01 About</a>
-      <a href="./vision.html">02 Vision</a>
-      <a href="./mission.html" class="is-active">03 Mission</a>
-      <a href="./contact.html">04 Contact</a>
-    </nav>
-  </header>
+  <canvas id="at-canvas"></canvas>
+  <div class="at-vignette"></div>
 
-  <main class="naigc-main">
-    <div class="naigc-kicker">03 // Mission</div>
-    <h1 class="naigc-hero-title">Empowering People, Transforming Businesses</h1>
-    <p class="naigc-lead">
-      Executing a phased, commercially sustainable ecosystem across all eight strategic pillars.
-    </p>
+  <div class="at-hud-layer">
+    <header class="at-top-bar">
+      <div class="at-top-left-cluster">
+        <button class="at-nav-home-btn" id="at-btn-back-home" title="Back to Home (Esc)">
+          <svg class="at-home-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>BACK TO HOME</span>
+        </button>
+        <a href="./index.html" class="at-logo-group">
+          <div class="at-logo-brand">
+            <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" class="at-logo-img">
+            <span class="at-logo-title">NAIGC</span>
+          </div>
+          <span class="at-logo-sub">3°09'N 101°42'E &bull; SYS//PAGE.03 MISSION</span>
+        </a>
+      </div>
+      <nav class="at-menu-capsule" aria-label="NAIGC Pages">
+        <a href="./about.html" class="at-menu-item">01 ABOUT</a>
+        <a href="./vision.html" class="at-menu-item">02 VISION</a>
+        <a href="./mission.html" class="at-menu-item is-active">03 MISSION</a>
+        <a href="./contact.html" class="at-menu-item">04 CONTACT</a>
+      </nav>
+    </header>
 
-    <section class="naigc-quote-card">
-      <div class="naigc-card-num">NAIGC MISSION STATEMENT</div>
-      <p class="naigc-quote-text">
-        TO DEVELOP AN INCLUSIVE AND COMMERCIAL AI ECOSYSTEM THAT EMPOWERS PEOPLE, TRANSFORMS BUSINESSES AND CREATES NEW OPPORTUNITIES FOR MALAYSIA.
-      </p>
-    </section>
-
-    <div class="naigc-section-head">
-      <h2>Implementation Strategy</h2>
-      <span class="naigc-section-tag">FIVE EXECUTION PILLARS</span>
-    </div>
-    <div class="naigc-grid">
-      <div class="naigc-card">
-        <span class="naigc-card-num">01 // PHASED ROLLOUT</span>
-        <h3>Progressive Expansion</h3>
-        <p>Progressive implementation across 8 pillars with quick wins and scalable expansion.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">02 // STRATEGIC PARTNERSHIP</span>
-        <h3>Multi-Stakeholder Collaboration</h3>
-        <p>Collaboration with government agencies, industry, academia and technology partners (e.g., Arkib Negara Malaysia, Bloomway.ai).</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">03 // INFRASTRUCTURE &amp; FACILITIES</span>
-        <h3>Dedicated AI Hub</h3>
-        <p>Establish AI studio, training, R&amp;D, data and innovation facilities at KLEH / Menara Olympia (13,000 sqft – conceptual).</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">04 // TALENT &amp; CAPABILITY</span>
-        <h3>Talent Pipeline</h3>
-        <p>Build a pipeline of AI talent through training, certification, internships and industry placements.</p>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">05 // COMMERCIALISATION &amp; SUSTAINABILITY</span>
-        <h3>Self-Sustaining Revenue</h3>
-        <p>Deliver revenue through training, content production, AI solutions, licensing, managed services and strategic projects (including NAIGC–Arkib Malaysia AI Content Project).</p>
-      </div>
-    </div>
-
-    <div class="naigc-section-head">
-      <h2>Indicative Implementation Roadmap</h2>
-      <span class="naigc-section-tag">36-MONTH EXECUTION</span>
-    </div>
-    <div class="naigc-grid-4">
-      <div class="naigc-card">
-        <span class="naigc-card-num">PHASE 1 · 0–6 MONTHS</span>
-        <h3>Foundation &amp; Setup</h3>
-        <ul>
-          <li>Set up governance</li>
-          <li>Finalise partnerships</li>
-          <li>Facility preparation</li>
-          <li>Pilot projects</li>
+    <div class="at-workspace">
+      <aside class="at-left-console">
+        <div class="at-console-header">EXPLORE // MISSION</div>
+        <ul class="at-console-menu">
+          <li><button class="at-console-btn is-active" data-index="0">01. MISSION STATEMENT</button></li>
+          <li><button class="at-console-btn" data-index="1">02. STRATEGY</button></li>
+          <li><button class="at-console-btn" data-index="2">03. 36-MO ROADMAP</button></li>
+          <li><button class="at-console-btn" data-index="3">04. REVENUE MODEL</button></li>
         </ul>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">PHASE 2 · 6–12 MONTHS</span>
-        <h3>Core Launch</h3>
-        <ul>
-          <li>Launch key services (Academy, Studio, OPC)</li>
-          <li>Initial commercialisation</li>
-          <li>Build talent pipeline</li>
-          <li>Expand project portfolio</li>
-        </ul>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">PHASE 3 · 12–24 MONTHS</span>
-        <h3>Scale &amp; Localise</h3>
-        <ul>
-          <li>Scale to enterprise &amp; government projects</li>
-          <li>R&amp;D and innovation rollout</li>
-          <li>Technology localisation</li>
-          <li>Regional collaboration</li>
-        </ul>
-      </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">PHASE 4 · 24–36 MONTHS</span>
-        <h3>Maturity &amp; Regional Reach</h3>
-        <ul>
-          <li>Full ecosystem operation</li>
-          <li>Revenue diversification</li>
-          <li>National and regional expansion</li>
-          <li>Long-term sustainability</li>
-        </ul>
+      </aside>
+      <div class="at-stage-wrap">
+        <section class="at-stage-card" id="at-stage-card"></section>
       </div>
     </div>
 
-    <div class="naigc-section-head">
-      <h2>Multi-Revenue Diversification Model (Illustrative Mix)</h2>
-      <span class="naigc-section-tag">FINANCIAL SUSTAINABILITY</span>
+    <div class="at-bottom-center-group">
+      <div class="at-carousel-dial-bar">
+        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 04 //</span>
+        <div class="at-dial-dots">
+          <span class="at-dial-dot is-active"></span>
+          <span class="at-dial-dot"></span>
+          <span class="at-dial-dot"></span>
+          <span class="at-dial-dot"></span>
+        </div>
+      </div>
+      <nav class="at-pillar-dock" aria-label="Page Dock">
+        <button class="at-dock-home-btn" id="at-dock-home-btn">
+          <svg class="at-dock-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>HOME</span>
+        </button>
+        <a href="./about.html" class="at-dock-node">01</a>
+        <a href="./vision.html" class="at-dock-node">02</a>
+        <a href="./mission.html" class="at-dock-node is-current">03</a>
+        <a href="./contact.html" class="at-dock-node">04</a>
+      </nav>
     </div>
-    <div class="naigc-pill-row">
-      <span class="naigc-pill">Education · 20%</span>
-      <span class="naigc-pill">Creative · 15%</span>
-      <span class="naigc-pill">Workforce · 15%</span>
-      <span class="naigc-pill">Business Solutions · 15%</span>
-      <span class="naigc-pill">Enterprise · 10%</span>
-      <span class="naigc-pill">Entrepreneurship · 10%</span>
-      <span class="naigc-pill">Research · 10%</span>
-      <span class="naigc-pill">Technology · 5%</span>
-    </div>
-  </main>
+  </div>
 
-  <script>
-    document.getElementById('naigc-back-home').addEventListener('click', function (e) {
-      e.preventDefault();
-      if (window.history.length > 1) {
-        window.history.back();
-        setTimeout(function () { window.location.href = './index.html'; }, 350);
-      } else {
-        window.location.href = './index.html';
-      }
+  <script type="module">
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js';
+    initNaigc3DPage({
+      modules: [
+        {
+          html: `
+            <div class="at-card-kicker">01 // NAIGC MISSION</div>
+            <h1 class="at-card-title">Empowering People, Transforming Businesses</h1>
+            <div class="at-quote-banner">TO DEVELOP AN INCLUSIVE AND COMMERCIAL AI ECOSYSTEM THAT EMPOWERS PEOPLE, TRANSFORMS BUSINESSES AND CREATES NEW OPPORTUNITIES FOR MALAYSIA.</div>
+            <p class="at-card-lead">Executing a phased, self-sustaining multi-stakeholder model that integrates education, creative content, business solutions, enterprise projects, entrepreneurship, R&amp;D and emerging technologies.</p>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">02 // EXECUTION STRATEGY</div>
+            <h1 class="at-card-title">Implementation Strategy</h1>
+            <div class="at-mini-grid">
+              <div class="at-mini-box"><span class="num">01 // PHASED ROLLOUT</span><h4>Progressive Expansion</h4><p>Progressive implementation across 8 pillars with quick wins and scalable expansion.</p></div>
+              <div class="at-mini-box"><span class="num">02 // STRATEGIC PARTNERSHIP</span><h4>Public &amp; Industry</h4><p>Collaboration with government agencies, industry, academia and technology partners (e.g., Arkib Negara Malaysia, Bloomway.ai).</p></div>
+              <div class="at-mini-box"><span class="num">03 // INFRASTRUCTURE</span><h4>Dedicated AI Hub</h4><p>Establish AI studio, training, R&amp;D, data and innovation facilities at KLEH / Menara Olympia (13,000 sqft – conceptual).</p></div>
+              <div class="at-mini-box"><span class="num">04 // CAPABILITY</span><h4>Talent Pipeline</h4><p>Build a pipeline of AI talent through training, certification, internships and industry placements.</p></div>
+              <div class="at-mini-box"><span class="num">05 // COMMERCIALISATION</span><h4>Sustainability</h4><p>Deliver revenue via training, content production, AI solutions, licensing, managed services &amp; NAIGC–Arkib Malaysia AI Content Project.</p></div>
+            </div>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">03 // INDICATIVE ROADMAP</div>
+            <h1 class="at-card-title">36-Month Implementation Roadmap</h1>
+            <div class="at-mini-grid">
+              <div class="at-mini-box"><span class="num">PHASE 1 · 0–6 MONTHS</span><h4>Foundation</h4><ul><li>Set up governance</li><li>Finalise partnerships</li><li>Facility preparation</li><li>Pilot projects</li></ul></div>
+              <div class="at-mini-box"><span class="num">PHASE 2 · 6–12 MONTHS</span><h4>Core Launch</h4><ul><li>Launch Academy, Studio &amp; OPC</li><li>Initial commercialisation</li><li>Build talent pipeline</li><li>Expand project portfolio</li></ul></div>
+              <div class="at-mini-box"><span class="num">PHASE 3 · 12–24 MONTHS</span><h4>Scale &amp; Localise</h4><ul><li>Enterprise &amp; govt projects</li><li>R&amp;D and innovation rollout</li><li>Technology localisation</li><li>Regional collaboration</li></ul></div>
+              <div class="at-mini-box"><span class="num">PHASE 4 · 24–36 MONTHS</span><h4>Full Ecosystem</h4><ul><li>Full ecosystem operation</li><li>Revenue diversification</li><li>National &amp; regional expansion</li><li>Long-term sustainability</li></ul></div>
+            </div>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">04 // BUSINESS MODEL &amp; SUSTAINABILITY</div>
+            <h1 class="at-card-title">Multi-Revenue Diversification Mix</h1>
+            <p class="at-card-lead">Illustrative portfolio mix across all eight pillars to ensure recurring, scalable and self-sustaining operations:</p>
+            <div class="at-pill-list">
+              <span class="at-pill-tag">Education · 20%</span>
+              <span class="at-pill-tag">Creative · 15%</span>
+              <span class="at-pill-tag">Workforce · 15%</span>
+              <span class="at-pill-tag">Business Solutions · 15%</span>
+              <span class="at-pill-tag">Enterprise · 10%</span>
+              <span class="at-pill-tag">Entrepreneurship · 10%</span>
+              <span class="at-pill-tag">Research · 10%</span>
+              <span class="at-pill-tag">Technology · 5%</span>
+            </div>`
+        }
+      ]
     });
   </script>
 </body>

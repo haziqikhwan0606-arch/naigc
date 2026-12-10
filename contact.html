@@ -11,115 +11,139 @@
   <link rel="stylesheet" href="./build/assets/naigc-subpage.css">
 </head>
 <body>
-  <header class="naigc-topbar">
-    <div class="naigc-topbar-left">
-      <a href="./index.html" class="naigc-back-btn" id="naigc-back-home">&larr; Back</a>
-      <div class="naigc-brand-pill">
-        <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" />
-        <span>NAIGC</span>
-      </div>
-    </div>
-    <nav class="naigc-subnav" aria-label="NAIGC Pages">
-      <a href="./about.html">01 About</a>
-      <a href="./vision.html">02 Vision</a>
-      <a href="./mission.html">03 Mission</a>
-      <a href="./contact.html" class="is-active">04 Contact</a>
-    </nav>
-  </header>
+  <canvas id="at-canvas"></canvas>
+  <div class="at-vignette"></div>
 
-  <main class="naigc-main">
-    <div class="naigc-kicker">04 // Contact</div>
-    <h1 class="naigc-hero-title">Connect with NAIGC</h1>
-    <p class="naigc-lead">
-      Engage with the National Artificial Intelligence Centre Initiative for industry collaboration, government deployment, training programmes or ecosystem partnerships.
-    </p>
-
-    <div class="naigc-grid">
-      <div class="naigc-card">
-        <span class="naigc-card-num">LOCATION · CONCEPTUAL HUB</span>
-        <h3>Kuala Lumpur, Malaysia</h3>
-        <p>Coordinates: 3°09'N 101°42'E</p>
-        <p style="margin-top:8px;">Planned Infrastructure &amp; Facilities: KLEH / Menara Olympia (13,000 sqft – conceptual) housing AI Studio, Training, R&amp;D, Data &amp; Innovation spaces.</p>
+  <div class="at-hud-layer">
+    <header class="at-top-bar">
+      <div class="at-top-left-cluster">
+        <button class="at-nav-home-btn" id="at-btn-back-home" title="Back to Home (Esc)">
+          <svg class="at-home-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>BACK TO HOME</span>
+        </button>
+        <a href="./index.html" class="at-logo-group">
+          <div class="at-logo-brand">
+            <img src="./build/assets/logo-XvVq9OjC.png" alt="NAIGC" class="at-logo-img">
+            <span class="at-logo-title">NAIGC</span>
+          </div>
+          <span class="at-logo-sub">3°09'N 101°42'E &bull; SYS//PAGE.04 CONTACT</span>
+        </a>
       </div>
-      <div class="naigc-card">
-        <span class="naigc-card-num">PARTNERSHIP TRACKS</span>
-        <h3>Commercial &amp; Partnership Approach</h3>
-        <ul>
-          <li><strong>Industry Collaboration:</strong> Co-development, solution deployment &amp; market expansion</li>
-          <li><strong>Government Engagement:</strong> Strategic projects, grants, co-funding &amp; programme implementation</li>
-          <li><strong>Ecosystem Partnership:</strong> Technology providers, investors, training providers &amp; industry associations</li>
+      <nav class="at-menu-capsule" aria-label="NAIGC Pages">
+        <a href="./about.html" class="at-menu-item">01 ABOUT</a>
+        <a href="./vision.html" class="at-menu-item">02 VISION</a>
+        <a href="./mission.html" class="at-menu-item">03 MISSION</a>
+        <a href="./contact.html" class="at-menu-item is-active">04 CONTACT</a>
+      </nav>
+    </header>
+
+    <div class="at-workspace">
+      <aside class="at-left-console">
+        <div class="at-console-header">EXPLORE // CONTACT</div>
+        <ul class="at-console-menu">
+          <li><button class="at-console-btn is-active" data-index="0">01. SEND INQUIRY</button></li>
+          <li><button class="at-console-btn" data-index="1">02. HUB &amp; TRACKS</button></li>
         </ul>
+      </aside>
+      <div class="at-stage-wrap">
+        <section class="at-stage-card" id="at-stage-card"></section>
       </div>
     </div>
 
-    <div class="naigc-section-head">
-      <h2>Send an Inquiry</h2>
-      <span class="naigc-section-tag">ECOSYSTEM ENGAGEMENT DESK</span>
+    <div class="at-bottom-center-group">
+      <div class="at-carousel-dial-bar">
+        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 02 //</span>
+        <div class="at-dial-dots">
+          <span class="at-dial-dot is-active"></span>
+          <span class="at-dial-dot"></span>
+        </div>
+      </div>
+      <nav class="at-pillar-dock" aria-label="Page Dock">
+        <button class="at-dock-home-btn" id="at-dock-home-btn">
+          <svg class="at-dock-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>HOME</span>
+        </button>
+        <a href="./about.html" class="at-dock-node">01</a>
+        <a href="./vision.html" class="at-dock-node">02</a>
+        <a href="./mission.html" class="at-dock-node">03</a>
+        <a href="./contact.html" class="at-dock-node is-current">04</a>
+      </nav>
     </div>
-    <div class="naigc-card">
-      <form class="naigc-form" id="naigc-contact-form">
-        <div class="naigc-form-row">
-          <div class="naigc-field">
-            <label for="c-name">Full Name</label>
-            <input id="c-name" type="text" required placeholder="Your name" />
-          </div>
-          <div class="naigc-field">
-            <label for="c-email">Email Address</label>
-            <input id="c-email" type="email" required placeholder="name@organisation.my" />
-          </div>
-        </div>
-        <div class="naigc-form-row">
-          <div class="naigc-field">
-            <label for="c-org">Organisation / Agency</label>
-            <input id="c-org" type="text" placeholder="Company, university or government agency" />
-          </div>
-          <div class="naigc-field">
-            <label for="c-track">Pillar / Partnership Track</label>
-            <select id="c-track">
-              <option>Industry Collaboration</option>
-              <option>Government Engagement</option>
-              <option>Ecosystem Partnership</option>
-              <option>Pillar 01 · AI Academy</option>
-              <option>Pillar 02 · AI Creative Studio</option>
-              <option>Pillar 03 · AI Workforce &amp; Talent</option>
-              <option>Pillar 04 · AI Business Solutions</option>
-              <option>Pillar 05 · AI Enterprise &amp; Govt Solutions</option>
-              <option>Pillar 06 · AI Entrepreneurship &amp; OPC</option>
-              <option>Pillar 07 · AI Research &amp; Innovation</option>
-              <option>Pillar 08 · AI Future Technology</option>
-            </select>
-          </div>
-        </div>
-        <div class="naigc-field">
-          <label for="c-msg">Message</label>
-          <textarea id="c-msg" rows="4" required placeholder="Share your project scope, training needs or partnership proposal..."></textarea>
-        </div>
-        <div>
-          <button type="submit" class="naigc-submit-btn">Submit Inquiry</button>
-          <p id="c-status" style="margin-top:12px;font-size:14px;color:#00f0ff;display:none;"></p>
-        </div>
-      </form>
-    </div>
-  </main>
+  </div>
 
-  <script>
-    document.getElementById('naigc-back-home').addEventListener('click', function (e) {
-      e.preventDefault();
-      if (window.history.length > 1) {
-        window.history.back();
-        setTimeout(function () { window.location.href = './index.html'; }, 350);
-      } else {
-        window.location.href = './index.html';
+  <script type="module">
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js';
+    initNaigc3DPage({
+      modules: [
+        {
+          html: `
+            <div class="at-card-kicker">01 // ECOSYSTEM ENGAGEMENT DESK</div>
+            <h1 class="at-card-title">Connect with NAIGC</h1>
+            <form class="at-form" id="naigc-contact-form">
+              <div class="at-form-row">
+                <div class="at-field"><label for="c-name">Full Name</label><input id="c-name" type="text" required placeholder="Your name" /></div>
+                <div class="at-field"><label for="c-email">Email Address</label><input id="c-email" type="email" required placeholder="name@organisation.my" /></div>
+              </div>
+              <div class="at-form-row">
+                <div class="at-field"><label for="c-org">Organisation / Agency</label><input id="c-org" type="text" placeholder="Company, university or government agency" /></div>
+                <div class="at-field"><label for="c-track">Pillar / Partnership Track</label>
+                  <select id="c-track">
+                    <option>Industry Collaboration</option>
+                    <option>Government Engagement</option>
+                    <option>Ecosystem Partnership</option>
+                    <option>Pillar 01 · AI Academy</option>
+                    <option>Pillar 02 · AI Creative Studio</option>
+                    <option>Pillar 03 · AI Workforce &amp; Talent</option>
+                    <option>Pillar 04 · AI Business Solutions</option>
+                    <option>Pillar 05 · AI Enterprise &amp; Govt Solutions</option>
+                    <option>Pillar 06 · AI Entrepreneurship &amp; OPC</option>
+                    <option>Pillar 07 · AI Research &amp; Innovation</option>
+                    <option>Pillar 08 · AI Future Technology</option>
+                  </select>
+                </div>
+              </div>
+              <div class="at-field"><label for="c-msg">Message</label><textarea id="c-msg" rows="3" required placeholder="Share your project scope, training needs or partnership proposal..."></textarea></div>
+              <div>
+                <button type="submit" class="at-submit-btn">Submit Inquiry</button>
+                <p id="c-status" style="margin-top:10px;font-size:13px;color:#00F0FF;display:none;"></p>
+              </div>
+            </form>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">02 // HUB &amp; PARTNERSHIP APPROACH</div>
+            <h1 class="at-card-title">Location &amp; Engagement Tracks</h1>
+            <div class="at-mini-grid">
+              <div class="at-mini-box">
+                <span class="num">CONCEPTUAL HUB</span><h4>Kuala Lumpur, Malaysia</h4>
+                <p>Coordinates: 3°09'N 101°42'E</p>
+                <p style="margin-top:6px;">Planned Facilities: KLEH / Menara Olympia (13,000 sqft – conceptual) for AI Studio, Training, R&amp;D, Data &amp; Innovation.</p>
+              </div>
+              <div class="at-mini-box">
+                <span class="num">COMMERCIAL APPROACH</span><h4>Partnership Tracks</h4>
+                <ul>
+                  <li><strong>Industry Collaboration:</strong> Co-development, solution deployment &amp; market expansion</li>
+                  <li><strong>Government Engagement:</strong> Strategic projects, grants, co-funding &amp; programme implementation</li>
+                  <li><strong>Ecosystem Partnership:</strong> Tech providers, investors, training providers &amp; associations</li>
+                </ul>
+              </div>
+            </div>`
+        }
+      ],
+      onRender(idx) {
+        if (idx !== 0) return;
+        const form = document.getElementById('naigc-contact-form');
+        if (!form) return;
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('c-name').value.trim();
+          const track = document.getElementById('c-track').value;
+          const st = document.getElementById('c-status');
+          st.textContent = 'Thank you, ' + name + '. Your inquiry for "' + track + '" has been recorded.';
+          st.style.display = 'block';
+          form.reset();
+        });
       }
-    });
-    document.getElementById('naigc-contact-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('c-name').value.trim();
-      var track = document.getElementById('c-track').value;
-      var st = document.getElementById('c-status');
-      st.textContent = 'Thank you, ' + name + '. Your inquiry for "' + track + '" has been recorded.';
-      st.style.display = 'block';
-      this.reset();
     });
   </script>
 </body>
