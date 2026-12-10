@@ -1,4 +1,5 @@
 
+
 const fs = require('fs');
 const cp = require('child_process');
 
@@ -39,20 +40,23 @@ if (sIdx === -1 || eIdx === -1) {
 const newArmatureBlock = `let root=new Te;root.name="NAIGC_Mascot_Root";let body=we.scene;body.rotation.y=0;body.position.set(0,0,0);let rigJoints={},leftShoulder=null,rightShoulder=null,leftElbow=null,rightElbow=null,lowerNeck=null,upperNeck=null,headJoint=null,helmetGroup=null,headGroupItem=null,visorMesh=null,visorCanvas=null,visorTex=null;
 function buildCurvedVisor(hm,neckNode){
   body.updateMatrixWorld(true);
-  hm.geometry.computeBoundingBox();
-  let wBox=new (hm.geometry.boundingBox.constructor)().setFromObject(hm);
+  let fm=hm.isMesh?hm:null;
+  if(!fm)hm.traverse(c=>{if(c.isMesh&&!fm)fm=c});
+  if(!fm||!fm.geometry)return null;
+  fm.geometry.computeBoundingBox();
+  let wBox=new (fm.geometry.boundingBox.constructor)().setFromObject(hm);
   let wCenter=new x,wSize=new x;wBox.getCenter(wCenter);wBox.getSize(wSize);
   let pCenter=neckNode.worldToLocal(wCenter.clone());
-  let pFront=neckNode.worldToLocal(new x(wCenter.x,wCenter.y-wSize.y*.065,wBox.max.z));
-  let pRight=neckNode.worldToLocal(new x(wCenter.x+wSize.x*.465,wCenter.y,wCenter.z));
-  let pTop=neckNode.worldToLocal(new x(wCenter.x,wCenter.y+wSize.y*.295,wCenter.z));
+  let pFront=neckNode.worldToLocal(new x(wCenter.x,wCenter.y-wSize.y*.06,wBox.max.z));
+  let pRight=neckNode.worldToLocal(new x(wCenter.x+wSize.x*.375,wCenter.y,wCenter.z));
+  let pTop=neckNode.worldToLocal(new x(wCenter.x,wCenter.y+wSize.y*.245,wCenter.z));
   let rx=pRight.clone().sub(pCenter),ry=pTop.clone().sub(pCenter),rf=pFront.clone().sub(pCenter);
   let segX=20,segY=14,pos=[],uvs=[],idx=[];
   for(let j0=0;j0<=segY;j0++){
     let v=j0/segY,ny=(v-.5)*2;
     for(let i0=0;i0<=segX;i0++){
       let u=i0/segX,nx=(u-.5)*2;
-      let depth=1.16-(nx*nx*.24+ny*ny*.12)*.24;
+      let depth=1.08-(nx*nx*.24+ny*ny*.12)*.24;
       let pt=pCenter.clone().addScaledVector(rx,nx).addScaledVector(ry,ny).addScaledVector(rf,depth);
       pos.push(pt.x,pt.y,pt.z);uvs.push(u,v);
     }
@@ -66,7 +70,7 @@ function buildCurvedVisor(hm,neckNode){
   let geo=new _BufGeo;geo.setAttribute("position",new _BufAttr(new Float32Array(pos),3));geo.setAttribute("uv",new _BufAttr(new Float32Array(uvs),2));geo.setIndex(idx);geo.computeVertexNormals();
   visorCanvas=document.createElement("canvas");visorCanvas.width=512;visorCanvas.height=256;
   visorTex=new _CanvasTex(visorCanvas);visorTex.colorSpace="srgb";visorTex.needsUpdate=!0;
-  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.85,roughness:.10,metalness:.10,envMapIntensity:.22,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-8,polygonOffsetUnits:-8,side:2});
+  let mat=new ae({name:"NAIGC_OLED_Visor",map:visorTex,emissiveMap:visorTex,emissive:16777215,emissiveIntensity:0.95,roughness:.15,metalness:.05,envMapIntensity:.06,transparent:!0,depthWrite:!0,polygonOffset:!0,polygonOffsetFactor:-8,polygonOffsetUnits:-8,side:2});
   let vm=new y(geo,mat);vm.name="NAIGC_Visor_Screen";vm.renderOrder=5;neckNode.add(vm);return vm;
 }
 function smoothMeshNormals(geo){
@@ -229,6 +233,7 @@ body.traverse(e=>{
   }
   if(sn==="Left_Boot"&&!leftBoot){leftBoot=e}
   else if(sn==="Right_Boot"&&!rightBoot){rightBoot=e}
+  if(/^Helmet(?:\.001|001)$/i.test(sn)&&(e.isMesh||e.children?.some(c=>c.isMesh))&&!pendingVisorHelmet){pendingVisorHelmet=e}
   if(!e.isMesh&&sn==="Helmet"&&!helmetGroup){helmetGroup=e}
   if(sn&&/Joint/i.test(sn)){
     let hasChildElbow=e.children?.some(c=>/Elbow_Joint/i.test(c.name));
@@ -260,9 +265,13 @@ if(upperNeck){
 }
 if(pendingVisorHelmet){
   body.updateMatrixWorld(!0);
-  pendingVisorHelmet.geometry.computeBoundingBox();
-  let hb=new (pendingVisorHelmet.geometry.boundingBox.constructor)().setFromObject(pendingVisorHelmet);
-  body.position.x-=((hb.min.x+hb.max.x)*.5);
+  let fm=pendingVisorHelmet.isMesh?pendingVisorHelmet:null;
+  if(!fm)pendingVisorHelmet.traverse(c=>{if(c.isMesh&&!fm)fm=c});
+  if(fm&&fm.geometry){
+    fm.geometry.computeBoundingBox();
+    let hb=new (fm.geometry.boundingBox.constructor)().setFromObject(pendingVisorHelmet);
+    body.position.x-=((hb.min.x+hb.max.x)*.5);
+  }
 }
 root.add(body);
 body.updateMatrixWorld(!0);
