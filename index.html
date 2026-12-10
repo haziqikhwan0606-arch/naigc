@@ -306,6 +306,17 @@
       background: transparent !important;
     }
 
+    html, body {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
     /* 3D Mascot Stage layer (positioned strictly IN FRONT OF dark atmosphere) */
     .mq4-stage {
       z-index: 4 !important;
@@ -2725,6 +2736,8 @@
           if (window.__naigcUpdateStage) window.__naigcUpdateStage();
           if (window.scrollY >= 4250 || attempts > 30) {
             clearInterval(timer);
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
           }
         }, 50);
       }
