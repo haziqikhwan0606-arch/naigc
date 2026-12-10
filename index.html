@@ -2698,20 +2698,15 @@
     </div>
   </div>
 
-  <div id="naigc-warp-flash" aria-hidden="true"
-    style="position:fixed;inset:0;z-index:99995;pointer-events:none;opacity:0;transform:scale(0.7);background:radial-gradient(circle at 50% 48%, rgba(255,255,255,0.98) 0%, rgba(125,249,255,0.88) 28%, rgba(37,99,235,0.45) 60%, rgba(244,247,251,0) 100%);will-change:opacity,transform;">
-  </div>
-
   <script>
     (function () {
       const heroEl = document.getElementById('naigc-hero-scrolltide');
       const video = document.getElementById('naigc-hero-video');
-      const warpFlash = document.getElementById('naigc-warp-flash');
 
       if (!heroEl || !video) return;
 
-      // Play aibaru.mp4 all the way to the final 0.55s, then trigger Warp Flash-Zoom into live 3D mascot + staggered 8 pillars
-      const CROSSFADE_LEAD = 0.55;
+      // Silky 1.35s pure-GPU opacity dissolve into the twilight 3D mascot + staggered 8 pillars (zero filter stutter, zero white flash)
+      const CROSSFADE_LEAD = 1.4;
       let pillarsRevealed = false;
       let introStarted = false;
       let crossfadedTo3D = false;
@@ -2745,46 +2740,36 @@
 
           const cards = document.querySelectorAll('#naigc-pillars .naigc-holo-projection');
           cards.forEach((c) => {
+            const isLeft = c.classList.contains('naigc-proj-left');
             c.style.opacity = '0';
-            c.style.transform = 'translateY(14px) scale(0.96)';
-            c.style.transition = 'opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+            c.style.transform = `translate3d(${isLeft ? '-22px' : '22px'}, 0, 0)`;
+            c.style.transition = 'opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
           });
 
           ensureScrolledToMascotStage();
 
-          heroEl.style.transition = 'opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease';
-          heroEl.style.transform = 'scale(1.12)';
-          heroEl.style.filter = 'brightness(1.55) blur(4px)';
+          // Pure GPU opacity dissolve (no filter blur, no scale jump, no white flash)
+          heroEl.style.transition = 'opacity 1.35s cubic-bezier(0.4, 0, 0.2, 1)';
           heroEl.style.opacity = '0';
 
-          if (warpFlash) {
-            warpFlash.style.transition = 'opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1)';
-            warpFlash.style.opacity = '0.94';
-            warpFlash.style.transform = 'scale(1.22)';
-          }
-
+          // Greet with Hi wave as the mascot emerges
           setTimeout(() => {
-            if (warpFlash) {
-              warpFlash.style.transition = 'opacity 0.65s ease-out, transform 0.65s ease-out';
-              warpFlash.style.opacity = '0';
-              warpFlash.style.transform = 'scale(1.48)';
-            }
             if (typeof window.__triggerHiWave === 'function') window.__triggerHiWave();
-          }, 260);
+          }, 650);
 
+          // Glide 8 pillar cards in gently after mascot is revealed
           cards.forEach((c, idx) => {
             setTimeout(() => {
               c.style.opacity = '';
               c.style.transform = '';
-            }, 360 + (idx % 4) * 75);
+            }, 780 + (idx % 4) * 90);
           });
 
           setTimeout(() => {
             heroEl.style.visibility = 'hidden';
             heroEl.style.display = 'none';
-            if (warpFlash) warpFlash.style.display = 'none';
             try { video.pause(); } catch (e) { }
-          }, 950);
+          }, 1450);
         }
       }
 
