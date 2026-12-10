@@ -214,8 +214,8 @@ let pendingVisorHelmet=null,leftBoot=null,rightBoot=null,toRemove=[];
 let origVisorMesh=null,silhouetteMeshes=[];
 let silhouetteMat=new _ShaderMat({
   uniforms:{uTime:{value:0}},
-  vertexShader:'uniform float uTime;varying vec3 vWorldPos;void main(){float pulse=0.078+0.024*sin(uTime*3.6);vec3 pos=position+normal*pulse;vec4 wp=modelMatrix*vec4(pos,1.0);vWorldPos=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
-  fragmentShader:'uniform float uTime;varying vec3 vWorldPos;void main(){float wave=0.5+0.5*sin(vWorldPos.y*20.0-uTime*5.2);float sweep=smoothstep(0.45,1.0,sin(vWorldPos.y*6.5-uTime*3.0));vec3 cyan=vec3(0.0,0.96,1.0);vec3 violet=vec3(0.68,0.28,1.0);vec3 white=vec3(0.95,1.0,1.0);vec3 col=mix(violet,cyan,wave);col=mix(col,white,sweep*0.85);float alpha=0.82+0.18*wave;gl_FragColor=vec4(col,alpha);}',
+  vertexShader:'precision mediump float;attribute vec3 position;attribute vec3 normal;uniform mat4 modelMatrix;uniform mat4 viewMatrix;uniform mat4 projectionMatrix;uniform float uTime;varying vec3 vWorldPos;void main(){float pulse=0.042+0.012*sin(uTime*3.5);vec3 pos=position+normal*pulse;vec4 wp=modelMatrix*vec4(pos,1.0);vWorldPos=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
+  fragmentShader:'precision mediump float;uniform float uTime;varying vec3 vWorldPos;void main(){float ang=atan(vWorldPos.x,vWorldPos.z+0.001);float streak1=smoothstep(0.35,0.95,sin(vWorldPos.y*9.0-uTime*5.5+ang*2.0));float streak2=smoothstep(0.55,0.98,sin(vWorldPos.y*14.0+uTime*4.2-ang*3.0));float energy=max(streak1,streak2);vec3 deepBlue=vec3(0.02,0.45,0.95);vec3 cyan=vec3(0.0,0.96,1.0);vec3 violet=vec3(0.68,0.22,1.0);vec3 white=vec3(0.95,1.0,1.0);vec3 col=mix(deepBlue,violet,0.5+0.5*sin(uTime*2.0+vWorldPos.y*4.0));col=mix(col,cyan,streak1);col=mix(col,white,energy*0.75);float alpha=0.25+0.75*energy;gl_FragColor=vec4(col,alpha);}',
   side:1,transparent:!0,depthWrite:!1,depthTest:!0,toneMapped:!1
 });
 body.traverse(e=>{
