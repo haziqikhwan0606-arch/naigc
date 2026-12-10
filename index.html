@@ -2748,22 +2748,31 @@
 
           ensureScrolledToMascotStage();
 
-          // Pure GPU opacity dissolve (no filter blur, no scale jump, no white flash)
-          heroEl.style.transition = 'opacity 1.35s cubic-bezier(0.4, 0, 0.2, 1)';
+          // Align 3D mascot canvas scale/position to aibaru.mp4 ending frame, then ease smoothly into center
+          const mascotCanvas = document.querySelector('#mq-landing-v4 canvas');
+          if (mascotCanvas) {
+            mascotCanvas.style.transition = 'none';
+            mascotCanvas.style.transform = 'scale(1.26) translate3d(0, 3%, 0)';
+            mascotCanvas.getBoundingClientRect();
+            mascotCanvas.style.transition = 'transform 1.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            mascotCanvas.style.transform = 'scale(1) translate3d(0, 0, 0)';
+          }
+
+          // Pure GPU opacity dissolve (no filter blur, no white flash)
+          heroEl.style.transition = 'opacity 1.25s cubic-bezier(0.4, 0, 0.2, 1)';
           heroEl.style.opacity = '0';
 
-          // Greet with Hi wave as the mascot emerges
-          setTimeout(() => {
-            if (typeof window.__triggerHiWave === 'function') window.__triggerHiWave();
-          }, 650);
-
-          // Glide 8 pillar cards in gently after mascot is revealed
+          // Glide 8 pillar cards in gently as mascot settles, then greet with Hi wave
           cards.forEach((c, idx) => {
             setTimeout(() => {
               c.style.opacity = '';
               c.style.transform = '';
-            }, 780 + (idx % 4) * 90);
+            }, 650 + (idx % 4) * 85);
           });
+
+          setTimeout(() => {
+            if (typeof window.__triggerHiWave === 'function') window.__triggerHiWave();
+          }, 1350);
 
           setTimeout(() => {
             heroEl.style.visibility = 'hidden';
