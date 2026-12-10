@@ -2452,13 +2452,13 @@ body.mq4-body,
 </script>
 
 <!-- ==========================================================================
-     AUTO-PLAYING HERO VIDEO INTRO (ai2.mp4 -> IDLE LOOP + 8 PILLARS)
+     AUTO-PLAYING HERO VIDEO INTRO (ai1.mp4 -> IDLE LOOP + 8 PILLARS)
      ========================================================================== -->
 <div id="naigc-hero-scrolltide" class="naigc-hero-scrolltide" aria-label="NAIGC Hero Intro">
   <video
     id="naigc-hero-video"
     class="naigc-hero-video"
-    src="./ai2.mp4"
+    src="./ai1.mp4"
     muted
     playsinline
     preload="auto"
@@ -2569,7 +2569,7 @@ body.mq4-body,
 
   window.__naigcIntroDone = false;
 
-  // Wait until #mq4-loader finishes, then automatically play ai2.mp4 from 0s
+  // Wait until #mq4-loader finishes, then automatically play ai1.mp4 from 0s
   const loaderCheckTimer = setInterval(() => {
     const loader = document.getElementById('mq4-loader');
     const hasPillars = !!document.querySelector('a[data-pillar="1"]');
