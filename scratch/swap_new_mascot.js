@@ -214,8 +214,8 @@ let pendingVisorHelmet=null,leftBoot=null,rightBoot=null,toRemove=[];
 let origVisorMesh=null,silhouetteMeshes=[];
 let silhouetteMat=new _ShaderMat({
   uniforms:{uTime:{value:0}},
-  vertexShader:'uniform float uTime;varying vec3 vWorldPos;void main(){float pulse=0.048+0.014*sin(uTime*3.2);vec3 pos=position+normal*pulse;vec4 wp=modelMatrix*vec4(pos,1.0);vWorldPos=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
-  fragmentShader:'uniform float uTime;varying vec3 vWorldPos;void main(){float wave=0.5+0.5*sin(vWorldPos.y*22.0-uTime*4.8);float sweep=smoothstep(0.55,1.0,sin(vWorldPos.y*6.0-uTime*2.8));vec3 cyan=vec3(0.0,0.96,1.0);vec3 violet=vec3(0.72,0.38,1.0);vec3 white=vec3(0.92,1.0,1.0);vec3 col=mix(violet,cyan,wave);col=mix(col,white,sweep*0.8);float alpha=0.72+0.28*wave+0.25*sweep;gl_FragColor=vec4(col,min(1.0,alpha));}',
+  vertexShader:'uniform float uTime;varying vec3 vWorldPos;void main(){float pulse=0.078+0.024*sin(uTime*3.6);vec3 pos=position+normal*pulse;vec4 wp=modelMatrix*vec4(pos,1.0);vWorldPos=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
+  fragmentShader:'uniform float uTime;varying vec3 vWorldPos;void main(){float wave=0.5+0.5*sin(vWorldPos.y*20.0-uTime*5.2);float sweep=smoothstep(0.45,1.0,sin(vWorldPos.y*6.5-uTime*3.0));vec3 cyan=vec3(0.0,0.96,1.0);vec3 violet=vec3(0.68,0.28,1.0);vec3 white=vec3(0.95,1.0,1.0);vec3 col=mix(violet,cyan,wave);col=mix(col,white,sweep*0.85);float alpha=0.82+0.18*wave;gl_FragColor=vec4(col,alpha);}',
   side:1,transparent:!0,depthWrite:!1,depthTest:!0,toneMapped:!1
 });
 body.traverse(e=>{
@@ -313,6 +313,9 @@ console.log('Replaced armature block cleanly');
 const oldScreenGlass = 'let I=fe(C,`Screen_glass`);if(!I)throw Error(`Arcade model is missing Screen_glass.`);';
 const newScreenGlass = 'let I=fe(C,`Screen_glass`);if(!I){I=new y(new re(.36,.2025),new ae({transparent:!0,opacity:0,depthWrite:!1}));I.name=`Screen_glass`;I.visible=!1;I.position.set(P.center.x,P.center.y,P.center.z+P.size.z*.25);C.add(I);}';
 engineCode = engineCode.replace(oldScreenGlass, newScreenGlass);
+
+// Remove legacy circular haze-bank rings behind mascot so only the 3D silhouette outline animates
+engineCode = engineCode.replace('H=Ze(b,S,P,l.hazeBanks)', 'H={update(){},setWisps(){},dispose(){}}');
 
 // Replace per-frame update with hovering idle + Upper_Neck_Joint 3D head tracking + blinking OLED visor face
 const oldHeadUpdate = 'helmet&&(()=>{let e=Boolean(q>.25),t=e?targetHeadYaw:0,a=e?targetHeadPitch:0,o=e?targetHeadRoll:0,s=Math.min(1,Math.max(.01,(i||.016)*7.5));curHeadYaw+=(t-curHeadYaw)*s,curHeadPitch+=(a-curHeadPitch)*s,curHeadRoll+=(o-curHeadRoll)*s,helmet.rotation.y=curHeadYaw,helmet.rotation.x=curHeadPitch,helmet.rotation.z=curHeadRoll})()';
