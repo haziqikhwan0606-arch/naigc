@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust158">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust159">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -41,10 +41,9 @@
       <aside class="at-left-console">
         <div class="at-console-header">EXPLORE // MISSION</div>
         <ul class="at-console-menu">
-          <li><button class="at-console-btn is-active" data-index="0">01. MISSION STATEMENT</button></li>
-          <li><button class="at-console-btn" data-index="1">02. STRATEGY</button></li>
-          <li><button class="at-console-btn" data-index="2">03. 36-MO ROADMAP</button></li>
-          <li><button class="at-console-btn" data-index="3">04. REVENUE MODEL</button></li>
+          <li><button class="at-console-btn is-active" data-index="0">01. MISSION</button></li>
+          <li><button class="at-console-btn" data-index="1">02. ROADMAP</button></li>
+          <li><button class="at-console-btn" data-index="2">03. REVENUE MIX</button></li>
         </ul>
       </aside>
       <div class="at-stage-wrap">
@@ -54,10 +53,9 @@
 
     <div class="at-bottom-center-group">
       <div class="at-carousel-dial-bar">
-        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 04 //</span>
+        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 03 //</span>
         <div class="at-dial-dots">
           <span class="at-dial-dot is-active"></span>
-          <span class="at-dial-dot"></span>
           <span class="at-dial-dot"></span>
           <span class="at-dial-dot"></span>
         </div>
@@ -76,53 +74,47 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust158';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust159';
     initNaigc3DPage({
       modules: [
         {
           html: `
             <div class="at-card-kicker">01 // NAIGC MISSION</div>
-            <h1 class="at-card-title">Empowering People, Transforming Businesses</h1>
+            <h1 class="at-card-title">Inclusive &amp; Commercial AI</h1>
             <div class="at-quote-banner">TO DEVELOP AN INCLUSIVE AND COMMERCIAL AI ECOSYSTEM THAT EMPOWERS PEOPLE, TRANSFORMS BUSINESSES AND CREATES NEW OPPORTUNITIES FOR MALAYSIA.</div>
-            <p class="at-card-lead">Executing a phased, self-sustaining multi-stakeholder model that integrates education, creative content, business solutions, enterprise projects, entrepreneurship, R&amp;D and emerging technologies.</p>`
-        },
-        {
-          html: `
-            <div class="at-card-kicker">02 // EXECUTION STRATEGY</div>
-            <h1 class="at-card-title">Implementation Strategy</h1>
-            <div class="at-mini-grid">
-              <div class="at-mini-box"><span class="num">01 // PHASED ROLLOUT</span><h4>Progressive Expansion</h4><p>Progressive implementation across 8 pillars with quick wins and scalable expansion.</p></div>
-              <div class="at-mini-box"><span class="num">02 // STRATEGIC PARTNERSHIP</span><h4>Public &amp; Industry</h4><p>Collaboration with government agencies, industry, academia and technology partners (e.g., Arkib Negara Malaysia, Bloomway.ai).</p></div>
-              <div class="at-mini-box"><span class="num">03 // INFRASTRUCTURE</span><h4>Dedicated AI Hub</h4><p>Establish AI studio, training, R&amp;D, data and innovation facilities at KLEH / Menara Olympia (13,000 sqft – conceptual).</p></div>
-              <div class="at-mini-box"><span class="num">04 // CAPABILITY</span><h4>Talent Pipeline</h4><p>Build a pipeline of AI talent through training, certification, internships and industry placements.</p></div>
-              <div class="at-mini-box"><span class="num">05 // COMMERCIALISATION</span><h4>Sustainability</h4><p>Deliver revenue via training, content production, AI solutions, licensing, managed services &amp; NAIGC–Arkib Malaysia AI Content Project.</p></div>
-            </div>`
-        },
-        {
-          html: `
-            <div class="at-card-kicker">03 // INDICATIVE ROADMAP</div>
-            <h1 class="at-card-title">36-Month Implementation Roadmap</h1>
-            <div class="at-mini-grid">
-              <div class="at-mini-box"><span class="num">PHASE 1 · 0–6 MONTHS</span><h4>Foundation</h4><ul><li>Set up governance</li><li>Finalise partnerships</li><li>Facility preparation</li><li>Pilot projects</li></ul></div>
-              <div class="at-mini-box"><span class="num">PHASE 2 · 6–12 MONTHS</span><h4>Core Launch</h4><ul><li>Launch Academy, Studio &amp; OPC</li><li>Initial commercialisation</li><li>Build talent pipeline</li><li>Expand project portfolio</li></ul></div>
-              <div class="at-mini-box"><span class="num">PHASE 3 · 12–24 MONTHS</span><h4>Scale &amp; Localise</h4><ul><li>Enterprise &amp; govt projects</li><li>R&amp;D and innovation rollout</li><li>Technology localisation</li><li>Regional collaboration</li></ul></div>
-              <div class="at-mini-box"><span class="num">PHASE 4 · 24–36 MONTHS</span><h4>Full Ecosystem</h4><ul><li>Full ecosystem operation</li><li>Revenue diversification</li><li>National &amp; regional expansion</li><li>Long-term sustainability</li></ul></div>
-            </div>`
-        },
-        {
-          html: `
-            <div class="at-card-kicker">04 // BUSINESS MODEL &amp; SUSTAINABILITY</div>
-            <h1 class="at-card-title">Multi-Revenue Diversification Mix</h1>
-            <p class="at-card-lead">Illustrative portfolio mix across all eight pillars to ensure recurring, scalable and self-sustaining operations:</p>
+            <div class="at-card-kicker" style="margin-top:8px;">5 EXECUTION STRATEGIES</div>
             <div class="at-pill-list">
-              <span class="at-pill-tag">Education · 20%</span>
-              <span class="at-pill-tag">Creative · 15%</span>
-              <span class="at-pill-tag">Workforce · 15%</span>
-              <span class="at-pill-tag">Business Solutions · 15%</span>
-              <span class="at-pill-tag">Enterprise · 10%</span>
-              <span class="at-pill-tag">Entrepreneurship · 10%</span>
-              <span class="at-pill-tag">Research · 10%</span>
-              <span class="at-pill-tag">Technology · 5%</span>
+              <span class="at-pill-tag">01 · Phased Rollout</span>
+              <span class="at-pill-tag">02 · Strategic Partnership</span>
+              <span class="at-pill-tag">03 · KLEH / Menara Olympia (13k sqft)</span>
+              <span class="at-pill-tag">04 · Talent Pipeline</span>
+              <span class="at-pill-tag">05 · Commercialisation</span>
+            </div>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">02 // 36-MONTH EXECUTION</div>
+            <h1 class="at-card-title">Implementation Roadmap</h1>
+            <div class="at-timeline">
+              <div class="at-phase-node"><span class="num">PHASE 1 · 0–6M</span><h4>Foundation</h4><p>Governance, partnerships, facility setup &amp; pilots</p></div>
+              <div class="at-phase-node"><span class="num">PHASE 2 · 6–12M</span><h4>Core Launch</h4><p>Academy, Studio, OPC &amp; initial revenue</p></div>
+              <div class="at-phase-node"><span class="num">PHASE 3 · 12–24M</span><h4>Scale</h4><p>Enterprise &amp; govt projects, R&amp;D &amp; localisation</p></div>
+              <div class="at-phase-node"><span class="num">PHASE 4 · 24–36M</span><h4>Full Ecosystem</h4><p>National &amp; regional expansion, sustainability</p></div>
+            </div>`
+        },
+        {
+          html: `
+            <div class="at-card-kicker">03 // FINANCIAL SUSTAINABILITY</div>
+            <h1 class="at-card-title">Revenue Diversification Mix</h1>
+            <div class="at-bar-list">
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Education (Academy)</span><strong>20%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:100%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Creative Studio</span><strong>15%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:75%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Workforce &amp; Talent</span><strong>15%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:75%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Business Solutions</span><strong>15%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:75%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Enterprise &amp; Govt</span><strong>10%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:50%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Entrepreneurship &amp; OPC</span><strong>10%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:50%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Research &amp; Innovation</span><strong>10%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:50%"></div></div></div>
+              <div class="at-bar-row"><div class="at-bar-meta"><span>Future Technology</span><strong>5%</strong></div><div class="at-bar-track"><div class="at-bar-fill" style="width:25%"></div></div></div>
             </div>`
         }
       ]

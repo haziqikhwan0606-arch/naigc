@@ -376,13 +376,88 @@ html, body {
 }
 
 .at-pill-tag {
-  padding: 7px 13px;
+  padding: 8px 14px;
   border-radius: 999px;
   background: rgba(0, 240, 255, 0.08);
   border: 1px solid rgba(0, 240, 255, 0.28);
   font-family: var(--at-font-mono);
   font-size: 11px;
   color: #e2e8f0;
+}
+
+/* Visual Revenue Bars & Horizontal Timeline */
+.at-bar-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 22px;
+}
+
+.at-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.at-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--at-font-mono);
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.at-bar-meta strong { color: var(--at-cyan); }
+
+.at-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.at-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--at-cyan), var(--at-violet));
+  box-shadow: 0 0 12px var(--at-cyan-glow);
+}
+
+.at-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.at-phase-node {
+  position: relative;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(4, 12, 28, 0.78);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  border-top: 3px solid var(--at-cyan);
+}
+
+.at-phase-node .num {
+  font-family: var(--at-font-mono);
+  font-size: 10px;
+  color: var(--at-cyan);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.at-phase-node h4 {
+  font-family: var(--at-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.at-phase-node p {
+  font-size: 12px;
+  color: var(--at-gray);
+  line-height: 1.45;
 }
 
 /* Contact Form inside 3D Card */

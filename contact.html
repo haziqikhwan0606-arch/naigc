@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust158">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust159">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -41,7 +41,7 @@
       <aside class="at-left-console">
         <div class="at-console-header">EXPLORE // CONTACT</div>
         <ul class="at-console-menu">
-          <li><button class="at-console-btn is-active" data-index="0">01. SEND INQUIRY</button></li>
+          <li><button class="at-console-btn is-active" data-index="0">01. INQUIRY</button></li>
           <li><button class="at-console-btn" data-index="1">02. HUB &amp; TRACKS</button></li>
         </ul>
       </aside>
@@ -72,61 +72,46 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust158';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust159';
     initNaigc3DPage({
       modules: [
         {
           html: `
-            <div class="at-card-kicker">01 // ECOSYSTEM ENGAGEMENT DESK</div>
+            <div class="at-card-kicker">01 // ENGAGEMENT DESK</div>
             <h1 class="at-card-title">Connect with NAIGC</h1>
             <form class="at-form" id="naigc-contact-form">
               <div class="at-form-row">
-                <div class="at-field"><label for="c-name">Full Name</label><input id="c-name" type="text" required placeholder="Your name" /></div>
-                <div class="at-field"><label for="c-email">Email Address</label><input id="c-email" type="email" required placeholder="name@organisation.my" /></div>
+                <div class="at-field"><label for="c-name">Name</label><input id="c-name" type="text" required placeholder="Your name" /></div>
+                <div class="at-field"><label for="c-email">Email</label><input id="c-email" type="email" required placeholder="name@organisation.my" /></div>
               </div>
-              <div class="at-form-row">
-                <div class="at-field"><label for="c-org">Organisation / Agency</label><input id="c-org" type="text" placeholder="Company, university or government agency" /></div>
-                <div class="at-field"><label for="c-track">Pillar / Partnership Track</label>
-                  <select id="c-track">
-                    <option>Industry Collaboration</option>
-                    <option>Government Engagement</option>
-                    <option>Ecosystem Partnership</option>
-                    <option>Pillar 01 · AI Academy</option>
-                    <option>Pillar 02 · AI Creative Studio</option>
-                    <option>Pillar 03 · AI Workforce &amp; Talent</option>
-                    <option>Pillar 04 · AI Business Solutions</option>
-                    <option>Pillar 05 · AI Enterprise &amp; Govt Solutions</option>
-                    <option>Pillar 06 · AI Entrepreneurship &amp; OPC</option>
-                    <option>Pillar 07 · AI Research &amp; Innovation</option>
-                    <option>Pillar 08 · AI Future Technology</option>
-                  </select>
-                </div>
+              <div class="at-field"><label for="c-track">Track</label>
+                <select id="c-track">
+                  <option>Industry Collaboration</option>
+                  <option>Government Engagement</option>
+                  <option>Ecosystem Partnership</option>
+                  <option>AI Academy &amp; Workforce</option>
+                  <option>AI Creative Studio</option>
+                  <option>AI Business &amp; Enterprise Solutions</option>
+                  <option>Entrepreneurship &amp; OPC</option>
+                  <option>R&amp;D &amp; Future Tech</option>
+                </select>
               </div>
-              <div class="at-field"><label for="c-msg">Message</label><textarea id="c-msg" rows="3" required placeholder="Share your project scope, training needs or partnership proposal..."></textarea></div>
+              <div class="at-field"><label for="c-msg">Message</label><textarea id="c-msg" rows="3" required placeholder="Brief project or partnership inquiry..."></textarea></div>
               <div>
-                <button type="submit" class="at-submit-btn">Submit Inquiry</button>
+                <button type="submit" class="at-submit-btn">Send Inquiry</button>
                 <p id="c-status" style="margin-top:10px;font-size:13px;color:#00F0FF;display:none;"></p>
               </div>
             </form>`
         },
         {
           html: `
-            <div class="at-card-kicker">02 // HUB &amp; PARTNERSHIP APPROACH</div>
-            <h1 class="at-card-title">Location &amp; Engagement Tracks</h1>
+            <div class="at-card-kicker">02 // HUB &amp; PARTNERSHIPS</div>
+            <h1 class="at-card-title">Kuala Lumpur, Malaysia</h1>
             <div class="at-mini-grid">
-              <div class="at-mini-box">
-                <span class="num">CONCEPTUAL HUB</span><h4>Kuala Lumpur, Malaysia</h4>
-                <p>Coordinates: 3°09'N 101°42'E</p>
-                <p style="margin-top:6px;">Planned Facilities: KLEH / Menara Olympia (13,000 sqft – conceptual) for AI Studio, Training, R&amp;D, Data &amp; Innovation.</p>
-              </div>
-              <div class="at-mini-box">
-                <span class="num">COMMERCIAL APPROACH</span><h4>Partnership Tracks</h4>
-                <ul>
-                  <li><strong>Industry Collaboration:</strong> Co-development, solution deployment &amp; market expansion</li>
-                  <li><strong>Government Engagement:</strong> Strategic projects, grants, co-funding &amp; programme implementation</li>
-                  <li><strong>Ecosystem Partnership:</strong> Tech providers, investors, training providers &amp; associations</li>
-                </ul>
-              </div>
+              <div class="at-mini-box"><span class="num">HUB LOCATION</span><h4>KLEH / Menara Olympia</h4><p>13,000 sqft (Conceptual) · 3°09'N 101°42'E</p></div>
+              <div class="at-mini-box"><span class="num">TRACK 01</span><h4>Industry Collaboration</h4><p>Co-development &amp; deployment</p></div>
+              <div class="at-mini-box"><span class="num">TRACK 02</span><h4>Government Engagement</h4><p>Strategic projects &amp; programmes</p></div>
+              <div class="at-mini-box"><span class="num">TRACK 03</span><h4>Ecosystem Partnership</h4><p>Tech, investors &amp; associations</p></div>
             </div>`
         }
       ],
@@ -139,7 +124,7 @@
           const name = document.getElementById('c-name').value.trim();
           const track = document.getElementById('c-track').value;
           const st = document.getElementById('c-status');
-          st.textContent = 'Thank you, ' + name + '. Your inquiry for "' + track + '" has been recorded.';
+          st.textContent = 'Thank you, ' + name + '. Your "' + track + '" inquiry has been recorded.';
           st.style.display = 'block';
           form.reset();
         });

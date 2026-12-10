@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust158">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust159">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -39,12 +39,11 @@
 
     <div class="at-workspace">
       <aside class="at-left-console">
-        <div class="at-console-header">EXPLORE // ABOUT NAIGC</div>
+        <div class="at-console-header">EXPLORE // ABOUT</div>
         <ul class="at-console-menu">
           <li><button class="at-console-btn is-active" data-index="0">01. OVERVIEW</button></li>
           <li><button class="at-console-btn" data-index="1">02. 8 PILLARS</button></li>
-          <li><button class="at-console-btn" data-index="2">03. GOVERNANCE</button></li>
-          <li><button class="at-console-btn" data-index="3">04. KPI TARGETS</button></li>
+          <li><button class="at-console-btn" data-index="2">03. IMPACT TARGETS</button></li>
         </ul>
       </aside>
       <div class="at-stage-wrap">
@@ -54,10 +53,9 @@
 
     <div class="at-bottom-center-group">
       <div class="at-carousel-dial-bar">
-        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 04 //</span>
+        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 03 //</span>
         <div class="at-dial-dots">
           <span class="at-dial-dot is-active"></span>
-          <span class="at-dial-dot"></span>
           <span class="at-dial-dot"></span>
           <span class="at-dial-dot"></span>
         </div>
@@ -76,92 +74,52 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust158';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust159';
     initNaigc3DPage({
       modules: [
         {
           html: `
-            <div class="at-card-kicker">01 // PROPOSAL OVERVIEW</div>
-            <h1 class="at-card-title">The National Artificial Intelligence Centre Initiative</h1>
-            <p class="at-card-lead">A Malaysian-led AI ecosystem that develops people, solutions, businesses and industries through education, innovation, application and commercialisation of artificial intelligence.</p>
-            <div class="at-quote-banner">A comprehensive and integrated AI ecosystem that develops talent, solutions, businesses and industries, from learning and creation to commercialisation and future technologies.</div>
-            <div class="at-card-kicker" style="margin-top:8px;">ECOSYSTEM FOUNDATIONS (ENABLING ALL PILLARS)</div>
+            <div class="at-card-kicker">01 // NATIONAL AI CENTRE INITIATIVE</div>
+            <h1 class="at-card-title">Malaysia’s Integrated AI Ecosystem</h1>
+            <div class="at-quote-banner">Developing people, solutions, businesses and industries through education, innovation, application and commercialisation of AI.</div>
+            <div class="at-card-kicker" style="margin-top:8px;">6 ECOSYSTEM FOUNDATIONS</div>
             <div class="at-pill-list">
               <span class="at-pill-tag">AI Infrastructure &amp; Computing</span>
-              <span class="at-pill-tag">Data Engineering &amp; Knowledge</span>
+              <span class="at-pill-tag">Data Engineering</span>
               <span class="at-pill-tag">AI Product Development</span>
-              <span class="at-pill-tag">AI Governance &amp; Cybersecurity</span>
-              <span class="at-pill-tag">AI Testing &amp; Evaluation</span>
-              <span class="at-pill-tag">Operations &amp; Ecosystem Support</span>
+              <span class="at-pill-tag">Governance &amp; Cybersecurity</span>
+              <span class="at-pill-tag">Testing &amp; Evaluation</span>
+              <span class="at-pill-tag">Ecosystem Support</span>
             </div>`
         },
         {
           html: `
-            <div class="at-card-kicker">02 // THE NAIGC ECOSYSTEM</div>
+            <div class="at-card-kicker">02 // NAIGC ECOSYSTEM</div>
             <h1 class="at-card-title">8 Strategic Pillars</h1>
             <div class="at-mini-grid">
-              <div class="at-mini-box"><span class="num">PILLAR 01</span><h4>AI Academy</h4><p>Develop AI knowledge and skills through structured training and professional programmes.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 02</span><h4>AI Creative Studio</h4><p>Produce high-quality AI-driven videos, content, media and digital experiences.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 03</span><h4>AI Workforce &amp; Talent</h4><p>Build, upskill and connect AI talent to industry and job opportunities.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 04</span><h4>AI Business Solutions</h4><p>Help businesses adopt AI to improve productivity, automate operations and create value.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 05</span><h4>AI Enterprise &amp; Govt</h4><p>Deliver large-scale, secure and high-impact AI solutions for organisations and the public sector.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 06</span><h4>AI Entrepreneurship &amp; OPC</h4><p>Enable AI-driven startups, one-person companies (OPC) and new digital businesses.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 07</span><h4>AI Research &amp; Innovation</h4><p>Drive research, development and commercialisation of practical AI applications.</p></div>
-              <div class="at-mini-box"><span class="num">PILLAR 08</span><h4>AI Future Technology</h4><p>Explore and develop next-generation technologies such as robotics, intelligent automation and emerging AI.</p></div>
+              <div class="at-mini-box"><span class="num">01</span><h4>AI Academy</h4><p>Training &amp; certification</p></div>
+              <div class="at-mini-box"><span class="num">02</span><h4>AI Creative Studio</h4><p>AI video, media &amp; content</p></div>
+              <div class="at-mini-box"><span class="num">03</span><h4>AI Workforce &amp; Talent</h4><p>Upskilling &amp; job placement</p></div>
+              <div class="at-mini-box"><span class="num">04</span><h4>AI Business Solutions</h4><p>SME automation &amp; growth</p></div>
+              <div class="at-mini-box"><span class="num">05</span><h4>Enterprise &amp; Govt</h4><p>Large-scale secure AI</p></div>
+              <div class="at-mini-box"><span class="num">06</span><h4>Entrepreneurship &amp; OPC</h4><p>Startups &amp; one-person companies</p></div>
+              <div class="at-mini-box"><span class="num">07</span><h4>Research &amp; Innovation</h4><p>Applied R&amp;D &amp; IP creation</p></div>
+              <div class="at-mini-box"><span class="num">08</span><h4>Future Technology</h4><p>Robotics, XR &amp; emerging AI</p></div>
             </div>`
         },
         {
           html: `
-            <div class="at-card-kicker">03 // OPERATING MODEL &amp; GOVERNANCE</div>
-            <h1 class="at-card-title">Management, Governance &amp; Oversight</h1>
+            <div class="at-card-kicker">03 // YEAR 5 KEY OUTCOMES</div>
+            <h1 class="at-card-title">3–5 Year Impact Targets</h1>
             <div class="at-mini-grid">
-              <div class="at-mini-box">
-                <span class="num">STRUCTURE</span><h4>Organisational Bodies</h4>
-                <ul>
-                  <li>Governing Board (Advisory &amp; Oversight)</li>
-                  <li>NAIGC Chief Executive Officer (CEO)</li>
-                  <li>Strategic Advisory Council</li>
-                  <li>Academic &amp; Research Council</li>
-                  <li>Technology &amp; Innovation Council</li>
-                  <li>Industry &amp; Government Partners</li>
-                </ul>
-              </div>
-              <div class="at-mini-box">
-                <span class="num">PRINCIPLES</span><h4>Governance Principles</h4>
-                <ul>
-                  <li>Strategic &amp; transparent leadership</li>
-                  <li>Accountability &amp; risk management</li>
-                  <li>Ethical, responsible &amp; trusted AI</li>
-                  <li>Data protection &amp; cybersecurity (PDPA, MyDIGITAL)</li>
-                  <li>Performance &amp; impact driven</li>
-                  <li>Financial sustainability</li>
-                </ul>
-              </div>
-              <div class="at-mini-box">
-                <span class="num">MECHANISMS</span><h4>Key Mechanisms</h4>
-                <ul>
-                  <li>Policies &amp; SOPs (Operations, AI Ethics, Data &amp; IP)</li>
-                  <li>Risk &amp; Compliance Framework</li>
-                  <li>Performance Monitoring (KPI &amp; Value Creation)</li>
-                  <li>Internal &amp; Independent Audit</li>
-                  <li>ESG &amp; Sustainability Oversight</li>
-                </ul>
-              </div>
-            </div>`
-        },
-        {
-          html: `
-            <div class="at-card-kicker">04 // 3–5 YEAR PLANNING TARGETS</div>
-            <h1 class="at-card-title">Key Success Outcomes (Year 5)</h1>
-            <div class="at-mini-grid">
-              <div class="at-mini-box"><div class="at-stat-num">10,000+</div><h4>AI Talent Developed</h4><p>3,000+ placed in industry or projects</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">500+</div><h4>Businesses Adopting AI</h4><p>&ge; 30% productivity / operational gain</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">100+</div><h4>AI Projects Delivered</h4><p>&ge; 95% project completion rate</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">1,000+</div><h4>AI Content Productions</h4><p>&ge; 70% commercial utilisation / licensing</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">200+</div><h4>Startups / OPCs</h4><p>80+ commercialised &amp; revenue generating</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">80+</div><h4>R&amp;D / IP Outcomes</h4><p>25+ IPs &amp; prototypes commercialised</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">&ge; RM100M</div><h4>Annual Revenue</h4><p>&ge; 100% operating cost recovery</p></div>
-              <div class="at-mini-box"><div class="at-stat-num">&ge; 3,000</div><h4>Jobs Created</h4><p>&ge; RM300M estimated economic contribution</p></div>
+              <div class="at-mini-box"><div class="at-stat-num">10,000+</div><h4>AI Talent Developed</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">500+</div><h4>Businesses Adopting AI</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">100+</div><h4>AI Projects Delivered</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">1,000+</div><h4>AI Content Productions</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">200+</div><h4>Startups / OPCs</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">80+</div><h4>R&amp;D / IP Outcomes</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">&ge; RM100M</div><h4>Annual Revenue</h4></div>
+              <div class="at-mini-box"><div class="at-stat-num">&ge; 3,000</div><h4>Jobs Created</h4></div>
             </div>`
         }
       ]

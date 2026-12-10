@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust158">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust159">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -41,9 +41,8 @@
       <aside class="at-left-console">
         <div class="at-console-header">EXPLORE // VISION</div>
         <ul class="at-console-menu">
-          <li><button class="at-console-btn is-active" data-index="0">01. VISION STATEMENT</button></li>
-          <li><button class="at-console-btn" data-index="1">02. STRATEGIC OBJECTIVES</button></li>
-          <li><button class="at-console-btn" data-index="2">03. EXPECTED OUTCOMES</button></li>
+          <li><button class="at-console-btn is-active" data-index="0">01. VISION &amp; GOALS</button></li>
+          <li><button class="at-console-btn" data-index="1">02. VALUE &amp; OUTCOMES</button></li>
         </ul>
       </aside>
       <div class="at-stage-wrap">
@@ -53,10 +52,9 @@
 
     <div class="at-bottom-center-group">
       <div class="at-carousel-dial-bar">
-        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 03 //</span>
+        <span class="at-dial-indicator" id="at-dial-counter">// 01 / 02 //</span>
         <div class="at-dial-dots">
           <span class="at-dial-dot is-active"></span>
-          <span class="at-dial-dot"></span>
           <span class="at-dial-dot"></span>
         </div>
       </div>
@@ -74,39 +72,34 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust158';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust159';
     initNaigc3DPage({
       modules: [
         {
           html: `
             <div class="at-card-kicker">01 // NAIGC VISION</div>
-            <h1 class="at-card-title">National AI Leadership &amp; Sustainable Growth</h1>
+            <h1 class="at-card-title">National AI Hub</h1>
             <div class="at-quote-banner">TO BE A LEADING NATIONAL AI HUB THAT DRIVES INNOVATION, TALENT DEVELOPMENT AND SUSTAINABLE ECONOMIC GROWTH.</div>
-            <p class="at-card-lead">Establishing Malaysia as a competitive and trusted AI ecosystem with regional and international reach across education, creative media, enterprise adoption and frontier technologies.</p>`
-        },
-        {
-          html: `
-            <div class="at-card-kicker">02 // CORE DIRECTION</div>
-            <h1 class="at-card-title">Five Strategic Objectives</h1>
-            <div class="at-mini-grid">
-              <div class="at-mini-box"><span class="num">OBJECTIVE 01</span><h4>Develop AI Talent</h4><p>Build a skilled and future-ready workforce.</p></div>
-              <div class="at-mini-box"><span class="num">OBJECTIVE 02</span><h4>Drive Business Adoption</h4><p>Help SMEs and corporations apply AI for productivity and growth.</p></div>
-              <div class="at-mini-box"><span class="num">OBJECTIVE 03</span><h4>Foster Innovation</h4><p>Support research, development and commercialisation of AI solutions.</p></div>
-              <div class="at-mini-box"><span class="num">OBJECTIVE 04</span><h4>Create Economic Value</h4><p>Generate new industries, entrepreneurship and employment opportunities.</p></div>
-              <div class="at-mini-box"><span class="num">OBJECTIVE 05</span><h4>Position Malaysia Globally</h4><p>Build a competitive and trusted AI ecosystem with regional and international reach.</p></div>
+            <div class="at-card-kicker" style="margin-top:8px;">5 STRATEGIC OBJECTIVES</div>
+            <div class="at-pill-list">
+              <span class="at-pill-tag">01 · Develop AI Talent</span>
+              <span class="at-pill-tag">02 · Drive Business Adoption</span>
+              <span class="at-pill-tag">03 · Foster Innovation</span>
+              <span class="at-pill-tag">04 · Create Economic Value</span>
+              <span class="at-pill-tag">05 · Position Malaysia Globally</span>
             </div>`
         },
         {
           html: `
-            <div class="at-card-kicker">03 // NATIONAL IMPACT</div>
-            <h1 class="at-card-title">Expected Value &amp; Ecosystem Outcomes</h1>
+            <div class="at-card-kicker">02 // EXPECTED VALUE</div>
+            <h1 class="at-card-title">Ecosystem Outcomes</h1>
             <div class="at-mini-grid">
-              <div class="at-mini-box"><span class="num">VALUE 01</span><h4>Higher Productivity</h4><p>Streamlined workflows and AI automation across SMEs, enterprises and agencies.</p></div>
-              <div class="at-mini-box"><span class="num">VALUE 02</span><h4>Skilled Employment</h4><p>Certification, upskilling and direct industry talent placement.</p></div>
-              <div class="at-mini-box"><span class="num">VALUE 03</span><h4>New Businesses &amp; Startups</h4><p>Incubation of AI startups and One-Person Companies (OPCs).</p></div>
-              <div class="at-mini-box"><span class="num">VALUE 04</span><h4>Industry Transformation</h4><p>Smart government services, digitalisation and national AI content assets.</p></div>
-              <div class="at-mini-box"><span class="num">VALUE 05</span><h4>Sustainable &amp; Inclusive Growth</h4><p>ESG-aligned, green and accessible AI adoption across Malaysia.</p></div>
-              <div class="at-mini-box"><span class="num">VALUE 06</span><h4>Regional &amp; Global Reach</h4><p>Positioning Malaysia as a regional hub for AI content, innovation and talent.</p></div>
+              <div class="at-mini-box"><span class="num">01</span><h4>Higher Productivity</h4><p>AI-optimised workflows</p></div>
+              <div class="at-mini-box"><span class="num">02</span><h4>Skilled Employment</h4><p>Future-ready AI workforce</p></div>
+              <div class="at-mini-box"><span class="num">03</span><h4>New Businesses &amp; Startups</h4><p>AI startups &amp; OPC growth</p></div>
+              <div class="at-mini-box"><span class="num">04</span><h4>Industry Transformation</h4><p>Smart enterprise &amp; public services</p></div>
+              <div class="at-mini-box"><span class="num">05</span><h4>Sustainable Growth</h4><p>Inclusive &amp; ESG-aligned AI</p></div>
+              <div class="at-mini-box"><span class="num">06</span><h4>Global Reach</h4><p>Regional AI innovation hub</p></div>
             </div>`
         }
       ]
