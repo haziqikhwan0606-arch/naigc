@@ -2680,8 +2680,8 @@
 
       if (!heroEl || !video) return;
 
-      // At ~62% (8.27s), mascot settles into hover -> reveal 8 pillars & crossfade to live 3D cursor-tracking mascot
-      const REVEAL_TIME = 8.27;
+      // Play aibaru.mp4 all the way to the end, then crossfade seamlessly into live 3D mascot + 8 pillars
+      const CROSSFADE_LEAD = 0.85;
       let pillarsRevealed = false;
       let introStarted = false;
       let crossfadedTo3D = false;
@@ -2712,8 +2712,10 @@
 
         if (!crossfadedTo3D) {
           crossfadedTo3D = true;
-          heroEl.style.transition = 'opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1)';
+          heroEl.style.pointerEvents = 'none';
+          heroEl.style.transition = 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
           heroEl.style.opacity = '0';
+          heroEl.style.transform = 'scale(1.03)';
           setTimeout(() => {
             heroEl.style.visibility = 'hidden';
             heroEl.style.display = 'none';
@@ -2742,10 +2744,10 @@
         }
       }
 
-      // Reveal 8 pillars & crossfade to live 3D cursor-tracking mascot at ~8.27s
+      // Start seamless crossfade in the final 0.85s so aibaru.mp4 plays all the way to the end
       video.addEventListener('timeupdate', () => {
         if (!video.duration || !Number.isFinite(video.duration)) return;
-        if (!pillarsRevealed && video.currentTime >= REVEAL_TIME) {
+        if (!pillarsRevealed && video.currentTime >= Math.max(0, video.duration - CROSSFADE_LEAD)) {
           revealPillarsAndCrossfadeTo3D();
         }
       });
