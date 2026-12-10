@@ -24,7 +24,7 @@ export function initNaigc3DPage(config) {
   let targetRotX = 0, targetRotY = 0, curRotX = 0, curRotY = 0, targetPulse = 0;
   if (canvas) {
     const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setClearColor(0x030508, 1);
+    renderer.setClearColor(0xf4f7fb, 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
 
@@ -73,7 +73,7 @@ export function initNaigc3DPage(config) {
     const pMat = new RawShaderMaterial({
       uniforms: { uTime: { value: 0 }, uPulse: { value: 0 } },
       vertexShader: 'precision mediump float;attribute vec3 position;attribute vec2 uv;attribute float aSeed;uniform mat4 modelViewMatrix;uniform mat4 projectionMatrix;uniform float uTime;varying vec2 vUv;varying float vAlpha;void main(){vUv=uv;vec3 p=position;p.y+=sin(uTime*0.8+aSeed)*0.22;vAlpha=0.45+0.45*sin(uTime*1.6+aSeed*2.0);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
-      fragmentShader: 'precision mediump float;varying vec2 vUv;varying float vAlpha;uniform float uPulse;void main(){float d=length(vUv-0.5)*2.0;float core=smoothstep(1.0,0.0,d);vec3 col=mix(vec3(0.0,0.94,1.0),vec3(0.66,0.33,0.98),uPulse*0.5);gl_FragColor=vec4(col,core*core*vAlpha);}',
+      fragmentShader: 'precision mediump float;varying vec2 vUv;varying float vAlpha;uniform float uPulse;void main(){float d=length(vUv-0.5)*2.0;float core=smoothstep(1.0,0.0,d);vec3 col=mix(vec3(0.145,0.388,0.922),vec3(0.486,0.227,0.929),0.4+uPulse*0.5);gl_FragColor=vec4(col,core*core*vAlpha*0.55);}',
       transparent: true,
       depthWrite: false
     });
@@ -109,8 +109,8 @@ export function initNaigc3DPage(config) {
       return { mesh: new Mesh(g, m), mat: m };
     };
 
-    const r1 = makeRing(5.4, 0.045, 96, [0.0, 0.94, 1.0]);
-    const r2 = makeRing(6.8, 0.035, 96, [0.66, 0.33, 0.98]);
+    const r1 = makeRing(5.4, 0.045, 96, [0.145, 0.388, 0.922]);
+    const r2 = makeRing(6.8, 0.035, 96, [0.486, 0.227, 0.929]);
     r1.mesh.position.z = -3.2;
     r2.mesh.position.z = -4.5;
     r1.mesh.rotation.x = 0.42;
