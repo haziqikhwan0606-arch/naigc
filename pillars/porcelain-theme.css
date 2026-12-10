@@ -145,6 +145,10 @@ html, body {
   color: #2563EB !important;
 }
 
+.at-card-tag {
+  display: none !important;
+}
+
 .at-dial-dot {
   background: rgba(15, 23, 42, 0.18) !important;
 }
