@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust163">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust166">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -40,21 +40,19 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust163';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust166';
     initNaigc3DPage({
       modules: [
         {
           html: `
-            <div class="at-card-hero-head">
-              <h1 class="at-card-title">Inclusive &amp; Commercial AI</h1>
-            </div>
-            <div class="at-quote-banner">TO DEVELOP AN INCLUSIVE AND COMMERCIAL AI ECOSYSTEM THAT EMPOWERS PEOPLE, TRANSFORMS BUSINESSES AND CREATES NEW OPPORTUNITIES FOR MALAYSIA.</div>
-            <div class="at-bento-grid">
-              <div class="at-bento-chip"><span class="at-bento-idx">01</span><span class="at-bento-label">Phased Rollout</span></div>
-              <div class="at-bento-chip"><span class="at-bento-idx">02</span><span class="at-bento-label">Strategic Partnership</span></div>
-              <div class="at-bento-chip"><span class="at-bento-idx">03</span><span class="at-bento-label">KLEH / Menara Olympia (13k sqft)</span></div>
-              <div class="at-bento-chip"><span class="at-bento-idx">04</span><span class="at-bento-label">Talent Pipeline</span></div>
-              <div class="at-bento-chip"><span class="at-bento-idx">05</span><span class="at-bento-label">Commercialisation</span></div>
+            <div class="at-vision-split">
+              <div class="at-vision-bg-art" style="background-image:url('./build/assets/mission_ecosystem_bg.jpg');"></div>
+              <div class="at-vision-copy">
+                <div class="at-card-hero-head">
+                  <h1 class="at-card-title">Inclusive &amp; Commercial AI</h1>
+                </div>
+                <div class="at-quote-banner">TO DEVELOP AN INCLUSIVE AND COMMERCIAL AI ECOSYSTEM THAT EMPOWERS PEOPLE, TRANSFORMS BUSINESSES AND CREATES NEW OPPORTUNITIES FOR MALAYSIA.</div>
+              </div>
             </div>`
         }
       ]
