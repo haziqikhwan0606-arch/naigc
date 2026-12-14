@@ -3150,7 +3150,14 @@
         const fsBd = document.getElementById('naigc-card-backdrop');
         if (fsBd) fsBd.remove();
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
-        if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
+        if (mcReset) {
+          mcReset.style.transition = 'none';
+          mcReset.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          mcReset.style.top = '';
+          mcReset.style.opacity = '1';
+        }
+        const stReset = document.querySelector('.mq4-stage');
+        if (stReset) { stReset.style.transform = ''; void stReset.offsetHeight; }
         const tethersReset = document.querySelector('.naigc-wings-tethers');
         if (tethersReset) {
           tethersReset.style.transition = '';
@@ -3182,13 +3189,17 @@
           var scrollAttempts = 0;
           var scrollTimer = setInterval(function () {
             scrollAttempts++;
-            window.scrollTo(0, targetScroll);
+            window.scrollTo(0, 5120);
+            window.dispatchEvent(new Event('scroll'));
             updateStage();
-            if (window.scrollY >= 4250 || scrollAttempts > 40) {
+            if ((document.documentElement.scrollHeight > 4500 && window.scrollY >= 4250) || scrollAttempts > 40) {
               clearInterval(scrollTimer);
               setTimeout(function () {
-                window.scrollTo(0, targetScroll);
+                window.scrollTo(0, 5120);
+                window.dispatchEvent(new Event('scroll'));
                 updateStage();
+                const mc2 = document.querySelector('#mq-landing-v4 canvas');
+                if (mc2) { mc2.style.transition = 'none'; mc2.style.transform = 'translate3d(0, 0, 0) scale(1)'; mc2.style.opacity = '1'; }
                 try { sessionStorage.removeItem('naigc_return_to_stage'); } catch (e) { }
               }, 300);
             }
@@ -3211,7 +3222,14 @@
         const fsBd = document.getElementById('naigc-card-backdrop');
         if (fsBd) fsBd.remove();
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
-        if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
+        if (mcReset) {
+          mcReset.style.transition = 'none';
+          mcReset.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          mcReset.style.top = '';
+          mcReset.style.opacity = '1';
+        }
+        const stReset = document.querySelector('.mq4-stage');
+        if (stReset) { stReset.style.transform = ''; void stReset.offsetHeight; }
         const tethersReset = document.querySelector('.naigc-wings-tethers');
         if (tethersReset) {
           tethersReset.style.transition = '';
