@@ -402,10 +402,14 @@ function rotateWorld2(item, ax1, ang1, ax2, ang2) {
     n.parent.updateMatrixWorld(true);
     const pq = new Q(); n.parent.getWorldQuaternion(pq);
     pq.invert();
-    const l1 = ax1.clone().applyQuaternion(pq).normalize();
-    const l2 = ax2.clone().applyQuaternion(pq).normalize();
-    n.quaternion.premultiply(new Q().setFromAxisAngle(l2, ang2));
-    n.quaternion.premultiply(new Q().setFromAxisAngle(l1, ang1));
+    if (ang1) {
+      const l1 = ax1.clone().applyQuaternion(pq).normalize();
+      n.quaternion.premultiply(new Q().setFromAxisAngle(l1, ang1));
+    }
+    if (ang2) {
+      const l2 = ax2.clone().applyQuaternion(pq).normalize();
+      n.quaternion.premultiply(new Q().setFromAxisAngle(l2, ang2));
+    }
   }
 }
 
