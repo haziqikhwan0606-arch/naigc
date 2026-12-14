@@ -2025,11 +2025,32 @@
       z-index: 12;
       opacity: 0;
       transition: opacity 0.6s ease 0.25s;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.45));
     }
 
     .is-stage-active .naigc-wings-tethers {
-      opacity: 0.92;
+      opacity: 1;
+    }
+
+    .naigc-tether-base {
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+
+    .naigc-tether-pulse {
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 26 88;
+      animation: naigcTetherFlow 2.1s linear infinite;
+    }
+
+    .naigc-tether-pulse:nth-of-type(even) {
+      animation-delay: -1.05s;
+    }
+
+    @keyframes naigcTetherFlow {
+      0% { stroke-dashoffset: 114; }
+      100% { stroke-dashoffset: 0; }
     }
 
     .naigc-pillars-container {
@@ -2221,7 +2242,8 @@
         const cRect = centerEl.getBoundingClientRect();
         const cx = cRect.left + cRect.width * 0.5;
         const cy = cRect.top + cRect.height * 0.48;
-        const paths = svg.querySelectorAll('path');
+        const basePaths = svg.querySelectorAll('.naigc-tether-base');
+        const pulsePaths = svg.querySelectorAll('.naigc-tether-pulse');
         const circles = svg.querySelectorAll('circle');
         cards.forEach((card, i) => {
           const r = card.getBoundingClientRect();
@@ -2232,7 +2254,9 @@
           const ty = cy + ((i % 4) - 1.5) * 14;
           const c1x = isLeft ? sx + (tx - sx) * 0.45 : sx - (sx - tx) * 0.45;
           const c2x = isLeft ? sx + (tx - sx) * 0.72 : sx - (sx - tx) * 0.72;
-          if (paths[i]) paths[i].setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+          const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+          if (basePaths[i]) basePaths[i].setAttribute('d', d);
+          if (pulsePaths[i]) pulsePaths[i].setAttribute('d', d);
           if (circles[i]) {
             circles[i].setAttribute('cx', sx.toFixed(1));
             circles[i].setAttribute('cy', sy.toFixed(1));
@@ -2493,32 +2517,42 @@
   <svg class="naigc-wings-tethers" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="wingGlowL" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="#A855F7" stop-opacity="0.25"/>
+        <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.95"/>
+        <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#C084FC" stop-opacity="0.45"/>
       </linearGradient>
       <linearGradient id="wingGlowR" x1="100%" y1="0%" x2="0%" y2="0%">
-        <stop offset="0%" stop-color="#A855F7" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.25"/>
+        <stop offset="0%" stop-color="#C084FC" stop-opacity="0.95"/>
+        <stop offset="55%" stop-color="#A855F7" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#67E8F9" stop-opacity="0.45"/>
       </linearGradient>
     </defs>
-    <!-- Left 4 curves -->
-    <path d="M 402 225 C 520 235, 600 405, 695 435" stroke="url(#wingGlowL)" stroke-width="2" fill="none"/>
-    <path d="M 380 375 C 500 385, 595 430, 695 445" stroke="url(#wingGlowL)" stroke-width="2" fill="none"/>
-    <path d="M 380 535 C 500 525, 595 470, 695 455" stroke="url(#wingGlowL)" stroke-width="2" fill="none"/>
-    <path d="M 402 685 C 520 670, 600 495, 695 465" stroke="url(#wingGlowL)" stroke-width="2" fill="none"/>
-    <!-- Right 4 curves -->
-    <path d="M 935 225 C 840 235, 805 405, 745 435" stroke="url(#wingGlowR)" stroke-width="2" fill="none"/>
-    <path d="M 960 375 C 860 385, 815 430, 745 445" stroke="url(#wingGlowR)" stroke-width="2" fill="none"/>
-    <path d="M 960 535 C 860 525, 815 470, 745 455" stroke="url(#wingGlowR)" stroke-width="2" fill="none"/>
-    <path d="M 935 685 C 840 670, 805 495, 745 465" stroke="url(#wingGlowR)" stroke-width="2" fill="none"/>
+    <!-- Base luminous paths -->
+    <path class="naigc-tether-base" d="M 402 225 C 520 235, 600 405, 695 435" stroke="url(#wingGlowL)" fill="none"/>
+    <path class="naigc-tether-base" d="M 380 375 C 500 385, 595 430, 695 445" stroke="url(#wingGlowL)" fill="none"/>
+    <path class="naigc-tether-base" d="M 380 535 C 500 525, 595 470, 695 455" stroke="url(#wingGlowL)" fill="none"/>
+    <path class="naigc-tether-base" d="M 402 685 C 520 670, 600 495, 695 465" stroke="url(#wingGlowL)" fill="none"/>
+    <path class="naigc-tether-base" d="M 935 225 C 840 235, 805 405, 745 435" stroke="url(#wingGlowR)" fill="none"/>
+    <path class="naigc-tether-base" d="M 960 375 C 860 385, 815 430, 745 445" stroke="url(#wingGlowR)" fill="none"/>
+    <path class="naigc-tether-base" d="M 960 535 C 860 525, 815 470, 745 455" stroke="url(#wingGlowR)" fill="none"/>
+    <path class="naigc-tether-base" d="M 935 685 C 840 670, 805 495, 745 465" stroke="url(#wingGlowR)" fill="none"/>
+    <!-- Animated flowing energy pulses -->
+    <path class="naigc-tether-pulse" d="M 402 225 C 520 235, 600 405, 695 435" stroke="#E0F2FE" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 380 375 C 500 385, 595 430, 695 445" stroke="#E0F2FE" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 380 535 C 500 525, 595 470, 695 455" stroke="#E0F2FE" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 402 685 C 520 670, 600 495, 695 465" stroke="#E0F2FE" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 935 225 C 840 235, 805 405, 745 435" stroke="#F3E8FF" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 960 375 C 860 385, 815 430, 745 445" stroke="#F3E8FF" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 960 535 C 860 525, 815 470, 745 455" stroke="#F3E8FF" fill="none"/>
+    <path class="naigc-tether-pulse" d="M 935 685 C 840 670, 805 495, 745 465" stroke="#F3E8FF" fill="none"/>
     <!-- Glowing endpoint nodes -->
-    <g fill="#38BDF8">
-      <circle cx="402" cy="225" r="4"/><circle cx="380" cy="375" r="4"/>
-      <circle cx="380" cy="535" r="4"/><circle cx="402" cy="685" r="4"/>
+    <g fill="#67E8F9">
+      <circle cx="402" cy="225" r="4.8"/><circle cx="380" cy="375" r="4.8"/>
+      <circle cx="380" cy="535" r="4.8"/><circle cx="402" cy="685" r="4.8"/>
     </g>
-    <g fill="#A855F7">
-      <circle cx="935" cy="225" r="4"/><circle cx="960" cy="375" r="4"/>
-      <circle cx="960" cy="535" r="4"/><circle cx="935" cy="685" r="4"/>
+    <g fill="#C084FC">
+      <circle cx="935" cy="225" r="4.8"/><circle cx="960" cy="375" r="4.8"/>
+      <circle cx="960" cy="535" r="4.8"/><circle cx="935" cy="685" r="4.8"/>
     </g>
   </svg>
 
@@ -3213,11 +3247,32 @@
       z-index: 12;
       opacity: 0;
       transition: opacity 0.6s ease 0.25s;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.45));
     }
 
     .is-stage-active .naigc-wings-tethers {
-      opacity: 0.92;
+      opacity: 1;
+    }
+
+    .naigc-tether-base {
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+
+    .naigc-tether-pulse {
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 26 88;
+      animation: naigcTetherFlow 2.1s linear infinite;
+    }
+
+    .naigc-tether-pulse:nth-of-type(even) {
+      animation-delay: -1.05s;
+    }
+
+    @keyframes naigcTetherFlow {
+      0% { stroke-dashoffset: 114; }
+      100% { stroke-dashoffset: 0; }
     }
 
     .naigc-pillars-container {
@@ -3409,7 +3464,8 @@
         const cRect = centerEl.getBoundingClientRect();
         const cx = cRect.left + cRect.width * 0.5;
         const cy = cRect.top + cRect.height * 0.48;
-        const paths = svg.querySelectorAll('path');
+        const basePaths = svg.querySelectorAll('.naigc-tether-base');
+        const pulsePaths = svg.querySelectorAll('.naigc-tether-pulse');
         const circles = svg.querySelectorAll('circle');
         cards.forEach((card, i) => {
           const r = card.getBoundingClientRect();
@@ -3420,7 +3476,9 @@
           const ty = cy + ((i % 4) - 1.5) * 14;
           const c1x = isLeft ? sx + (tx - sx) * 0.45 : sx - (sx - tx) * 0.45;
           const c2x = isLeft ? sx + (tx - sx) * 0.72 : sx - (sx - tx) * 0.72;
-          if (paths[i]) paths[i].setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+          const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+          if (basePaths[i]) basePaths[i].setAttribute('d', d);
+          if (pulsePaths[i]) pulsePaths[i].setAttribute('d', d);
           if (circles[i]) {
             circles[i].setAttribute('cx', sx.toFixed(1));
             circles[i].setAttribute('cy', sy.toFixed(1));
@@ -3655,11 +3713,32 @@
       z-index: 12;
       opacity: 0;
       transition: opacity 0.6s ease 0.25s;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.45));
     }
 
     .is-stage-active .naigc-wings-tethers {
-      opacity: 0.92;
+      opacity: 1;
+    }
+
+    .naigc-tether-base {
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+
+    .naigc-tether-pulse {
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 26 88;
+      animation: naigcTetherFlow 2.1s linear infinite;
+    }
+
+    .naigc-tether-pulse:nth-of-type(even) {
+      animation-delay: -1.05s;
+    }
+
+    @keyframes naigcTetherFlow {
+      0% { stroke-dashoffset: 114; }
+      100% { stroke-dashoffset: 0; }
     }
 
     .naigc-pillars-container {
@@ -3851,7 +3930,8 @@
         const cRect = centerEl.getBoundingClientRect();
         const cx = cRect.left + cRect.width * 0.5;
         const cy = cRect.top + cRect.height * 0.48;
-        const paths = svg.querySelectorAll('path');
+        const basePaths = svg.querySelectorAll('.naigc-tether-base');
+        const pulsePaths = svg.querySelectorAll('.naigc-tether-pulse');
         const circles = svg.querySelectorAll('circle');
         cards.forEach((card, i) => {
           const r = card.getBoundingClientRect();
@@ -3862,7 +3942,9 @@
           const ty = cy + ((i % 4) - 1.5) * 14;
           const c1x = isLeft ? sx + (tx - sx) * 0.45 : sx - (sx - tx) * 0.45;
           const c2x = isLeft ? sx + (tx - sx) * 0.72 : sx - (sx - tx) * 0.72;
-          if (paths[i]) paths[i].setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+          const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+          if (basePaths[i]) basePaths[i].setAttribute('d', d);
+          if (pulsePaths[i]) pulsePaths[i].setAttribute('d', d);
           if (circles[i]) {
             circles[i].setAttribute('cx', sx.toFixed(1));
             circles[i].setAttribute('cy', sy.toFixed(1));
