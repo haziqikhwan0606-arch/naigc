@@ -995,13 +995,24 @@
 
     /* 3D Staggered Emerge-From-Mascot Animation Keyframes (100% GPU Hardware Composited) */
     .naigc-pillars-left a[data-pillar="1"],
-    .naigc-pillars-right a[data-pillar="5"] { --naigc-emerge-y: 155px; }
+    .naigc-pillars-right a[data-pillar="5"] {
+      --naigc-emerge-y: 155px;
+    }
+
     .naigc-pillars-left a[data-pillar="2"],
-    .naigc-pillars-right a[data-pillar="6"] { --naigc-emerge-y: 52px; }
+    .naigc-pillars-right a[data-pillar="6"] {
+      --naigc-emerge-y: 52px;
+    }
+
     .naigc-pillars-left a[data-pillar="3"],
-    .naigc-pillars-right a[data-pillar="7"] { --naigc-emerge-y: -52px; }
+    .naigc-pillars-right a[data-pillar="7"] {
+      --naigc-emerge-y: -52px;
+    }
+
     .naigc-pillars-left a[data-pillar="4"],
-    .naigc-pillars-right a[data-pillar="8"] { --naigc-emerge-y: -155px; }
+    .naigc-pillars-right a[data-pillar="8"] {
+      --naigc-emerge-y: -155px;
+    }
 
     @keyframes naigc-fly-in-left {
       0% {
@@ -1988,6 +1999,10 @@
       touch-action: none !important;
     }
 
+    body.naigc-mascot-grabbing #mq-landing-v4 {
+      z-index: 46 !important;
+    }
+
     /* ==========================================================================
        DESIGN 3: 3D TILTED CYBER-GLASS WINGS + CURVED ENERGY TETHERS
        ========================================================================== */
@@ -2058,8 +2073,13 @@
     }
 
     @keyframes naigcTetherFlow {
-      0% { stroke-dashoffset: 114; }
-      100% { stroke-dashoffset: 0; }
+      0% {
+        stroke-dashoffset: 114;
+      }
+
+      100% {
+        stroke-dashoffset: 0;
+      }
     }
 
     .naigc-pillars-container {
@@ -2092,6 +2112,7 @@
       transform-origin: left center !important;
       transform: perspective(1000px) rotateY(14deg);
     }
+
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
       margin-left: 24px !important;
@@ -2101,6 +2122,7 @@
       transform-origin: right center !important;
       transform: perspective(1000px) rotateY(-14deg);
     }
+
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
       margin-right: 24px !important;
@@ -2213,9 +2235,19 @@
     }
 
     @media (max-width: 1024px) {
-      .naigc-wings-tethers { display: none !important; }
-      .naigc-proj-left, .naigc-proj-right { transform: none !important; margin: 0 !important; }
-      .naigc-holo-projection { width: 100% !important; }
+      .naigc-wings-tethers {
+        display: none !important;
+      }
+
+      .naigc-proj-left,
+      .naigc-proj-right {
+        transform: none !important;
+        margin: 0 !important;
+      }
+
+      .naigc-holo-projection {
+        width: 100% !important;
+      }
     }
   </style>
   <script>
@@ -3241,17 +3273,19 @@
           tethers.style.opacity = '0.2';
         }
 
-        // Phase 1 (0 -> 500ms): 7 other cards stay the same; mascot flies to clicked pillar & holds it with both hands
+        // Phase 1 (0 -> 520ms): 7 other cards stay the same; mascot flies directly behind/above clicked pillar & grips both sides
         link.style.zIndex = '45';
         link.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease';
-        link.style.transform = 'perspective(1000px) rotateY(0deg) scale(1.05)';
+        link.style.transform = 'perspective(1000px) rotateY(0deg) scale(1.04)';
         link.style.boxShadow = '0 0 42px rgba(56, 189, 248, 0.72), 0 0 22px rgba(168, 85, 247, 0.45)';
 
         if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(true);
         if (mascotCanvas) {
+          mascotCanvas.style.zIndex = '46';
+          mascotCanvas.style.position = 'relative';
           mascotCanvas.style.willChange = 'transform, opacity';
           mascotCanvas.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
-          mascotCanvas.style.transform = `translate3d(${(dx * 0.66).toFixed(1)}px, ${(dy * 0.7).toFixed(1)}px, 0) scale(1.14) rotate(${isLeft ? -5 : 5}deg)`;
+          mascotCanvas.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 18).toFixed(1)}px, 0) scale(1.06) rotate(0deg)`;
         }
 
         // Phase 2 (500ms -> 1140ms): Mascot floats forward toward screen carrying the card as it expands to fill 100vw x 100vh
@@ -3341,6 +3375,10 @@
       touch-action: none !important;
     }
 
+    body.naigc-mascot-grabbing #mq-landing-v4 {
+      z-index: 46 !important;
+    }
+
     /* ==========================================================================
        DESIGN 3: 3D TILTED CYBER-GLASS WINGS + CURVED ENERGY TETHERS
        ========================================================================== */
@@ -3411,8 +3449,13 @@
     }
 
     @keyframes naigcTetherFlow {
-      0% { stroke-dashoffset: 114; }
-      100% { stroke-dashoffset: 0; }
+      0% {
+        stroke-dashoffset: 114;
+      }
+
+      100% {
+        stroke-dashoffset: 0;
+      }
     }
 
     .naigc-pillars-container {
@@ -3445,6 +3488,7 @@
       transform-origin: left center !important;
       transform: perspective(1000px) rotateY(14deg);
     }
+
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
       margin-left: 24px !important;
@@ -3454,6 +3498,7 @@
       transform-origin: right center !important;
       transform: perspective(1000px) rotateY(-14deg);
     }
+
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
       margin-right: 24px !important;
@@ -3566,9 +3611,19 @@
     }
 
     @media (max-width: 1024px) {
-      .naigc-wings-tethers { display: none !important; }
-      .naigc-proj-left, .naigc-proj-right { transform: none !important; margin: 0 !important; }
-      .naigc-holo-projection { width: 100% !important; }
+      .naigc-wings-tethers {
+        display: none !important;
+      }
+
+      .naigc-proj-left,
+      .naigc-proj-right {
+        transform: none !important;
+        margin: 0 !important;
+      }
+
+      .naigc-holo-projection {
+        width: 100% !important;
+      }
     }
   </style>
   <script>
@@ -3807,6 +3862,10 @@
       touch-action: none !important;
     }
 
+    body.naigc-mascot-grabbing #mq-landing-v4 {
+      z-index: 46 !important;
+    }
+
     /* ==========================================================================
        DESIGN 3: 3D TILTED CYBER-GLASS WINGS + CURVED ENERGY TETHERS
        ========================================================================== */
@@ -3877,8 +3936,13 @@
     }
 
     @keyframes naigcTetherFlow {
-      0% { stroke-dashoffset: 114; }
-      100% { stroke-dashoffset: 0; }
+      0% {
+        stroke-dashoffset: 114;
+      }
+
+      100% {
+        stroke-dashoffset: 0;
+      }
     }
 
     .naigc-pillars-container {
@@ -3911,6 +3975,7 @@
       transform-origin: left center !important;
       transform: perspective(1000px) rotateY(14deg);
     }
+
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
       margin-left: 24px !important;
@@ -3920,6 +3985,7 @@
       transform-origin: right center !important;
       transform: perspective(1000px) rotateY(-14deg);
     }
+
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
       margin-right: 24px !important;
@@ -4032,9 +4098,19 @@
     }
 
     @media (max-width: 1024px) {
-      .naigc-wings-tethers { display: none !important; }
-      .naigc-proj-left, .naigc-proj-right { transform: none !important; margin: 0 !important; }
-      .naigc-holo-projection { width: 100% !important; }
+      .naigc-wings-tethers {
+        display: none !important;
+      }
+
+      .naigc-proj-left,
+      .naigc-proj-right {
+        transform: none !important;
+        margin: 0 !important;
+      }
+
+      .naigc-holo-projection {
+        width: 100% !important;
+      }
     }
   </style>
   <script>
