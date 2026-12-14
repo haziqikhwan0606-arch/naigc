@@ -703,6 +703,15 @@ body {
   pointer-events: none;
 }
 
+.at-pillar-workspace .at-stage-card {
+  max-height: 74vh;
+  scrollbar-width: none;
+}
+
+.at-pillar-workspace .at-stage-card::-webkit-scrollbar {
+  display: none;
+}
+
 .at-pillar-mascot-slot {
   position: relative;
   height: clamp(340px, 54vh, 490px);

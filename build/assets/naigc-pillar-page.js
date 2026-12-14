@@ -1,6 +1,7 @@
 import {
   A as RoomEnvironment,
   D as Mesh,
+  F as RawShaderMaterial,
   G as Vector3,
   L as SRGBColorSpace,
   M as PlaneGeometry,
@@ -10,24 +11,277 @@ import {
   d as GLTFLoader,
   f as PMREMGenerator,
   g as CanvasTexture,
+  h as BufferGeometry,
   j as PerspectiveCamera,
+  m as BufferAttribute,
   p as WebGLRenderer,
   u as MeshoptDecoder,
   x as Group,
   y as DirectionalLight
 } from './cabinet-D1bqaiP_.js';
-import { initNaigc3DPage } from './naigc-3d-page.js?v=bust168';
 
 const PILLARS = [
-  { id: '01', slug: 'academy.html', label: 'AI Academy' },
-  { id: '02', slug: 'creative-studio.html', label: 'Creative Studio' },
-  { id: '03', slug: 'workforce-talent.html', label: 'Workforce' },
-  { id: '04', slug: 'business-solutions.html', label: 'Business' },
-  { id: '05', slug: 'enterprise-government.html', label: 'Enterprise' },
-  { id: '06', slug: 'entrepreneurship-opc.html', label: 'OPC & Startups' },
-  { id: '07', slug: 'research-innovation.html', label: 'R&D' },
-  { id: '08', slug: 'future-technology.html', label: 'Future Tech' }
+  { id: '01', slug: 'academy.html', label: 'AI Academy', accent: [0.145, 0.45, 0.96], accent2: [0.22, 0.74, 0.97] },
+  { id: '02', slug: 'creative-studio.html', label: 'Creative Studio', accent: [0.55, 0.25, 0.94], accent2: [0.92, 0.34, 0.65] },
+  { id: '03', slug: 'workforce-talent.html', label: 'Workforce', accent: [0.06, 0.65, 0.58], accent2: [0.145, 0.45, 0.96] },
+  { id: '04', slug: 'business-solutions.html', label: 'Business', accent: [0.145, 0.42, 0.94], accent2: [0.96, 0.62, 0.14] },
+  { id: '05', slug: 'enterprise-government.html', label: 'Enterprise', accent: [0.24, 0.32, 0.88], accent2: [0.12, 0.58, 0.88] },
+  { id: '06', slug: 'entrepreneurship-opc.html', label: 'OPC & Startups', accent: [0.08, 0.68, 0.48], accent2: [0.22, 0.72, 0.92] },
+  { id: '07', slug: 'research-innovation.html', label: 'R&D', accent: [0.486, 0.227, 0.929], accent2: [0.22, 0.54, 0.96] },
+  { id: '08', slug: 'future-technology.html', label: 'Future Tech', accent: [0.05, 0.62, 0.92], accent2: [0.486, 0.227, 0.929] }
 ];
+
+function initPillarBackground(nodeId) {
+  const canvas = document.getElementById('at-canvas');
+  const stageCard = document.getElementById('at-stage-card');
+  if (!canvas) return { triggerPulse() {} };
+
+  const pCfg = PILLARS.find((p) => p.id === nodeId) || PILLARS[0];
+  const col1 = pCfg.accent;
+  const col2 = pCfg.accent2;
+
+  // Customize vignette softly for pillar pages (clean architectural horizon glow, no dot grid)
+  const vig = document.querySelector('.at-vignette');
+  if (vig) {
+    const c1 = `rgba(${Math.round(col1[0]*255)}, ${Math.round(col1[1]*255)}, ${Math.round(col1[2]*255)}, 0.14)`;
+    const c2 = `rgba(${Math.round(col2[0]*255)}, ${Math.round(col2[1]*255)}, ${Math.round(col2[2]*255)}, 0.14)`;
+    vig.style.background = `
+      radial-gradient(circle at 78% 24%, ${c2}, transparent 48%),
+      radial-gradient(circle at 18% 82%, ${c1}, transparent 52%),
+      linear-gradient(180deg, rgba(240,245,252,0.2) 0%, rgba(226,236,248,0.45) 100%)
+    `;
+  }
+
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0xf0f5fc, 1);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(48, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+  camera.position.set(0, 0.4, 11.5);
+
+  const world = new Group();
+  scene.add(world);
+
+  // 1. Two Sweeping 3D Holographic Aurora Ribbons
+  const makeRibbon = (zPos, yOffset, amp, freq, phase, cA, cB, opacity) => {
+    const geo = new PlaneGeometry(36, 7.5, 96, 20);
+    const mat = new RawShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uAmp: { value: amp },
+        uFreq: { value: freq },
+        uPhase: { value: phase },
+        uColA: { value: new Vector3(...cA) },
+        uColB: { value: new Vector3(...cB) },
+        uOpacity: { value: opacity },
+        uPulse: { value: 0 }
+      },
+      vertexShader: `
+        precision mediump float;
+        attribute vec3 position;
+        attribute vec2 uv;
+        uniform mat4 modelViewMatrix;
+        uniform mat4 projectionMatrix;
+        uniform float uTime;
+        uniform float uAmp;
+        uniform float uFreq;
+        uniform float uPhase;
+        varying vec2 vUv;
+        varying float vWave;
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          float w = sin(p.x * uFreq + uTime * 0.75 + uPhase) * uAmp
+                  + cos(p.x * uFreq * 1.7 - uTime * 0.5 + uv.y * 2.5) * (uAmp * 0.45);
+          p.y += w;
+          p.z += sin(p.x * 0.22 + uTime * 0.6 + uPhase) * 1.1;
+          vWave = w;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        precision mediump float;
+        varying vec2 vUv;
+        varying float vWave;
+        uniform vec3 uColA;
+        uniform vec3 uColB;
+        uniform float uOpacity;
+        uniform float uTime;
+        uniform float uPulse;
+        void main() {
+          float yFade = sin(vUv.y * 3.14159265);
+          float xFade = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x);
+          float bands = 0.6 + 0.4 * sin(vUv.y * 22.0 + vWave * 1.8 - uTime * 1.4);
+          vec3 col = mix(uColA, uColB, clamp(vUv.x + vWave * 0.15, 0.0, 1.0));
+          float alpha = pow(yFade, 1.35) * xFade * bands * (uOpacity + uPulse * 0.08);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      side: 2
+    });
+    const mesh = new Mesh(geo, mat);
+    mesh.position.set(0, yOffset, zPos);
+    mesh.rotation.z = -0.14;
+    return { mesh, mat };
+  };
+
+  const rib1 = makeRibbon(-4.5, 0.8, 1.15, 0.24, 0.0, col1, col2, 0.26);
+  const rib2 = makeRibbon(-6.2, -0.7, 1.35, 0.19, 2.1, col2, col1, 0.22);
+  rib2.mesh.rotation.z = 0.12;
+  world.add(rib1.mesh, rib2.mesh);
+
+  // 2. Floating 3D Hexagonal Wireframe Pillars (representing the 8 NAIGC Pillars)
+  const makeHexPrism = (radius, height, colorHex) => {
+    const pos = [], uvsP = [], idxP = [];
+    let vo = 0;
+    const addEdge = (a, b) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1;
+      const px = (-dy / len) * 0.022, py = (dx / len) * 0.022;
+      pos.push(
+        a[0] - px, a[1] - py, a[2],
+        a[0] + px, a[1] + py, a[2],
+        b[0] + px, b[1] + py, b[2],
+        b[0] - px, b[1] - py, b[2]
+      );
+      uvsP.push(0, 0, 0, 1, 1, 1, 1, 0);
+      idxP.push(vo, vo + 1, vo + 2, vo, vo + 2, vo + 3);
+      vo += 4;
+    };
+    const top = [], bot = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      top.push([Math.cos(a) * radius, height * 0.5, Math.sin(a) * radius]);
+      bot.push([Math.cos(a) * radius, -height * 0.5, Math.sin(a) * radius]);
+    }
+    for (let i = 0; i < 6; i++) {
+      const next = (i + 1) % 6;
+      addEdge(top[i], top[next]);
+      addEdge(bot[i], bot[next]);
+      addEdge(bot[i], top[i]);
+    }
+    const g = new BufferGeometry();
+    g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
+    g.setAttribute('uv', new BufferAttribute(new Float32Array(uvsP), 2));
+    g.setIndex(idxP);
+    const m = new RawShaderMaterial({
+      uniforms: { uCol: { value: new Vector3(...colorHex) } },
+      vertexShader: 'precision mediump float;attribute vec3 position;attribute vec2 uv;uniform mat4 modelViewMatrix;uniform mat4 projectionMatrix;varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader: 'precision mediump float;varying vec2 vUv;uniform vec3 uCol;void main(){float edge=sin(vUv.y*3.14159);gl_FragColor=vec4(uCol,edge*0.36);}',
+      transparent: true,
+      depthWrite: false,
+      side: 2
+    });
+    return new Mesh(g, m);
+  };
+
+  const prismSpecs = [
+    { pos: [-7.8, -1.6, -2.5], r: 0.65, h: 3.4, col: col1, spd: 0.24 },
+    { pos: [-6.1, 2.5, -4.4], r: 0.48, h: 2.6, col: col2, spd: -0.32 },
+    { pos: [-8.9, 1.4, -5.8], r: 0.72, h: 4.0, col: col1, spd: 0.18 },
+    { pos: [7.6, 2.3, -3.0], r: 0.58, h: 3.1, col: col2, spd: -0.26 },
+    { pos: [8.6, -1.9, -4.6], r: 0.7, h: 3.8, col: col1, spd: 0.22 },
+    { pos: [5.9, -3.1, -5.2], r: 0.46, h: 2.4, col: col2, spd: -0.3 },
+    { pos: [-1.8, 3.6, -6.5], r: 0.52, h: 2.2, col: col1, spd: 0.2 },
+    { pos: [2.2, -3.5, -6.0], r: 0.55, h: 2.5, col: col2, spd: -0.21 }
+  ];
+  const prisms = prismSpecs.map((s) => {
+    const mesh = makeHexPrism(s.r, s.h, s.col);
+    mesh.position.set(...s.pos);
+    mesh.rotation.x = 0.28;
+    world.add(mesh);
+    return { mesh, baseY: s.pos[1], spd: s.spd };
+  });
+
+  // 3. Soft Rising Bokeh Discs
+  const bokehCount = 90;
+  const bPos = new Float32Array(bokehCount * 4 * 3);
+  const bUv = new Float32Array(bokehCount * 4 * 2);
+  const bSeed = new Float32Array(bokehCount * 4);
+  const bIdx = [];
+  for (let i = 0; i < bokehCount; i++) {
+    const cx = (Math.random() - 0.5) * 24;
+    const cy = (Math.random() - 0.5) * 14;
+    const cz = -1.5 - Math.random() * 8.0;
+    const sz = 0.12 + Math.random() * 0.26;
+    const sd = Math.random() * 6.283;
+    const off = [[-sz, -sz], [sz, -sz], [sz, sz], [-sz, sz]];
+    const uvA = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (let v = 0; v < 4; v++) {
+      const idx = i * 4 + v;
+      bPos[idx * 3] = cx + off[v][0];
+      bPos[idx * 3 + 1] = cy + off[v][1];
+      bPos[idx * 3 + 2] = cz;
+      bUv[idx * 2] = uvA[v][0];
+      bUv[idx * 2 + 1] = uvA[v][1];
+      bSeed[idx] = sd;
+    }
+    const base = i * 4;
+    bIdx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  }
+  const bkGeo = new BufferGeometry();
+  bkGeo.setAttribute('position', new BufferAttribute(bPos, 3));
+  bkGeo.setAttribute('uv', new BufferAttribute(bUv, 2));
+  bkGeo.setAttribute('aSeed', new BufferAttribute(bSeed, 1));
+  bkGeo.setIndex(bIdx);
+  const bkMat = new RawShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uColA: { value: new Vector3(...col1) }, uColB: { value: new Vector3(...col2) } },
+    vertexShader: 'precision mediump float;attribute vec3 position;attribute vec2 uv;attribute float aSeed;uniform mat4 modelViewMatrix;uniform mat4 projectionMatrix;uniform float uTime;varying vec2 vUv;varying float vSeed;void main(){vUv=uv;vSeed=aSeed;vec3 p=position;p.y+=mod(uTime*0.25+aSeed,4.0)-2.0;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+    fragmentShader: 'precision mediump float;varying vec2 vUv;varying float vSeed;uniform vec3 uColA;uniform vec3 uColB;void main(){float d=length(vUv-0.5)*2.0;float circle=smoothstep(1.0,0.45,d)*0.32;vec3 col=mix(uColA,uColB,fract(vSeed));gl_FragColor=vec4(col,circle*(0.35+0.35*sin(vSeed*3.0)));}',
+    transparent: true,
+    depthWrite: false
+  });
+  world.add(new Mesh(bkGeo, bkMat));
+
+  let targetRotX = 0, targetRotY = 0, curRotX = 0, curRotY = 0, pulse = 0;
+  window.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
+    const ny = (e.clientY / (window.innerHeight || 1)) * 2 - 1;
+    targetRotY = nx * 0.18;
+    targetRotX = ny * 0.11;
+    if (stageCard && !stageCard.classList.contains('is-switching')) {
+      stageCard.style.transform = `rotateY(${nx * 2.2}deg) rotateX(${-ny * 1.6}deg)`;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+  }, { passive: true });
+
+  const start = performance.now();
+  const animate = (now) => {
+    const t = (now - start) * 0.001;
+    curRotX += (targetRotX - curRotX) * 0.06;
+    curRotY += (targetRotY - curRotY) * 0.06;
+    pulse *= 0.94;
+
+    world.rotation.y = curRotY + Math.sin(t * 0.22) * 0.05;
+    world.rotation.x = curRotX;
+
+    rib1.mat.uniforms.uTime.value = t;
+    rib1.mat.uniforms.uPulse.value = pulse;
+    rib2.mat.uniforms.uTime.value = t;
+    rib2.mat.uniforms.uPulse.value = pulse;
+    bkMat.uniforms.uTime.value = t;
+
+    prisms.forEach((p, idx) => {
+      p.mesh.rotation.y = t * p.spd + idx * 0.8;
+      p.mesh.position.y = p.baseY + Math.sin(t * 0.85 + idx * 1.1) * 0.26;
+    });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  };
+  requestAnimationFrame(animate);
+
+  return { triggerPulse() { pulse = 1.0; } };
+}
 
 function buildChestBadge(cm) {
   const c = document.createElement('canvas');
@@ -249,7 +503,6 @@ async function mountPillarMascot(container) {
   });
   toRemove.forEach((n) => n.parent && n.parent.remove(n));
 
-  // Group Upper_Neck_Joint + Helmet so the head stays inside the helmet during cursor tracking
   if (upperNeck) {
     body.updateMatrixWorld(true);
     const hg = new Group();
@@ -298,7 +551,6 @@ async function mountPillarMascot(container) {
     const t = (now - start) * 0.001;
     const s = 1 - Math.exp(-dt * 12.0);
 
-    // Friendly wave for 3.2s every 12s (starting at t = 1.2s)
     const cyclePos = (t - 1.2 + 12.0) % 12.0;
     const waveDur = 3.2;
     let waveEnv = 0, waveOsc = 0;
@@ -316,7 +568,6 @@ async function mountPillarMascot(container) {
     if (rigJoints.Chest_Joint) rigJoints.Chest_Joint.node.rotation.x = rigJoints.Chest_Joint.rx + Math.sin(t * 2.1) * 0.022;
     if (rigJoints.Stomach_Joint) rigJoints.Stomach_Joint.node.rotation.x = rigJoints.Stomach_Joint.rx + Math.sin(t * 2.1 - 0.4) * 0.015;
 
-    // Exact calibrated arm angles: both arms rest naturally DOWN, left arm waves forward
     if (leftShoulder) {
       const baseArm = -0.78 + Math.sin(t * 1.5) * 0.025;
       const hiArm = 0.05 + waveOsc * 0.22;
@@ -366,6 +617,9 @@ async function mountPillarMascot(container) {
 
 export function initPillarPage(config) {
   const { nodeId, title, lead, tabs = [], contactTrack } = config;
+  const stageCard = document.getElementById('at-stage-card');
+  const bg = initPillarBackground(nodeId);
+  let activeIdx = 0;
 
   const modules = tabs.map((tab, idx) => ({
     html: `
@@ -392,6 +646,23 @@ export function initPillarPage(config) {
       </div>`
   }));
 
+  function renderModule(idx) {
+    if (!modules.length || !stageCard) return;
+    activeIdx = (idx + modules.length) % modules.length;
+    bg.triggerPulse();
+    stageCard.classList.add('is-switching');
+    setTimeout(() => {
+      stageCard.innerHTML = modules[activeIdx].html;
+      stageCard.scrollTop = 0;
+      stageCard.classList.remove('is-switching');
+      stageCard.querySelectorAll('.at-pillar-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderModule(Number(btn.getAttribute('data-tab-idx') || 0));
+        });
+      });
+    }, 150);
+  }
+
   const switcher = document.getElementById('at-pillar-switcher');
   if (switcher) {
     switcher.innerHTML = PILLARS.map((p) =>
@@ -399,19 +670,22 @@ export function initPillarPage(config) {
     ).join('');
   }
 
-  initNaigc3DPage({
-    modules,
-    onRender() {
-      document.querySelectorAll('.at-pillar-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.getAttribute('data-tab-idx') || 0);
-          const consoleBtn = document.querySelector(`.at-console-btn[data-index="${i}"]`);
-          if (consoleBtn) consoleBtn.click();
-        });
-      });
+  function goBack() {
+    if (window.history.length > 1) {
+      window.history.back();
+      setTimeout(() => { window.location.href = '../index.html'; }, 350);
+    } else {
+      window.location.href = '../index.html';
     }
+  }
+
+  document.getElementById('at-btn-back-home')?.addEventListener('click', goBack);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') goBack();
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') renderModule(activeIdx + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') renderModule(activeIdx - 1);
   });
 
-  const mascotSlot = document.getElementById('at-pillar-mascot-slot');
-  mountPillarMascot(mascotSlot).catch(() => {});
+  renderModule(0);
+  mountPillarMascot(document.getElementById('at-pillar-mascot-slot')).catch(() => {});
 }
