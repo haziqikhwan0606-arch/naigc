@@ -413,8 +413,10 @@ function rotateWorld2(item, ax1, ang1, ax2, ang2) {
   }
 }
 
-async function mountPillarMascot(container) {
+async function mountPillarMascot(container, opts = {}) {
   if (!container) return;
+  const isWarpArrival = Boolean(opts.isWarpArrival);
+  const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const canvas = document.createElement('canvas');
   canvas.className = 'at-pillar-mascot-canvas';
   container.appendChild(canvas);
@@ -524,12 +526,13 @@ async function mountPillarMascot(container) {
   body.updateMatrixWorld(true);
   let fmBox = null;
   body.traverse((c) => { if (c.isMesh && !fmBox) fmBox = c; });
+  let normScale = 1;
   if (fmBox && fmBox.geometry) {
     fmBox.geometry.computeBoundingBox();
     const b = new (fmBox.geometry.boundingBox.constructor)().setFromObject(body);
     const sz = new Vector3(), ctr = new Vector3();
     b.getSize(sz); b.getCenter(ctr);
-    const normScale = 1.72 / Math.max(0.001, sz.y);
+    normScale = 1.72 / Math.max(0.001, sz.y);
     body.scale.setScalar(normScale);
     body.position.set(-ctr.x * normScale, -ctr.y * normScale, -ctr.z * normScale);
   }
@@ -566,8 +569,39 @@ async function mountPillarMascot(container) {
       waveOsc = Math.sin(Math.max(0, cyclePos - 0.35) * 11.5) * 0.3 * waveEnv;
     }
 
-    root.position.y = Math.sin(t * 2.1) * 0.075;
-    root.rotation.y = -0.22 + Math.sin(t * 0.65) * 0.04 + curHeadYaw * 0.14;
+    const useArrival = isWarpArrival && !reducedMotion;
+    const dropDur = 0.44;
+    let arrivalY = 0;
+    let arrivalBoost = 1;
+    let presentEnv = 0;
+    if (useArrival) {
+      if (t < dropDur) {
+        const dp = t / dropDur;
+        const easeIn = dp * dp * dp;
+        arrivalY = (1 - easeIn) * 2.55;
+        arrivalBoost = 2.4 - 1.2 * dp;
+        body.scale.set(normScale * (1 - 0.06 * dp), normScale * (1 + 0.12 * (1 - dp)), normScale * (1 - 0.06 * dp));
+      } else if (t < dropDur + 0.34) {
+        const bp = (t - dropDur) / 0.34;
+        const squash = Math.sin(bp * Math.PI * 2.2) * Math.exp(-bp * 4.5);
+        arrivalY = -Math.max(0, squash) * 0.12;
+        arrivalBoost = 1.2 - 0.2 * bp;
+        body.scale.set(
+          normScale * (1 + squash * 0.14),
+          normScale * (1 - squash * 0.16),
+          normScale * (1 + squash * 0.14)
+        );
+      } else {
+        body.scale.setScalar(normScale);
+      }
+      if (t >= 0.32 && t <= 1.25) {
+        const pt = (t - 0.32) / 0.93;
+        presentEnv = Math.sin(pt * Math.PI);
+      }
+    }
+
+    root.position.y = Math.sin(t * 2.1) * 0.075 + arrivalY;
+    root.rotation.y = -0.22 - presentEnv * 0.28 + Math.sin(t * 0.65) * 0.04 + curHeadYaw * 0.14;
 
     if (rigJoints.Chest_Joint) rigJoints.Chest_Joint.node.rotation.x = rigJoints.Chest_Joint.rx + Math.sin(t * 2.1) * 0.022;
     if (rigJoints.Stomach_Joint) rigJoints.Stomach_Joint.node.rotation.x = rigJoints.Stomach_Joint.rx + Math.sin(t * 2.1 - 0.4) * 0.015;
@@ -575,7 +609,9 @@ async function mountPillarMascot(container) {
     if (leftShoulder) {
       const baseArm = -0.78 + Math.sin(t * 1.5) * 0.025;
       const hiArm = 0.05 + waveOsc * 0.22;
-      rotateWorld(leftShoulder, axZ, baseArm + (hiArm - baseArm) * waveEnv);
+      const presentArm = -0.34;
+      const armTarget = baseArm + (hiArm - baseArm) * waveEnv + (presentArm - baseArm) * presentEnv;
+      rotateWorld(leftShoulder, axZ, armTarget);
     }
     if (rightShoulder) {
       rotateWorld(rightShoulder, axZ, 0.78 - Math.sin(t * 1.5) * 0.025);
@@ -583,7 +619,7 @@ async function mountPillarMascot(container) {
     if (leftElbow) {
       const baseElb = 0.68 + Math.cos(t * 1.3) * 0.018;
       const hiElb = 1.05 + waveOsc;
-      rotateWorld2(leftElbow, axX, -1.45 * waveEnv, axZ, baseElb + (hiElb - baseElb) * waveEnv);
+      rotateWorld2(leftElbow, axX, -1.45 * waveEnv - 0.65 * presentEnv, axZ, baseElb + (hiElb - baseElb) * waveEnv + 0.32 * presentEnv);
     }
     if (rightElbow) {
       rotateWorld(rightElbow, axZ, -0.68 - Math.cos(t * 1.3) * 0.018);
@@ -609,7 +645,7 @@ async function mountPillarMascot(container) {
 
     if (drawVisor) drawVisor(now, curHeadYaw * 1.65, curHeadPitch * 2.8);
     bf.draw(t);
-    const fl = 0.92 + Math.sin(t * 19) * 0.12, fr = 0.92 + Math.sin(t * 19 + 1.7) * 0.12;
+    const fl = (0.92 + Math.sin(t * 19) * 0.12) * arrivalBoost, fr = (0.92 + Math.sin(t * 19 + 1.7) * 0.12) * arrivalBoost;
     if (fireL) fireL.scale.set(1 + Math.cos(t * 17) * 0.07, fl, 1 + Math.cos(t * 17) * 0.07);
     if (fireR) fireR.scale.set(1 + Math.sin(t * 17) * 0.07, fr, 1 + Math.sin(t * 17) * 0.07);
 
@@ -686,6 +722,66 @@ export function initPillarPage(config) {
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') renderModule(activeIdx - 1);
   });
 
+  let isWarpArrival = false;
+  let handoff = null;
+  const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  try {
+    const raw = sessionStorage.getItem('naigc_warp_handoff');
+    if (raw) {
+      sessionStorage.removeItem('naigc_warp_handoff');
+      const parsed = JSON.parse(raw);
+      if (parsed && (Date.now() - (parsed.ts || 0)) < 4500 && !reducedMotion) {
+        handoff = parsed;
+        isWarpArrival = true;
+      }
+    }
+  } catch (e) { }
+
+  if (isWarpArrival && handoff) {
+    document.body.classList.add('naigc-arrival-pending');
+    const wipe = document.createElement('div');
+    wipe.id = 'naigc-arrival-wipe';
+    wipe.style.cssText = [
+      'position:fixed', 'inset:0', 'z-index:9999', 'pointer-events:none',
+      'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center', 'text-align:center', 'padding:24px',
+      'background:radial-gradient(circle at 50% 44%, rgba(56,189,248,0.22), rgba(168,85,247,0.18) 38%, rgba(7,12,32,0.99) 76%)',
+      'clip-path:inset(0 0 0 0)',
+      'transition:clip-path 0.38s cubic-bezier(0.76, 0, 0.24, 1)'
+    ].join(';');
+    wipe.innerHTML = `
+      <div style="max-width:760px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(103,232,249,0.42);font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.18em;color:#67E8F9;margin-bottom:16px;box-shadow:0 0 24px rgba(56,189,248,0.28);">SYS//NODE.${handoff.nodeId || nodeId}</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.1rem,4.6vw,3.8rem);font-weight:800;letter-spacing:0.03em;line-height:1.1;margin:0 0 12px;background:linear-gradient(135deg,#FFFFFF 0%,#BAE6FD 52%,#C4B5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${handoff.title || title}</h2>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1rem,1.55vw,1.28rem);color:#CBD5E1;margin:0 auto 20px;letter-spacing:0.02em;">${handoff.desc || lead}</p>
+        <div style="width:96px;height:3px;margin:0 auto;border-radius:999px;background:linear-gradient(90deg,#38BDF8,#A855F7);box-shadow:0 0 18px rgba(168,85,247,0.7);"></div>
+      </div>
+    `;
+    const beam = document.createElement('div');
+    beam.id = 'naigc-wipe-beam';
+    beam.style.cssText = 'position:fixed;top:0;bottom:0;left:-8px;width:14px;z-index:10000;pointer-events:none;background:linear-gradient(180deg,#38BDF8,#FFFFFF,#A855F7);box-shadow:0 0 38px 12px rgba(56,189,248,0.75);opacity:0;transition:transform 0.38s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.14s ease;';
+    document.body.appendChild(wipe);
+    document.body.appendChild(beam);
+
+    setTimeout(() => {
+      beam.style.opacity = '1';
+      wipe.style.clipPath = 'inset(0 0 0 100%)';
+      beam.style.transform = `translate3d(${(window.innerWidth || 1440) + 24}px, 0, 0)`;
+      document.body.classList.remove('naigc-arrival-pending');
+      document.body.classList.add('naigc-arrival-reveal');
+      setTimeout(() => {
+        wipe.remove();
+        beam.remove();
+        document.body.classList.remove('naigc-arrival-reveal');
+      }, 420);
+    }, 150);
+  }
+
+  window.addEventListener('pageshow', () => {
+    document.getElementById('naigc-arrival-wipe')?.remove();
+    document.getElementById('naigc-wipe-beam')?.remove();
+    document.body.classList.remove('naigc-arrival-pending', 'naigc-arrival-reveal');
+  });
+
   renderModule(0);
-  mountPillarMascot(document.getElementById('at-pillar-mascot-slot')).catch(() => {});
+  mountPillarMascot(document.getElementById('at-pillar-mascot-slot'), { isWarpArrival }).catch(() => {});
 }

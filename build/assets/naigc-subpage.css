@@ -790,6 +790,38 @@ body {
   display: none !important;
 }
 
+/* Guided Content Reveal for Mascot Arrival */
+body.naigc-arrival-pending .at-stage-card {
+  opacity: 0 !important;
+  transform: translate3d(-28px, 0, 0) scale(0.985) !important;
+}
+body.naigc-arrival-reveal .at-stage-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.naigc-arrival-pending .at-bento-chip {
+  opacity: 0;
+  transform: translate3d(-14px, 8px, 0);
+}
+body.naigc-arrival-reveal .at-bento-chip {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.naigc-arrival-reveal .at-bento-chip:nth-child(1) { transition-delay: 0.04s; }
+body.naigc-arrival-reveal .at-bento-chip:nth-child(2) { transition-delay: 0.09s; }
+body.naigc-arrival-reveal .at-bento-chip:nth-child(3) { transition-delay: 0.14s; }
+body.naigc-arrival-reveal .at-bento-chip:nth-child(4) { transition-delay: 0.19s; }
+body.naigc-arrival-reveal .at-bento-chip:nth-child(5) { transition-delay: 0.24s; }
+@media (prefers-reduced-motion: reduce) {
+  body.naigc-arrival-pending .at-stage-card,
+  body.naigc-arrival-pending .at-bento-chip {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .at-switcher-pill {
   display: inline-flex;
   align-items: center;
