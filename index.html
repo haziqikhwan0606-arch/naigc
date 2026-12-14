@@ -993,23 +993,32 @@
       --naigc-tz: -2px;
     }
 
-    /* 3D Staggered Holographic Fly-In Animation Keyframes (100% GPU Hardware Composited - No Blur) */
+    /* 3D Staggered Emerge-From-Mascot Animation Keyframes (100% GPU Hardware Composited) */
+    .naigc-pillars-left a[data-pillar="1"],
+    .naigc-pillars-right a[data-pillar="5"] { --naigc-emerge-y: 155px; }
+    .naigc-pillars-left a[data-pillar="2"],
+    .naigc-pillars-right a[data-pillar="6"] { --naigc-emerge-y: 52px; }
+    .naigc-pillars-left a[data-pillar="3"],
+    .naigc-pillars-right a[data-pillar="7"] { --naigc-emerge-y: -52px; }
+    .naigc-pillars-left a[data-pillar="4"],
+    .naigc-pillars-right a[data-pillar="8"] { --naigc-emerge-y: -155px; }
+
     @keyframes naigc-fly-in-left {
       0% {
         opacity: 0;
-        transform: perspective(1000px) rotateY(-24deg) rotateX(2deg) translateX(-80px) scale(0.9);
-        filter: brightness(2);
+        transform: perspective(1000px) translate3d(420px, var(--naigc-emerge-y, 0px), -140px) scale(0.14) rotateY(28deg);
+        filter: brightness(2.2);
       }
 
-      65% {
-        opacity: 0.95;
-        transform: perspective(1000px) rotateY(8deg) rotateX(1deg) translateX(8px) translateZ(var(--naigc-tz, 0px)) scale(1.01);
-        filter: brightness(1.2);
+      68% {
+        opacity: 1;
+        transform: perspective(1000px) translate3d(-8px, -2px, 12px) scale(1.03) rotateY(16deg);
+        filter: brightness(1.15);
       }
 
       100% {
         opacity: 1;
-        transform: perspective(1000px) rotateY(6deg) rotateX(1deg) translateX(0) translateZ(var(--naigc-tz, 0px)) scale(1);
+        transform: perspective(1000px) translate3d(0px, 0px, 0px) scale(1) rotateY(14deg);
         filter: brightness(1);
       }
     }
@@ -1017,54 +1026,54 @@
     @keyframes naigc-fly-in-right {
       0% {
         opacity: 0;
-        transform: perspective(1000px) rotateY(24deg) rotateX(2deg) translateX(80px) scale(0.9);
-        filter: brightness(2);
+        transform: perspective(1000px) translate3d(-420px, var(--naigc-emerge-y, 0px), -140px) scale(0.14) rotateY(-28deg);
+        filter: brightness(2.2);
       }
 
-      65% {
-        opacity: 0.95;
-        transform: perspective(1000px) rotateY(-8deg) rotateX(1deg) translateX(-8px) translateZ(var(--naigc-tz, 0px)) scale(1.01);
-        filter: brightness(1.2);
+      68% {
+        opacity: 1;
+        transform: perspective(1000px) translate3d(8px, -2px, 12px) scale(1.03) rotateY(-16deg);
+        filter: brightness(1.15);
       }
 
       100% {
         opacity: 1;
-        transform: perspective(1000px) rotateY(-6deg) rotateX(1deg) translateX(0) translateZ(var(--naigc-tz, 0px)) scale(1);
+        transform: perspective(1000px) translate3d(0px, 0px, 0px) scale(1) rotateY(-14deg);
         filter: brightness(1);
       }
     }
 
     /* Staggered Deployments Triggered on Stage Activation */
     .is-stage-active .naigc-pillars-left a[data-pillar="1"] {
-      animation: naigc-fly-in-left 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+      animation: naigc-fly-in-left 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
     }
 
     .is-stage-active .naigc-pillars-left a[data-pillar="2"] {
-      animation: naigc-fly-in-left 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+      animation: naigc-fly-in-left 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
     }
 
     .is-stage-active .naigc-pillars-left a[data-pillar="3"] {
-      animation: naigc-fly-in-left 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.27s forwards;
+      animation: naigc-fly-in-left 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s forwards;
     }
 
     .is-stage-active .naigc-pillars-left a[data-pillar="4"] {
-      animation: naigc-fly-in-left 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+      animation: naigc-fly-in-left 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
     }
 
     .is-stage-active .naigc-pillars-right a[data-pillar="5"] {
-      animation: naigc-fly-in-right 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+      animation: naigc-fly-in-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
     }
 
     .is-stage-active .naigc-pillars-right a[data-pillar="6"] {
-      animation: naigc-fly-in-right 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.19s forwards;
+      animation: naigc-fly-in-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
     }
 
     .is-stage-active .naigc-pillars-right a[data-pillar="7"] {
-      animation: naigc-fly-in-right 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.30s forwards;
+      animation: naigc-fly-in-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s forwards;
     }
 
     .is-stage-active .naigc-pillars-right a[data-pillar="8"] {
-      animation: naigc-fly-in-right 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.41s forwards;
+      animation: naigc-fly-in-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
     }
 
     /* Interactive Hover Response */
@@ -2081,7 +2090,7 @@
     /* Wing fan + 3D inward perspective tilt */
     .naigc-proj-left {
       transform-origin: left center !important;
-      transform: perspective(1000px) rotateY(14deg) !important;
+      transform: perspective(1000px) rotateY(14deg);
     }
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
@@ -2090,7 +2099,7 @@
 
     .naigc-proj-right {
       transform-origin: right center !important;
-      transform: perspective(1000px) rotateY(-14deg) !important;
+      transform: perspective(1000px) rotateY(-14deg);
     }
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
@@ -3303,7 +3312,7 @@
     /* Wing fan + 3D inward perspective tilt */
     .naigc-proj-left {
       transform-origin: left center !important;
-      transform: perspective(1000px) rotateY(14deg) !important;
+      transform: perspective(1000px) rotateY(14deg);
     }
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
@@ -3312,7 +3321,7 @@
 
     .naigc-proj-right {
       transform-origin: right center !important;
-      transform: perspective(1000px) rotateY(-14deg) !important;
+      transform: perspective(1000px) rotateY(-14deg);
     }
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
@@ -3769,7 +3778,7 @@
     /* Wing fan + 3D inward perspective tilt */
     .naigc-proj-left {
       transform-origin: left center !important;
-      transform: perspective(1000px) rotateY(14deg) !important;
+      transform: perspective(1000px) rotateY(14deg);
     }
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
@@ -3778,7 +3787,7 @@
 
     .naigc-proj-right {
       transform-origin: right center !important;
-      transform: perspective(1000px) rotateY(-14deg) !important;
+      transform: perspective(1000px) rotateY(-14deg);
     }
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
