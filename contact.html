@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,9 +8,12 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust165">
 </head>
+
 <body>
   <canvas id="at-canvas"></canvas>
   <div class="at-vignette"></div>
@@ -18,7 +22,11 @@
     <header class="at-top-bar">
       <div class="at-top-left-cluster">
         <button class="at-nav-home-btn" id="at-btn-back-home" title="Back to Home (Esc)">
-          <svg class="at-home-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <svg class="at-home-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
           <span>BACK TO HOME</span>
         </button>
         <a href="./index.html" class="at-logo-group">
@@ -106,6 +114,13 @@
       ],
       onRender(idx) {
         if (idx !== 0) return;
+        const params = new URLSearchParams(window.location.search);
+        const qTrack = params.get('track');
+        const trackSel = document.getElementById('c-track');
+        if (qTrack && trackSel) {
+          const match = [...trackSel.options].find((o) => o.value === qTrack || o.text === qTrack);
+          if (match) trackSel.value = match.value;
+        }
         const form = document.getElementById('naigc-contact-form');
         if (!form) return;
         form.addEventListener('submit', (e) => {
@@ -121,4 +136,5 @@
     });
   </script>
 </body>
+
 </html>
