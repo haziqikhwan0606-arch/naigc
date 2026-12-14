@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust162">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust163">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -40,19 +40,22 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust162';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust163';
     initNaigc3DPage({
       modules: [
         {
           html: `
-            <h1 class="at-card-title">Inclusive &amp; Commercial AI</h1>
+            <div class="at-card-hero-head">
+              <h1 class="at-card-title">Inclusive &amp; Commercial AI</h1>
+              <span class="at-status-pill"><span class="at-status-dot"></span>5 EXECUTION PILLARS</span>
+            </div>
             <div class="at-quote-banner">TO DEVELOP AN INCLUSIVE AND COMMERCIAL AI ECOSYSTEM THAT EMPOWERS PEOPLE, TRANSFORMS BUSINESSES AND CREATES NEW OPPORTUNITIES FOR MALAYSIA.</div>
-            <div class="at-pill-list">
-              <span class="at-pill-tag">01 · Phased Rollout</span>
-              <span class="at-pill-tag">02 · Strategic Partnership</span>
-              <span class="at-pill-tag">03 · KLEH / Menara Olympia (13k sqft)</span>
-              <span class="at-pill-tag">04 · Talent Pipeline</span>
-              <span class="at-pill-tag">05 · Commercialisation</span>
+            <div class="at-bento-grid">
+              <div class="at-bento-chip"><span class="at-bento-idx">01</span><span class="at-bento-label">Phased Rollout</span></div>
+              <div class="at-bento-chip"><span class="at-bento-idx">02</span><span class="at-bento-label">Strategic Partnership</span></div>
+              <div class="at-bento-chip"><span class="at-bento-idx">03</span><span class="at-bento-label">KLEH / Menara Olympia (13k sqft)</span></div>
+              <div class="at-bento-chip"><span class="at-bento-idx">04</span><span class="at-bento-label">Talent Pipeline</span></div>
+              <div class="at-bento-chip"><span class="at-bento-idx">05</span><span class="at-bento-label">Commercialisation</span></div>
             </div>`
         }
       ]

@@ -213,22 +213,91 @@ html, body {
 
 .at-stage-card {
   position: relative;
-  padding: clamp(24px, 3vw, 38px);
-  border-radius: 22px;
-  background: var(--at-glass-card);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(37, 99, 235, 0.2);
-  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  max-height: 66vh;
+  padding: clamp(26px, 3.2vw, 40px);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.08), transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(37, 99, 235, 0.07), transparent 45%),
+    rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  box-shadow:
+    0 32px 80px -18px rgba(37, 99, 235, 0.16),
+    0 14px 36px -8px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  max-height: 68vh;
   overflow-y: auto;
+  overflow-x: hidden;
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.at-stage-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--at-cobalt), var(--at-lavender), var(--at-cobalt));
+  background-size: 200% 100%;
+  animation: atShimmerBar 6s linear infinite;
+}
+
+@keyframes atShimmerBar {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
 .at-stage-card.is-switching {
   opacity: 0.2;
   transform: rotateY(-8deg) scale(0.97);
+}
+
+.at-card-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.at-card-hero-head .at-card-title {
+  margin-bottom: 0;
+}
+
+.at-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  font-family: var(--at-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #1E40AF;
+  text-transform: uppercase;
+}
+
+.at-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--at-cobalt), var(--at-lavender));
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55);
+  animation: atPulseDot 2.2s infinite;
+}
+
+@keyframes atPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
 }
 
 .at-card-kicker {
@@ -273,16 +342,30 @@ html, body {
 }
 
 .at-quote-banner {
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(124, 58, 237, 0.08));
-  border: 1px solid rgba(37, 99, 235, 0.22);
+  position: relative;
+  padding: 20px 24px 20px 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.065), rgba(124, 58, 237, 0.075));
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
   font-family: var(--at-font-display);
-  font-size: clamp(16px, 1.8vw, 21px);
+  font-size: clamp(16px, 1.8vw, 20.5px);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.48;
   color: var(--at-ink);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.at-quote-banner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--at-cobalt), var(--at-lavender));
 }
 
 .at-mini-grid {
@@ -350,6 +433,63 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   color: #1E3A8A;
+}
+
+/* Interactive Bento Capability Grid */
+.at-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.at-bento-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.at-bento-chip:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.42);
+  background: #ffffff;
+  box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.22);
+}
+
+.at-bento-idx {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.14));
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  font-family: var(--at-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--at-cobalt);
+  transition: background 0.24s ease, color 0.24s ease;
+}
+
+.at-bento-chip:hover .at-bento-idx {
+  background: linear-gradient(135deg, var(--at-cobalt), var(--at-lavender));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.at-bento-label {
+  font-family: var(--at-font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--at-ink);
+  line-height: 1.3;
 }
 
 /* Visual Revenue Bars & Horizontal Timeline */
