@@ -1865,6 +1865,7 @@
       } catch (e) { }
     })();
   </script>
+
   <style>
     html.naigc-skip-loader body {
       min-height: 6500px !important;
@@ -2695,6 +2696,7 @@
     })();
   </script>
 
+
   <!-- ==========================================================================
      AUTO-PLAYING HERO VIDEO INTRO (aibaru.mp4 -> IDLE LOOP + 8 PILLARS)
      ========================================================================== -->
@@ -2868,6 +2870,36 @@
         clearInterval(loaderCheckTimer);
         if (!introStarted) startVideo();
       }, 12000);
+    })();
+  </script>
+
+  <style>
+    html, body {
+      overscroll-behavior: none !important;
+      touch-action: none !important;
+    }
+  </style>
+  <script>
+    (function () {
+      const STAGE_SCROLL_Y = 5120;
+      const blockEvent = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      window.addEventListener('wheel', blockEvent, { passive: false, capture: true });
+      window.addEventListener('touchmove', blockEvent, { passive: false, capture: true });
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+          e.preventDefault();
+        }
+      }, { capture: true });
+      window.addEventListener('scroll', () => {
+        if (window.__naigcIntroDone && Math.abs(window.scrollY - STAGE_SCROLL_Y) > 2) {
+          window.scrollTo(0, STAGE_SCROLL_Y);
+        }
+      }, { passive: true });
     })();
   </script>
 
