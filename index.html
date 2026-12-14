@@ -3040,7 +3040,12 @@
         if (!cachedPillars || !cachedAtmo) return;
 
         const introDone = window.__naigcIntroDone === true;
-        const isStage = introDone && window.scrollY >= 4250;
+        const story = document.querySelector('.mq4-story');
+        const maxDocScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const minStageY = story
+          ? Math.min(4250, Math.max(200, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 160)))
+          : Math.min(4250, Math.max(200, maxDocScroll - 240));
+        const isStage = introDone && window.scrollY >= minStageY;
         if (isStage !== stageWasActive) {
           stageWasActive = isStage;
           if (isStage) {
@@ -3191,9 +3196,12 @@
 
           var getSafeStageScrollY = function () {
             var story = document.querySelector('.mq4-story');
-            if (!story) return 5120;
-            var maxStoryScroll = Math.max(0, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 16));
-            return Math.min(5120, maxStoryScroll);
+            if (story) {
+              var maxStoryScroll = Math.max(0, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 16));
+              return Math.min(5120, maxStoryScroll);
+            }
+            var maxDoc = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            return Math.min(5120, maxDoc);
           };
 
           var scrollAttempts = 0;
@@ -3922,7 +3930,10 @@
         const timer = setInterval(() => {
           attempts++;
           const story = document.querySelector('.mq4-story');
-          const safeY = story ? Math.min(5120, Math.max(0, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 16))) : 5120;
+          const maxDoc = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const safeY = story
+            ? Math.min(5120, Math.max(0, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 16)))
+            : Math.min(5120, maxDoc);
           window.scrollTo(0, safeY);
           if (window.__naigcUpdateStage) window.__naigcUpdateStage();
           if (window.scrollY >= Math.min(4250, safeY) || attempts > 30) {
@@ -4958,6 +4969,73 @@
 
       .naigc-hero-skip-btn {
         display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      body:not(.naigc-mascot-grabbing) #mq-landing-v4 canvas {
+        transform: translate3d(0, 14%, 0) scale(1.75);
+        transform-origin: center top;
+      }
+
+      .naigc-pillars-container {
+        padding: 0 14px 20px !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+      }
+
+      .naigc-pillars-col {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+        perspective: none !important;
+      }
+
+      .naigc-pillars-center,
+      .naigc-wings-tethers {
+        display: none !important;
+      }
+
+      .naigc-holo-projection {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 76px !important;
+        margin: 0 !important;
+        transform: none !important;
+      }
+
+      .naigc-poly-surface {
+        padding: 8px 10px !important;
+        gap: 8px !important;
+      }
+
+      .naigc-icon-chamber {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        border-radius: 8px !important;
+      }
+
+      .naigc-icon-chamber svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+
+      .naigc-poly-title {
+        font-size: 0.72rem !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+      }
+
+      .naigc-poly-desc {
+        display: none !important;
+      }
+
+      .naigc-badge-capsule {
+        top: 5px !important;
+        right: 8px !important;
+        left: auto !important;
       }
     }
   </style>
