@@ -3152,7 +3152,11 @@
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
         if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
         const tethersReset = document.querySelector('.naigc-wings-tethers');
-        if (tethersReset) { tethersReset.style.transition = ''; tethersReset.style.opacity = ''; }
+        if (tethersReset) {
+          tethersReset.style.transition = '';
+          tethersReset.style.opacity = '';
+          tethersReset.querySelectorAll('.naigc-tether-base, .naigc-tether-pulse').forEach((p) => { p.style.opacity = ''; });
+        }
         document.querySelectorAll('#naigc-pillars .naigc-holo-projection').forEach((c) => {
           c.style.animation = ''; c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.boxShadow = '';
         });
@@ -3209,7 +3213,11 @@
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
         if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
         const tethersReset = document.querySelector('.naigc-wings-tethers');
-        if (tethersReset) { tethersReset.style.transition = ''; tethersReset.style.opacity = ''; }
+        if (tethersReset) {
+          tethersReset.style.transition = '';
+          tethersReset.style.opacity = '';
+          tethersReset.querySelectorAll('.naigc-tether-base, .naigc-tether-pulse').forEach((p) => { p.style.opacity = ''; });
+        }
         document.querySelectorAll('#naigc-pillars .naigc-holo-projection').forEach((c) => {
           c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = '';
         });
