@@ -41,9 +41,10 @@ html, body {
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(circle at 20% 18%, rgba(37, 99, 235, 0.08), transparent 46%),
-    radial-gradient(circle at 82% 78%, rgba(124, 58, 237, 0.09), transparent 48%),
-    radial-gradient(circle at 50% 50%, transparent 45%, rgba(226, 232, 240, 0.55) 100%);
+    radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(circle at 16% 18%, rgba(37, 99, 235, 0.12), transparent 44%),
+    radial-gradient(circle at 84% 80%, rgba(124, 58, 237, 0.13), transparent 46%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(226, 232, 240, 0.62) 100%);
 }
 
 .at-hud-layer {
