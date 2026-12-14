@@ -2032,32 +2032,40 @@
       opacity: 0.92;
     }
 
+    .naigc-pillars-container {
+      padding-left: clamp(2rem, 3.5vw, 3.5rem) !important;
+      padding-right: clamp(2rem, 3.5vw, 3.5rem) !important;
+      box-sizing: border-box !important;
+    }
+
     .naigc-pillars-col {
       gap: clamp(1rem, 2.1vh, 1.55rem) !important;
       perspective: 1200px !important;
     }
 
     .naigc-holo-projection {
-      width: min(360px, 29vw) !important;
+      width: min(345px, 27.5vw) !important;
       border-radius: 16px !important;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease !important;
     }
 
     /* Wing fan + 3D inward perspective tilt */
     .naigc-proj-left {
-      transform: perspective(1000px) rotateY(15deg) !important;
+      transform-origin: left center !important;
+      transform: perspective(1000px) rotateY(14deg) !important;
     }
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
-      margin-left: 26px !important;
+      margin-left: 24px !important;
     }
 
     .naigc-proj-right {
-      transform: perspective(1000px) rotateY(-15deg) !important;
+      transform-origin: right center !important;
+      transform: perspective(1000px) rotateY(-14deg) !important;
     }
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
-      margin-right: 26px !important;
+      margin-right: 24px !important;
     }
 
     .naigc-proj-left:hover {
@@ -2193,6 +2201,39 @@
           window.scrollTo(0, STAGE_SCROLL_Y);
         }
       }, { passive: true });
+
+      function syncWingTethers() {
+        const svg = document.querySelector('.naigc-wings-tethers');
+        const centerEl = document.querySelector('#naigc-pillars .naigc-pillars-center');
+        const cards = document.querySelectorAll('#naigc-pillars .naigc-holo-projection');
+        if (!svg || !centerEl || cards.length < 8) return;
+        const w = window.innerWidth || 1440;
+        const h = window.innerHeight || 900;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const cRect = centerEl.getBoundingClientRect();
+        const cx = cRect.left + cRect.width * 0.5;
+        const cy = cRect.top + cRect.height * 0.48;
+        const paths = svg.querySelectorAll('path');
+        const circles = svg.querySelectorAll('circle');
+        cards.forEach((card, i) => {
+          const r = card.getBoundingClientRect();
+          const isLeft = i < 4;
+          const sx = isLeft ? r.right - 2 : r.left + 2;
+          const sy = r.top + r.height * 0.5;
+          const tx = isLeft ? cx - 22 : cx + 22;
+          const ty = cy + ((i % 4) - 1.5) * 14;
+          const c1x = isLeft ? sx + (tx - sx) * 0.45 : sx - (sx - tx) * 0.45;
+          const c2x = isLeft ? sx + (tx - sx) * 0.72 : sx - (sx - tx) * 0.72;
+          if (paths[i]) paths[i].setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+          if (circles[i]) {
+            circles[i].setAttribute('cx', sx.toFixed(1));
+            circles[i].setAttribute('cy', sy.toFixed(1));
+          }
+        });
+      }
+      window.addEventListener('resize', syncWingTethers, { passive: true });
+      setInterval(syncWingTethers, 400);
+      setTimeout(syncWingTethers, 300);
     })();
   </script>
   <style>
@@ -3171,32 +3212,40 @@
       opacity: 0.92;
     }
 
+    .naigc-pillars-container {
+      padding-left: clamp(2rem, 3.5vw, 3.5rem) !important;
+      padding-right: clamp(2rem, 3.5vw, 3.5rem) !important;
+      box-sizing: border-box !important;
+    }
+
     .naigc-pillars-col {
       gap: clamp(1rem, 2.1vh, 1.55rem) !important;
       perspective: 1200px !important;
     }
 
     .naigc-holo-projection {
-      width: min(360px, 29vw) !important;
+      width: min(345px, 27.5vw) !important;
       border-radius: 16px !important;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease !important;
     }
 
     /* Wing fan + 3D inward perspective tilt */
     .naigc-proj-left {
-      transform: perspective(1000px) rotateY(15deg) !important;
+      transform-origin: left center !important;
+      transform: perspective(1000px) rotateY(14deg) !important;
     }
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
-      margin-left: 26px !important;
+      margin-left: 24px !important;
     }
 
     .naigc-proj-right {
-      transform: perspective(1000px) rotateY(-15deg) !important;
+      transform-origin: right center !important;
+      transform: perspective(1000px) rotateY(-14deg) !important;
     }
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
-      margin-right: 26px !important;
+      margin-right: 24px !important;
     }
 
     .naigc-proj-left:hover {
@@ -3332,6 +3381,39 @@
           window.scrollTo(0, STAGE_SCROLL_Y);
         }
       }, { passive: true });
+
+      function syncWingTethers() {
+        const svg = document.querySelector('.naigc-wings-tethers');
+        const centerEl = document.querySelector('#naigc-pillars .naigc-pillars-center');
+        const cards = document.querySelectorAll('#naigc-pillars .naigc-holo-projection');
+        if (!svg || !centerEl || cards.length < 8) return;
+        const w = window.innerWidth || 1440;
+        const h = window.innerHeight || 900;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const cRect = centerEl.getBoundingClientRect();
+        const cx = cRect.left + cRect.width * 0.5;
+        const cy = cRect.top + cRect.height * 0.48;
+        const paths = svg.querySelectorAll('path');
+        const circles = svg.querySelectorAll('circle');
+        cards.forEach((card, i) => {
+          const r = card.getBoundingClientRect();
+          const isLeft = i < 4;
+          const sx = isLeft ? r.right - 2 : r.left + 2;
+          const sy = r.top + r.height * 0.5;
+          const tx = isLeft ? cx - 22 : cx + 22;
+          const ty = cy + ((i % 4) - 1.5) * 14;
+          const c1x = isLeft ? sx + (tx - sx) * 0.45 : sx - (sx - tx) * 0.45;
+          const c2x = isLeft ? sx + (tx - sx) * 0.72 : sx - (sx - tx) * 0.72;
+          if (paths[i]) paths[i].setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+          if (circles[i]) {
+            circles[i].setAttribute('cx', sx.toFixed(1));
+            circles[i].setAttribute('cy', sy.toFixed(1));
+          }
+        });
+      }
+      window.addEventListener('resize', syncWingTethers, { passive: true });
+      setInterval(syncWingTethers, 400);
+      setTimeout(syncWingTethers, 300);
     })();
   </script>
 
@@ -3564,32 +3646,40 @@
       opacity: 0.92;
     }
 
+    .naigc-pillars-container {
+      padding-left: clamp(2rem, 3.5vw, 3.5rem) !important;
+      padding-right: clamp(2rem, 3.5vw, 3.5rem) !important;
+      box-sizing: border-box !important;
+    }
+
     .naigc-pillars-col {
       gap: clamp(1rem, 2.1vh, 1.55rem) !important;
       perspective: 1200px !important;
     }
 
     .naigc-holo-projection {
-      width: min(360px, 29vw) !important;
+      width: min(345px, 27.5vw) !important;
       border-radius: 16px !important;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease !important;
     }
 
     /* Wing fan + 3D inward perspective tilt */
     .naigc-proj-left {
-      transform: perspective(1000px) rotateY(15deg) !important;
+      transform-origin: left center !important;
+      transform: perspective(1000px) rotateY(14deg) !important;
     }
     .naigc-proj-left[data-pillar="1"],
     .naigc-proj-left[data-pillar="4"] {
-      margin-left: 26px !important;
+      margin-left: 24px !important;
     }
 
     .naigc-proj-right {
-      transform: perspective(1000px) rotateY(-15deg) !important;
+      transform-origin: right center !important;
+      transform: perspective(1000px) rotateY(-14deg) !important;
     }
     .naigc-proj-right[data-pillar="5"],
     .naigc-proj-right[data-pillar="8"] {
-      margin-right: 26px !important;
+      margin-right: 24px !important;
     }
 
     .naigc-proj-left:hover {
@@ -3725,6 +3815,39 @@
           window.scrollTo(0, STAGE_SCROLL_Y);
         }
       }, { passive: true });
+
+      function syncWingTethers() {
+        const svg = document.querySelector('.naigc-wings-tethers');
+        const centerEl = document.querySelector('#naigc-pillars .naigc-pillars-center');
+        const cards = document.querySelectorAll('#naigc-pillars .naigc-holo-projection');
+        if (!svg || !centerEl || cards.length < 8) return;
+        const w = window.innerWidth || 1440;
+        const h = window.innerHeight || 900;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const cRect = centerEl.getBoundingClientRect();
+        const cx = cRect.left + cRect.width * 0.5;
+        const cy = cRect.top + cRect.height * 0.48;
+        const paths = svg.querySelectorAll('path');
+        const circles = svg.querySelectorAll('circle');
+        cards.forEach((card, i) => {
+          const r = card.getBoundingClientRect();
+          const isLeft = i < 4;
+          const sx = isLeft ? r.right - 2 : r.left + 2;
+          const sy = r.top + r.height * 0.5;
+          const tx = isLeft ? cx - 22 : cx + 22;
+          const ty = cy + ((i % 4) - 1.5) * 14;
+          const c1x = isLeft ? sx + (tx - sx) * 0.45 : sx - (sx - tx) * 0.45;
+          const c2x = isLeft ? sx + (tx - sx) * 0.72 : sx - (sx - tx) * 0.72;
+          if (paths[i]) paths[i].setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+          if (circles[i]) {
+            circles[i].setAttribute('cx', sx.toFixed(1));
+            circles[i].setAttribute('cy', sy.toFixed(1));
+          }
+        });
+      }
+      window.addEventListener('resize', syncWingTethers, { passive: true });
+      setInterval(syncWingTethers, 400);
+      setTimeout(syncWingTethers, 300);
     })();
   </script>
 
