@@ -661,94 +661,47 @@ export function initPillarPage(config) {
   const bg = initPillarBackground(nodeId);
   let activeIdx = 0;
 
-  const ICONS = [
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'
-  ];
-
-  const renderActivePanel = (idx) => {
-    const tab = tabs[idx] || tabs[0];
-    const cleanLabel = (tab.label || '').replace(/^\d+\s*/, '');
-    const numPrefix = String(idx + 1).padStart(2, '0');
-    return `
-      <div class="at-holo-active">
-        <div class="at-holo-topbar">
-          <div class="at-holo-node-group">
-            <span class="at-holo-node-tag">${numPrefix} // ${cleanLabel}</span>
-            <span class="at-holo-active-pill"><span class="at-holo-dot"></span>ACTIVE MODULE</span>
-          </div>
-          <a class="at-holo-partner-btn" href="../contact.html${contactTrack ? '?track=' + encodeURIComponent(contactTrack) : ''}">Partner &rarr;</a>
-        </div>
-        <h1 class="at-holo-title">${title}</h1>
-        <p class="at-holo-lead">${lead}</p>
-        ${tab.banner ? `<div class="at-holo-banner">${tab.banner}</div>` : ''}
-        <div class="at-holo-grid">
-          ${tab.items.map((item, j) => `
-            <div class="at-holo-chip at-bento-chip">
-              <div class="at-holo-chip-ico">${item.tag ? `<span>${item.tag}</span>` : ICONS[(idx + j) % ICONS.length]}</div>
-              <div>
-                <span class="at-holo-chip-title">${item.title}</span>
-                ${item.desc ? `<span class="at-holo-chip-desc">${item.desc}</span>` : ''}
-              </div>
-            </div>`).join('')}
-        </div>
-      </div>`;
-  };
-
-  const renderDeck = () => tabs.map((t, i) => {
-    const kpiItem = t.items.find((it) => it.tag);
-    const previewItems = t.items.slice(0, kpiItem ? 2 : 3);
-    return `
-      <button class="at-holo-deck-card${i === activeIdx ? ' is-active' : ''}" data-tab-idx="${i}">
-        <div class="at-holo-deck-head">${t.label}</div>
-        ${kpiItem ? `<div class="at-holo-deck-kpi">${kpiItem.tag === 'KPI' ? (kpiItem.title.match(/[\d,+]+%?/)?.[0] || kpiItem.tag) : kpiItem.tag}</div>` : ''}
-        <div class="at-holo-deck-list">
-          ${previewItems.map((it) => `<div class="at-holo-deck-item"><span class="at-holo-deck-dot"></span><span>${it.title}</span></div>`).join('')}
-        </div>
-      </button>`;
-  }).join('');
-
-  if (stageCard) {
-    stageCard.innerHTML = `
-      <div class="at-holo-shell">
-        <div class="at-holo-active-wrap" id="at-holo-active-wrap">${renderActivePanel(0)}</div>
-        <svg class="at-holo-tethers" viewBox="0 0 800 32" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M400 0 C400 16, 100 14, 100 32" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" fill="none"/>
-          <path d="M400 0 C400 16, 300 14, 300 32" stroke="rgba(56,189,248,0.55)" stroke-width="1.5" fill="none"/>
-          <path d="M400 0 C400 16, 500 14, 500 32" stroke="rgba(168,85,247,0.55)" stroke-width="1.5" fill="none"/>
-          <path d="M400 0 C400 16, 700 14, 700 32" stroke="rgba(168,85,247,0.45)" stroke-width="1.5" fill="none"/>
-        </svg>
-        <div class="at-holo-deck" id="at-holo-deck" role="tablist">${renderDeck()}</div>
-      </div>`;
-  }
+  const modules = tabs.map((tab, idx) => ({
+    html: `
+      <div class="at-card-hero-head">
+        <h1 class="at-card-title">${title}</h1>
+      </div>
+      <p class="at-card-lead">${lead}</p>
+      <div class="at-pillar-tabs" role="tablist">
+        ${tabs.map((t, i) => `<button class="at-pillar-tab${i === idx ? ' is-active' : ''}" data-tab-idx="${i}">${t.label}</button>`).join('')}
+      </div>
+      ${tab.banner ? `<div class="at-quote-banner" style="margin-bottom:14px;padding:13px 18px;font-size:15px;">${tab.banner}</div>` : ''}
+      <div class="at-bento-grid">
+        ${tab.items.map((item, j) => `
+          <div class="at-bento-chip">
+            <span class="at-bento-idx">${item.tag || String(j + 1).padStart(2, '0')}</span>
+            <div>
+              <span class="at-bento-label">${item.title}</span>
+              ${item.desc ? `<span class="at-bento-sub">${item.desc}</span>` : ''}
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="at-pillar-cta-row">
+        <a class="at-map-link-btn" href="../contact.html${contactTrack ? '?track=' + encodeURIComponent(contactTrack) : ''}">Partner on ${title} &rarr;</a>
+      </div>`
+  }));
 
   function renderModule(idx) {
-    if (!tabs.length || !stageCard) return;
-    activeIdx = (idx + tabs.length) % tabs.length;
+    if (!modules.length || !stageCard) return;
+    activeIdx = (idx + modules.length) % modules.length;
     bg.triggerPulse();
-    const wrap = document.getElementById('at-holo-active-wrap');
-    const deck = document.getElementById('at-holo-deck');
-    if (deck) {
-      deck.querySelectorAll('.at-holo-deck-card').forEach((btn, i) => {
-        btn.classList.toggle('is-active', i === activeIdx);
+    stageCard.classList.add('is-switching');
+    setTimeout(() => {
+      stageCard.innerHTML = modules[activeIdx].html;
+      stageCard.scrollTop = 0;
+      stageCard.classList.remove('is-switching');
+      stageCard.querySelectorAll('.at-pillar-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderModule(Number(btn.getAttribute('data-tab-idx') || 0));
+        });
       });
-    }
-    if (wrap) {
-      wrap.classList.add('is-swapping');
-      setTimeout(() => {
-        wrap.innerHTML = renderActivePanel(activeIdx);
-        wrap.classList.remove('is-swapping');
-      }, 130);
-    }
+    }, 150);
   }
-
-  document.getElementById('at-holo-deck')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.at-holo-deck-card');
-    if (!btn) return;
-    renderModule(Number(btn.getAttribute('data-tab-idx') || 0));
-  });
 
   const switcher = document.getElementById('at-pillar-switcher');
   if (switcher) switcher.remove();
