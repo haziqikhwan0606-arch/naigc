@@ -3186,16 +3186,25 @@
           }
           document.documentElement.classList.remove('mq4-lock');
 
+          var getSafeStageScrollY = function () {
+            var story = document.querySelector('.mq4-story');
+            if (!story) return 5120;
+            var maxStoryScroll = Math.max(0, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 16));
+            return Math.min(5120, maxStoryScroll);
+          };
+
           var scrollAttempts = 0;
           var scrollTimer = setInterval(function () {
             scrollAttempts++;
-            window.scrollTo(0, 5120);
+            var safeY = getSafeStageScrollY();
+            window.scrollTo(0, safeY);
             window.dispatchEvent(new Event('scroll'));
             updateStage();
-            if ((document.documentElement.scrollHeight > 4500 && window.scrollY >= 4250) || scrollAttempts > 40) {
+            if ((document.documentElement.scrollHeight > 4500 && window.scrollY >= Math.min(4250, safeY)) || scrollAttempts > 40) {
               clearInterval(scrollTimer);
               setTimeout(function () {
-                window.scrollTo(0, 5120);
+                var finalY = getSafeStageScrollY();
+                window.scrollTo(0, finalY);
                 window.dispatchEvent(new Event('scroll'));
                 updateStage();
                 const mc2 = document.querySelector('#mq-landing-v4 canvas');
@@ -3897,9 +3906,11 @@
         let attempts = 0;
         const timer = setInterval(() => {
           attempts++;
-          window.scrollTo(0, 5120);
+          const story = document.querySelector('.mq4-story');
+          const safeY = story ? Math.min(5120, Math.max(0, Math.round(story.offsetTop + story.offsetHeight - window.innerHeight - 16))) : 5120;
+          window.scrollTo(0, safeY);
           if (window.__naigcUpdateStage) window.__naigcUpdateStage();
-          if (window.scrollY >= 4250 || attempts > 30) {
+          if (window.scrollY >= Math.min(4250, safeY) || attempts > 30) {
             clearInterval(timer);
           }
         }, 50);
