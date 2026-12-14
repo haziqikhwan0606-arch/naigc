@@ -291,7 +291,7 @@
       z-index: 0 !important;
       pointer-events: none !important;
       background:
-        url('./background.jpeg') no-repeat center center / cover !important;
+        url('./backgroundnaigc.webp') no-repeat center center / cover !important;
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
     }
@@ -1867,6 +1867,35 @@
   </script>
 
   <style>
+    html, body {
+      overscroll-behavior: none !important;
+      touch-action: none !important;
+    }
+  </style>
+  <script>
+    (function () {
+      const STAGE_SCROLL_Y = 5120;
+      const blockEvent = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      window.addEventListener('wheel', blockEvent, { passive: false, capture: true });
+      window.addEventListener('touchmove', blockEvent, { passive: false, capture: true });
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+          e.preventDefault();
+        }
+      }, { capture: true });
+      window.addEventListener('scroll', () => {
+        if (window.__naigcIntroDone && Math.abs(window.scrollY - STAGE_SCROLL_Y) > 2) {
+          window.scrollTo(0, STAGE_SCROLL_Y);
+        }
+      }, { passive: true });
+    })();
+  </script>
+  <style>
     html.naigc-skip-loader body {
       min-height: 6500px !important;
     }
@@ -2697,14 +2726,44 @@
   </script>
 
 
+  <style>
+    html, body {
+      overscroll-behavior: none !important;
+      touch-action: none !important;
+    }
+  </style>
+  <script>
+    (function () {
+      const STAGE_SCROLL_Y = 5120;
+      const blockEvent = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      window.addEventListener('wheel', blockEvent, { passive: false, capture: true });
+      window.addEventListener('touchmove', blockEvent, { passive: false, capture: true });
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+          e.preventDefault();
+        }
+      }, { capture: true });
+      window.addEventListener('scroll', () => {
+        if (window.__naigcIntroDone && Math.abs(window.scrollY - STAGE_SCROLL_Y) > 2) {
+          window.scrollTo(0, STAGE_SCROLL_Y);
+        }
+      }, { passive: true });
+    })();
+  </script>
+
   <!-- ==========================================================================
-     AUTO-PLAYING HERO VIDEO INTRO (aibaru.mp4 -> IDLE LOOP + 8 PILLARS)
+     AUTO-PLAYING HERO VIDEO INTRO (aibaru2.mp4 -> IDLE LOOP + 8 PILLARS)
      ========================================================================== -->
 <div id="naigc-hero-scrolltide" class="naigc-hero-scrolltide" aria-label="NAIGC Hero Intro">
   <video
     id="naigc-hero-video"
     class="naigc-hero-video"
-    src="./aibaru.mp4"
+    src="./aibaru2.mp4"
     muted
     playsinline
     preload="auto"
@@ -2772,7 +2831,7 @@
 
           ensureScrolledToMascotStage();
 
-          // Align 3D mascot canvas scale/position to aibaru.mp4 ending frame (~1.42x), then ease smoothly into center
+          // Align 3D mascot canvas scale/position to aibaru2.mp4 ending frame (~1.42x), then ease smoothly into center
           const mascotCanvas = document.querySelector('#mq-landing-v4 canvas');
           if (mascotCanvas) {
             mascotCanvas.style.transition = 'none';
@@ -2828,7 +2887,7 @@
         }
       }
 
-      // Trigger Warp Flash-Zoom in the final 0.55s so aibaru.mp4 plays all the way to the end
+      // Trigger Warp Flash-Zoom in the final 0.55s so aibaru2.mp4 plays all the way to the end
       video.addEventListener('timeupdate', () => {
         if (!video.duration || !Number.isFinite(video.duration)) return;
         if (!pillarsRevealed && video.currentTime >= Math.max(0, video.duration - CROSSFADE_LEAD)) {
