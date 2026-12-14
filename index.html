@@ -3306,6 +3306,38 @@
         let flyingCard = null;
         let grabStarted = false;
         let navigated = false;
+        const ensureFlyingCard = () => {
+          if (flyingCard) return;
+          const curR = link.getBoundingClientRect();
+          flyingCard = document.createElement('div');
+          flyingCard.id = 'naigc-flying-card';
+          flyingCard.style.cssText = [
+            'position:fixed',
+            `left:${curR.left.toFixed(1)}px`,
+            `top:${curR.top.toFixed(1)}px`,
+            `width:${curR.width.toFixed(1)}px`,
+            `height:${curR.height.toFixed(1)}px`,
+            'z-index:50',
+            'border-radius:16px',
+            'padding:1.05rem 1.25rem',
+            'display:flex', 'align-items:center', 'gap:0.95rem',
+            'box-sizing:border-box', 'pointer-events:none',
+            'background:linear-gradient(135deg, rgba(16, 26, 62, 0.92), rgba(32, 24, 72, 0.9))',
+            'border:1.5px solid rgba(168, 85, 247, 0.85)',
+            'box-shadow:0 0 42px rgba(168, 85, 247, 0.65), 0 0 24px rgba(56, 189, 248, 0.45)',
+            'transform-origin:center center'
+          ].join(';');
+          flyingCard.innerHTML = `
+            <span style="position:absolute;top:9px;${isLeft ? 'left:14px' : 'right:14px'};font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:#C4B5FD;">0${pillarNum}</span>
+            <div style="width:44px;height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(168,85,247,0.22));border:1px solid rgba(125,211,252,0.45);color:#67E8F9;">${iconHtml}</div>
+            <div style="min-width:0;flex:1;text-align:left;">
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(0.84rem,1vw,0.96rem);font-weight:800;color:#FFFFFF;letter-spacing:0.04em;">${nodeTitle}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:0.78rem;color:#CBD5E1;margin-top:2px;">${nodeDesc}</div>
+            </div>
+          `;
+          document.body.appendChild(flyingCard);
+          link.style.setProperty('opacity', '0', 'important');
+        };
         const t0 = performance.now();
 
         // Phase timings (ms): Total ~2750ms
@@ -3332,6 +3364,7 @@
 
           // --- PHASE 2: MASCOT FLIES TOWARDS CARD (300 -> 950ms) ---
           else if (ms < 950) {
+            ensureFlyingCard();
             const p2 = easeInOut(clamp01((ms - 300) / 650));
             const curX = lerp(0, targetMX, p2);
             const curY = lerp(0, targetMY, p2);
@@ -3363,39 +3396,9 @@
           // --- PHASE 3: MASCOT GRABS CARD WITH BOTH HANDS (950 -> 1450ms) ---
           else if (ms < 1450) {
             const p3 = easeInOut(clamp01((ms - 950) / 500));
-            if (!flyingCard) {
-              if (tethers) tethers.style.opacity = '0';
-              setGrab(true);
-              const curR = link.getBoundingClientRect();
-              flyingCard = document.createElement('div');
-              flyingCard.id = 'naigc-flying-card';
-              flyingCard.style.cssText = [
-                'position:fixed',
-                `left:${curR.left.toFixed(1)}px`,
-                `top:${curR.top.toFixed(1)}px`,
-                `width:${curR.width.toFixed(1)}px`,
-                `height:${curR.height.toFixed(1)}px`,
-                'z-index:50',
-                'border-radius:16px',
-                'padding:1.05rem 1.25rem',
-                'display:flex', 'align-items:center', 'gap:0.95rem',
-                'box-sizing:border-box', 'pointer-events:none',
-                'background:linear-gradient(135deg, rgba(16, 26, 62, 0.92), rgba(32, 24, 72, 0.9))',
-                'border:1.5px solid rgba(168, 85, 247, 0.85)',
-                'box-shadow:0 0 42px rgba(168, 85, 247, 0.65), 0 0 24px rgba(56, 189, 248, 0.45)',
-                'transform-origin:center center'
-              ].join(';');
-              flyingCard.innerHTML = `
-                <span style="position:absolute;top:9px;${isLeft ? 'left:14px' : 'right:14px'};font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:#C4B5FD;">0${pillarNum}</span>
-                <div style="width:44px;height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(168,85,247,0.22));border:1px solid rgba(125,211,252,0.45);color:#67E8F9;">${iconHtml}</div>
-                <div style="min-width:0;flex:1;text-align:left;">
-                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(0.84rem,1vw,0.96rem);font-weight:800;color:#FFFFFF;letter-spacing:0.04em;">${nodeTitle}</div>
-                  <div style="font-family:'Space Grotesk',sans-serif;font-size:0.78rem;color:#CBD5E1;margin-top:2px;">${nodeDesc}</div>
-                </div>
-              `;
-              document.body.appendChild(flyingCard);
-              link.style.setProperty('opacity', '0', 'important');
-            }
+            ensureFlyingCard();
+            if (tethers) tethers.style.opacity = '0';
+            setGrab(true);
 
             // Lift, tilt back slightly, and pull toward mascot body
             const liftY = -12 * Math.sin(p3 * Math.PI);
