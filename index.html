@@ -3147,6 +3147,8 @@
         if (typeof window.__setMascotFlight === 'function') window.__setMascotFlight({});
         const fsVeil = document.getElementById('naigc-flying-card') || document.getElementById('naigc-fullscreen-card-veil');
         if (fsVeil) fsVeil.remove();
+        const fsBd = document.getElementById('naigc-card-backdrop');
+        if (fsBd) fsBd.remove();
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
         if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
         const tethersReset = document.querySelector('.naigc-wings-tethers');
@@ -3202,6 +3204,8 @@
         if (typeof window.__setMascotFlight === 'function') window.__setMascotFlight({});
         const fsVeil = document.getElementById('naigc-flying-card') || document.getElementById('naigc-fullscreen-card-veil');
         if (fsVeil) fsVeil.remove();
+        const fsBd = document.getElementById('naigc-card-backdrop');
+        if (fsBd) fsBd.remove();
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
         if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
         const tethersReset = document.querySelector('.naigc-wings-tethers');
@@ -3304,11 +3308,21 @@
         const lerp = (a, b, t) => a + (b - a) * t;
 
         let flyingCard = null;
+        let cardBackdrop = null;
+        let fcBaseW = r.width;
+        let fcBaseH = r.height;
         let grabStarted = false;
         let navigated = false;
         const ensureFlyingCard = () => {
           if (flyingCard) return;
           const curR = link.getBoundingClientRect();
+          fcBaseW = curR.width;
+          fcBaseH = curR.height;
+          cardBackdrop = document.createElement('div');
+          cardBackdrop.id = 'naigc-card-backdrop';
+          cardBackdrop.style.cssText = 'position:fixed;inset:0;z-index:49;pointer-events:none;opacity:0;background:linear-gradient(135deg, rgba(16, 26, 62, 0.98), rgba(32, 24, 72, 0.98));';
+          document.body.appendChild(cardBackdrop);
+
           flyingCard = document.createElement('div');
           flyingCard.id = 'naigc-flying-card';
           flyingCard.style.cssText = [
@@ -3328,9 +3342,9 @@
             'transform-origin:center center'
           ].join(';');
           flyingCard.innerHTML = `
-            <span style="position:absolute;top:9px;${isLeft ? 'left:14px' : 'right:14px'};font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:#C4B5FD;">0${pillarNum}</span>
-            <div style="width:44px;height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(168,85,247,0.22));border:1px solid rgba(125,211,252,0.45);color:#67E8F9;">${iconHtml}</div>
-            <div style="min-width:0;flex:1;text-align:left;">
+            <span class="naigc-fc-badge" style="position:absolute;top:9px;${isLeft ? 'left:14px' : 'right:14px'};font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:#C4B5FD;">0${pillarNum}</span>
+            <div class="naigc-fc-icon" style="width:44px;height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(168,85,247,0.22));border:1px solid rgba(125,211,252,0.45);color:#67E8F9;">${iconHtml}</div>
+            <div class="naigc-fc-text" style="min-width:0;flex:1;text-align:left;">
               <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(0.84rem,1vw,0.96rem);font-weight:800;color:#FFFFFF;letter-spacing:0.04em;">${nodeTitle}</div>
               <div style="font-family:'Space Grotesk',sans-serif;font-size:0.78rem;color:#CBD5E1;margin-top:2px;">${nodeDesc}</div>
             </div>
@@ -3419,28 +3433,35 @@
 
             const mX = lerp(targetMX * 0.9, 0, p4);
             const mY = lerp(targetMY + 6, 40, p4);
-            const mS = lerp(flyScale, 2.3, p4);
+            const mS = lerp(flyScale, 2.45, p4);
 
             if (mascotCanvas) {
               mascotCanvas.style.transform = `translate3d(${mX.toFixed(1)}px, ${mY.toFixed(1)}px, 0) scale(${mS.toFixed(3)})`;
-              // Mascot moves behind card as card nears full-screen
-              if (p4 > 0.42) {
-                flyingCard.style.zIndex = '50';
-                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.42) / 0.45)).toFixed(3);
+              if (p4 > 0.55) {
+                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.55) / 0.35)).toFixed(3);
               }
             }
 
             if (flyingCard) {
-              const curW = lerp(r.width, vw, p4);
-              const curH = lerp(r.height, vh, p4);
-              const curL = lerp(r.left, 0, p4);
-              const curT = lerp(r.top, 0, p4);
-              flyingCard.style.left = `${curL.toFixed(1)}px`;
-              flyingCard.style.top = `${curT.toFixed(1)}px`;
-              flyingCard.style.width = `${curW.toFixed(1)}px`;
-              flyingCard.style.height = `${curH.toFixed(1)}px`;
-              flyingCard.style.borderRadius = `${lerp(16, 0, p4).toFixed(1)}px`;
-              flyingCard.style.transform = 'none';
+              // Keep card's exact proportions; fly to screen center and scale proportionally toward camera
+              const targetScale = Math.min(2.6, Math.max(1.5, (vw * 0.72) / fcBaseW));
+              const cX = lerp(-targetMX * 0.1, -dx, p4);
+              const cY = lerp(0, -dy, p4);
+              const cS = lerp(0.96, targetScale, p4);
+              flyingCard.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cS.toFixed(3)})`;
+
+              // As card nears camera, its purple surface fills viewport leaving only the card's text
+              if (p4 > 0.62) {
+                const f = clamp01((p4 - 0.62) / 0.34);
+                if (cardBackdrop) cardBackdrop.style.opacity = f.toFixed(3);
+                const badge = flyingCard.querySelector('.naigc-fc-badge');
+                const icon = flyingCard.querySelector('.naigc-fc-icon');
+                if (badge) badge.style.opacity = (1 - f).toFixed(3);
+                if (icon) icon.style.opacity = (1 - f).toFixed(3);
+                flyingCard.style.borderColor = `rgba(168, 85, 247, ${(0.85 * (1 - f)).toFixed(3)})`;
+                flyingCard.style.boxShadow = `0 0 42px rgba(168, 85, 247, ${(0.65 * (1 - f)).toFixed(3)})`;
+                flyingCard.style.background = `linear-gradient(135deg, rgba(16, 26, 62, ${(0.92 * (1 - f)).toFixed(3)}), rgba(32, 24, 72, ${(0.9 * (1 - f)).toFixed(3)}))`;
+              }
             }
           }
 
@@ -3449,12 +3470,15 @@
             const p5 = easeOut(clamp01((ms - 2250) / 500));
             if (flyingCard && !flyingCard.dataset.phase5) {
               flyingCard.dataset.phase5 = '1';
+              if (cardBackdrop) cardBackdrop.style.opacity = '0';
               flyingCard.style.left = '0px';
               flyingCard.style.top = '0px';
               flyingCard.style.width = '100vw';
               flyingCard.style.height = '100vh';
+              flyingCard.style.transform = 'none';
               flyingCard.style.borderRadius = '0px';
               flyingCard.style.border = 'none';
+              flyingCard.style.boxShadow = 'none';
               flyingCard.style.flexDirection = 'column';
               flyingCard.style.justifyContent = 'center';
               flyingCard.style.textAlign = 'center';
