@@ -3099,7 +3099,10 @@
       const portalWing = document.getElementById('naigc-portal-wing');
 
       // Handle return to stage from Pillar pages (instant, zero loading screen)
+      let pillarTransitionBusy = false;
+
       function handleReturnToStage() {
+        pillarTransitionBusy = false;
         // Instantly dismiss any lingering transition wiper overlay
         if (portalWiper) {
           portalWiper.className = '';
@@ -3112,7 +3115,7 @@
         const tethersReset = document.querySelector('.naigc-wings-tethers');
         if (tethersReset) { tethersReset.style.transition = ''; tethersReset.style.opacity = ''; }
         document.querySelectorAll('#naigc-pillars .naigc-holo-projection').forEach((c) => {
-          c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = '';
+          c.style.animation = ''; c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.boxShadow = '';
         });
 
         var isReturning = false;
@@ -3182,7 +3185,6 @@
       }, { passive: true });
 
       // Delegated Click on Pillar Holograms: Mascot flies to pillar -> grabs it -> zooms toward screen
-      let pillarTransitionBusy = false;
       document.addEventListener('click', (e) => {
         const link = e.target.closest('.naigc-holo-projection');
         if (!link || pillarTransitionBusy) return;
