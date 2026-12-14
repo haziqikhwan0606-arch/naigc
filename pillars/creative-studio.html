@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust167">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust168">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -43,42 +43,54 @@
       <button class="at-console-btn" data-index="0"></button>
       <button class="at-console-btn" data-index="1"></button>
       <button class="at-console-btn" data-index="2"></button>
+      <button class="at-console-btn" data-index="3"></button>
     </div>
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust167';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust168';
     initPillarPage({
       nodeId: '02',
       title: 'AI Creative Studio',
-      lead: 'Next-generation AI video, media, 3D visual effects, and digital content production for brands and storytellers.',
+      lead: 'A next-generation media and content production hub combining AI technology and creative expertise for high-quality, cost-effective, scalable digital content.',
       contactTrack: 'AI Creative Studio',
       tabs: [
         {
-          label: '01 Capabilities',
+          label: '01 Purpose & Target',
+          banner: 'To create professional, impactful and AI-driven media content for education, business, branding, marketing and communication.',
           items: [
-            { title: 'AI Video & Film', desc: 'Concept-to-screen generative production' },
-            { title: '3D & Virtual Avatars', desc: 'Interactive mascots & brand characters' },
-            { title: 'Audio & Voice Synthesis', desc: 'Multilingual dubbing & soundscapes' },
-            { title: 'Brand Campaign Engines', desc: 'Rapid visual storytelling at scale' }
+            { title: 'Businesses & SMEs', desc: 'Commercial branding & marketing content' },
+            { title: 'Education & Training Providers', desc: 'Scalable learning & documentary media' },
+            { title: 'Government & Public Sector', desc: 'National archive & public communication' },
+            { title: 'Event Organisers & Creators', desc: 'Live streaming, virtual events & co-production' }
           ]
         },
         {
-          label: '02 Studio Stack',
+          label: '02 Key Activities',
           items: [
-            { title: 'Generative Storyboarding', desc: 'Pre-visualisation in hours, not weeks' },
-            { title: 'Motion & VFX Pipelines', desc: 'Hybrid 3D + AI compositing workflows' },
-            { title: 'Interactive WebGL Media', desc: 'Real-time 3D digital experiences' },
-            { title: 'Creative IP Protection', desc: 'Brand-safe & rights-cleared pipelines' }
+            { title: 'AI Video Production', desc: 'Corporate, educational & promotional videos' },
+            { title: 'AI Content Creation', desc: 'Script, voice, image & subtitle generation' },
+            { title: 'AI Animation & Digital Assets', desc: '3D characters, motion & visual assets' },
+            { title: 'Live Streaming & Virtual Events', desc: 'Virtual studio & green screen production' },
+            { title: 'Editing & Localisation', desc: 'Repackaging, branding & post-production' }
           ]
         },
         {
-          label: '03 Who It Serves',
+          label: '03 Services',
           items: [
-            { title: 'Brands & Agencies', desc: 'High-impact commercial campaigns' },
-            { title: 'Public & Cultural Media', desc: 'Malaysian heritage & national storytelling' },
-            { title: 'E-Commerce & Retail', desc: 'Automated product visuals & lookbooks' },
-            { title: 'Digital Creators', desc: 'Co-production & studio residency' }
+            { title: 'AI Video & Content Production', desc: 'End-to-end corporate, edu & promo media' },
+            { title: 'Virtual Studio & Green Screen', desc: 'Hybrid physical-digital production suites' },
+            { title: 'Live Streaming & Post-Production', desc: 'Virtual event broadcast, editing & branding' },
+            { title: 'AI Content Creation Training', desc: 'Upskilling teams on digital AI media tools' }
+          ]
+        },
+        {
+          label: '04 Revenue & KPI',
+          items: [
+            { title: 'Media, Events & Branding Fees', desc: 'Video production, live streaming & marketing' },
+            { title: 'Studio Rental & Edu Content', desc: 'Production packages & training media' },
+            { tag: '15%', title: 'Creative Revenue Mix', desc: 'Share of NAIGC multi-revenue portfolio' },
+            { tag: 'KPI', title: '1,000+ Productions by Y5', desc: '100+ (Y1) → 500+ (Y3) → 1,000+ (Y5), ≥70% utilisation' }
           ]
         }
       ]

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust167">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust168">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -43,42 +43,54 @@
       <button class="at-console-btn" data-index="0"></button>
       <button class="at-console-btn" data-index="1"></button>
       <button class="at-console-btn" data-index="2"></button>
+      <button class="at-console-btn" data-index="3"></button>
     </div>
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust167';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust168';
     initPillarPage({
       nodeId: '01',
       title: 'AI Academy',
-      lead: 'Education, training, and professional AI development empowering Malaysians from foundational literacy to applied engineering.',
+      lead: 'The AI learning and talent development hub to build knowledge, skills and professional expertise for individuals, businesses and industries.',
       contactTrack: 'AI Academy & Workforce',
       tabs: [
         {
-          label: '01 Overview',
+          label: '01 Purpose & Target',
+          banner: 'To develop AI knowledge, skills and practical capabilities among individuals, professionals, businesses and organisations.',
           items: [
-            { title: 'AI Literacy & Foundations', desc: 'Accessible AI upskilling for students & public' },
-            { title: 'Professional Bootcamps', desc: 'Hands-on applied AI & prompt engineering' },
-            { title: 'Executive AI Leadership', desc: 'Strategic AI adoption for decision makers' },
-            { title: 'Industry-Aligned Labs', desc: 'Real datasets & project-based learning' }
+            { title: 'Students & Graduates', desc: 'Foundational & career-ready AI literacy' },
+            { title: 'Working Professionals', desc: 'Applied upskilling & certification' },
+            { title: 'SMEs & Corporations', desc: 'Customised enterprise AI training' },
+            { title: 'Govt, Public Sector & Trainers', desc: 'Public-sector capability & Train-the-Trainer' }
           ]
         },
         {
-          label: '02 Programmes',
+          label: '02 Key Activities',
           items: [
-            { title: 'Youth & Campus Track', desc: 'Early AI exposure & practical hackathons' },
-            { title: 'SME & Corporate Upskilling', desc: 'Workflow automation & Copilot mastery' },
-            { title: 'Developer & MLOps Track', desc: 'Model deployment, RAG & agents' },
-            { title: 'Train-the-Trainer', desc: 'Scaling certified local AI educators' }
+            { title: 'AI Training & Learning Programmes', desc: 'Structured literacy to technical tracks' },
+            { title: 'Professional Certification', desc: 'Skills development & micro-credentials' },
+            { title: 'Corporate AI Training', desc: 'Tailored programmes for industry teams' },
+            { title: 'Train-the-Trainer (TTT)', desc: 'Trainer development & accreditation' },
+            { title: 'Industry-Based AI Courses', desc: 'Education, media, business & manufacturing' }
           ]
         },
         {
-          label: '03 Impact',
+          label: '03 Services',
           items: [
-            { title: 'National Talent Pipeline', desc: 'Job-ready Malaysian AI practitioners' },
-            { title: 'Inclusive Access', desc: 'Bridging urban & regional digital gaps' },
-            { title: 'Recognised Credentials', desc: 'Competency-verified micro-certifications' },
-            { title: 'Continuous Learning', desc: 'Evolving curriculum with frontier AI' }
+            { title: 'AI Literacy & Foundation', desc: 'Accessible entry courses for all learners' },
+            { title: 'Professional & Technical AI', desc: 'Hands-on applied engineering tracks' },
+            { title: 'Industry Application Training', desc: 'Sector-specific AI workflows' },
+            { title: 'Certification & Customised Training', desc: 'Micro-credentials & corporate delivery' }
+          ]
+        },
+        {
+          label: '04 Revenue & KPI',
+          items: [
+            { title: 'Training & Certification Fees', desc: 'Professional programmes & micro-credentials' },
+            { title: 'Corporate & Institutional Contracts', desc: 'Large-scale training arrangements' },
+            { tag: '20%', title: 'Education Revenue Mix', desc: 'Share of NAIGC multi-revenue portfolio' },
+            { tag: 'KPI', title: '10,000+ Trained by Year 5', desc: '1,000+ (Y1) → 5,000+ (Y3) → 10,000+ (Y5)' }
           ]
         }
       ]

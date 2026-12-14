@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust167">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust168">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -43,42 +43,53 @@
       <button class="at-console-btn" data-index="0"></button>
       <button class="at-console-btn" data-index="1"></button>
       <button class="at-console-btn" data-index="2"></button>
+      <button class="at-console-btn" data-index="3"></button>
     </div>
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust167';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust168';
     initPillarPage({
       nodeId: '04',
       title: 'AI Business Solutions',
-      lead: 'Practical business automation, AI workflow integration, and industry-ready solutions for Malaysian SMEs and enterprises.',
+      lead: 'Practical and industry-focused AI solutions to help businesses improve productivity, automate operations and create new value.',
       contactTrack: 'AI Business & Enterprise Solutions',
       tabs: [
         {
-          label: '01 Solutions',
+          label: '01 Purpose & Target',
+          banner: 'To enable businesses, especially SMEs, to adopt and apply AI solutions that increase efficiency, reduce cost and drive growth.',
           items: [
-            { title: 'Process Automation', desc: 'Streamlining repetitive back-office tasks' },
-            { title: 'Customer AI Assistants', desc: '24/7 multilingual support & sales agents' },
-            { title: 'Document Intelligence', desc: 'Automated invoice, contract & SOP parsing' },
-            { title: 'Decision Analytics', desc: 'Forecasting demand, cashflow & operations' }
+            { title: 'SMEs & Growing Businesses', desc: 'Modular AI to automate & cut costs' },
+            { title: 'Corporations & Industry Players', desc: 'Operational optimisation at scale' },
+            { title: 'Associations & Cooperatives', desc: 'Sector-wide AI adoption programmes' },
+            { title: 'GLCs & Digital Transformers', desc: 'End-to-end advisory & integration' }
           ]
         },
         {
-          label: '02 Delivery Model',
+          label: '02 Key Activities',
           items: [
-            { title: 'AI Readiness Audit', desc: 'Pinpointing high-ROI automation gaps' },
-            { title: 'Rapid Pilot Sprint', desc: 'Working proof-of-value in weeks' },
-            { title: 'System Integration', desc: 'Connecting ERP, CRM & cloud stacks' },
-            { title: 'Managed Support', desc: 'Continuous tuning & reliability monitoring' }
+            { title: 'Business Process Automation', desc: 'Streamlining repetitive workflows' },
+            { title: 'AI Solution Dev & Integration', desc: 'Customised & ready-to-use deployments' },
+            { title: 'Productivity & Ops Optimisation', desc: 'Data analytics & business intelligence' },
+            { title: 'Advisory, Training & Support', desc: 'Adoption training & ongoing upgrades' }
           ]
         },
         {
-          label: '03 Outcomes',
+          label: '03 Services',
           items: [
-            { title: 'Lower Operating Cost', desc: 'Measurable efficiency across teams' },
-            { title: 'Faster Turnaround', desc: 'Instant reporting & customer response' },
-            { title: 'SME Accessibility', desc: 'Modular deployment without heavy capex' },
-            { title: 'Secure Data Handling', desc: 'Private, compliant business AI setups' }
+            { title: 'Customised & Ready-to-Use AI', desc: 'Turnkey & bespoke business AI systems' },
+            { title: 'Marketing, Sales & Engagement', desc: 'AI-assisted customer growth & support' },
+            { title: 'Data Analytics & BI', desc: 'Actionable forecasting & operational dashboards' },
+            { title: 'Managed Services & Change Mgmt', desc: 'Implementation, advisory & ongoing support' }
+          ]
+        },
+        {
+          label: '04 Revenue & KPI',
+          items: [
+            { title: 'Solution Licensing & Consulting', desc: 'Development, implementation & advisory fees' },
+            { title: 'Managed Services (Subscription)', desc: 'Recurring SaaS, upgrades & support' },
+            { tag: '15%', title: 'Business Revenue Mix', desc: 'Share of NAIGC multi-revenue portfolio' },
+            { tag: 'KPI', title: '500+ Businesses by Year 5', desc: '50+ (Y1) → 250+ (Y3) → 500+ (Y5), ≥30% productivity gain' }
           ]
         }
       ]

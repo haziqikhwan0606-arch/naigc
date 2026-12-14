@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust167">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust168">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -43,42 +43,53 @@
       <button class="at-console-btn" data-index="0"></button>
       <button class="at-console-btn" data-index="1"></button>
       <button class="at-console-btn" data-index="2"></button>
+      <button class="at-console-btn" data-index="3"></button>
     </div>
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust167';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust168';
     initPillarPage({
       nodeId: '07',
       title: 'Research &amp; Innovation',
-      lead: 'Applied AI R&D, local-context model development, intellectual property creation, and research-to-market commercialisation.',
+      lead: 'A research and innovation ecosystem to develop next-generation AI solutions, localise technologies and drive high-impact applications for Malaysia’s priorities.',
       contactTrack: 'R&D & Future Tech',
       tabs: [
         {
-          label: '01 Research Focus',
+          label: '01 Purpose & Target',
+          banner: 'To advance AI research, foster innovation and translate research outcomes into practical solutions, products and commercial value.',
           items: [
-            { title: 'Applied AI R&D', desc: 'Solving real industry & national challenges' },
-            { title: 'Local & Regional Models', desc: 'Bahasa Melayu & ASEAN domain adaptation' },
-            { title: 'Multimodal Intelligence', desc: 'Vision, speech & sensor fusion research' },
-            { title: 'Evaluation Benchmarks', desc: 'Safety, reliability & domain accuracy' }
+            { title: 'Universities & Research Inst.', desc: 'Industry-academia joint AI R&D' },
+            { title: 'Govt & Public Agencies', desc: 'Priority national AI applications' },
+            { title: 'Corporate R&D & Startups', desc: 'POCs, pilots & tech localisation' },
+            { title: 'Researchers & Innovators', desc: 'Shared AI lab & computing resources' }
           ]
         },
         {
-          label: '02 IP & Collaboration',
+          label: '02 Key Activities',
           items: [
-            { title: 'University Partnerships', desc: 'Joint labs with Malaysian researchers' },
-            { title: 'IP Creation & Licensing', desc: 'Turning prototypes into protected assets' },
-            { title: 'Industry Co-R&D', desc: 'Sponsored problem-solving sprints' },
-            { title: 'Open Benchmarks', desc: 'Shared datasets & evaluation tooling' }
+            { title: 'AI R&D & Applied Research', desc: 'Translating research into real products' },
+            { title: 'POC & Pilot Projects', desc: 'Rapid solution prototyping & validation' },
+            { title: 'Technology Localisation', desc: 'Adapting AI to Malaysian context & needs' },
+            { title: 'IP, Patents & Collaboration', desc: 'Publications, IP mgmt & agency synergy' }
           ]
         },
         {
-          label: '03 Commercial Path',
+          label: '03 Services',
           items: [
-            { title: 'Lab-to-Market Bridge', desc: 'Spin-offs & commercial productisation' },
-            { title: 'Sovereign Tech Stack', desc: 'Reducing reliance on external IP' },
-            { title: 'Research Talent', desc: 'Retaining top Malaysian AI researchers' },
-            { title: 'Global Publications', desc: 'Positioning Malaysia on the AI map' }
+            { title: 'Contract Research & Co-R&D', desc: 'Dedicated applied AI research sprints' },
+            { title: 'Prototyping & Proof of Concept', desc: 'Validation before full-scale rollout' },
+            { title: 'IP, Patent & Commercialisation', desc: 'Protecting & licensing local innovations' },
+            { title: 'AI Research Lab & Advisory', desc: 'Shared compute & R&D consultancy' }
+          ]
+        },
+        {
+          label: '04 Revenue & KPI',
+          items: [
+            { title: 'Contract R&D & POC Dev', desc: 'Sponsored research & prototype projects' },
+            { title: 'IP Licensing, Grants & Co-Funding', desc: 'Commercialisation & innovation challenges' },
+            { tag: '10%', title: 'Research Revenue Mix', desc: 'Share of NAIGC multi-revenue portfolio' },
+            { tag: 'KPI', title: '80+ R&D Projects by Year 5', desc: '10+ (Y1) → 40+ (Y3) → 80+ (Y5), 25+ IPs commercialised' }
           ]
         }
       ]

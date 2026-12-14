@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust167">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust168">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -43,42 +43,54 @@
       <button class="at-console-btn" data-index="0"></button>
       <button class="at-console-btn" data-index="1"></button>
       <button class="at-console-btn" data-index="2"></button>
+      <button class="at-console-btn" data-index="3"></button>
     </div>
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust167';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust168';
     initPillarPage({
       nodeId: '03',
       title: 'AI Workforce &amp; Talent',
-      lead: 'Structured talent development, competency certification, and direct industry placement for Malaysia’s AI economy.',
+      lead: 'A talent development and placement ecosystem to build, upskill and connect AI talent for industry, business and future jobs.',
       contactTrack: 'AI Academy & Workforce',
       tabs: [
         {
-          label: '01 Pipeline',
+          label: '01 Purpose & Target',
+          banner: 'To develop an AI-ready workforce, enhance professional capabilities and connect talent to real industry opportunities.',
           items: [
-            { title: 'Competency Assessment', desc: 'Benchmarking real-world AI skill readiness' },
-            { title: 'Applied Certification', desc: 'Industry-endorsed AI practitioner credentials' },
-            { title: 'Apprenticeship Tracks', desc: 'Live client project immersion at NAIGC' },
-            { title: 'Talent Placement', desc: 'Matching certified talent to employers' }
+            { title: 'Students & Fresh Graduates', desc: 'Industry attachment & internship pathways' },
+            { title: 'Working Professionals', desc: 'Role-based reskilling for future jobs' },
+            { title: 'SMEs, Corporates & Govt', desc: 'Enterprise workforce transformation' },
+            { title: 'Talent Seekers & Employers', desc: 'Direct job matching & vetted AI hiring' }
           ]
         },
         {
-          label: '02 Roles Developed',
+          label: '02 Key Activities',
           items: [
-            { title: 'AI & Data Engineers', desc: 'Data pipelines, fine-tuning & deployment' },
-            { title: 'AI Product Builders', desc: 'Full-stack AI apps & agent workflows' },
-            { title: 'AI Governance Specialists', desc: 'Safety, compliance & cybersecurity' },
-            { title: 'Prompt & Ops Leads', desc: 'Enterprise AI productivity champions' }
+            { title: 'AI Skills Training & Upskilling', desc: 'Structured role-based capability building' },
+            { title: 'Industry-Relevant Talent Dev', desc: 'Practical workflows aligned to market demand' },
+            { title: 'Talent Matching & Placement', desc: 'Connecting certified talent to employers' },
+            { title: 'Certification & Competency', desc: 'Skills assessment & verified readiness' },
+            { title: 'Workforce Transformation & Internships', desc: 'Industry attachment & corporate reskilling' }
           ]
         },
         {
-          label: '03 Employer Value',
+          label: '03 Services',
           items: [
-            { title: 'Vetted Talent Pool', desc: 'Pre-assessed candidates ready on day one' },
-            { title: 'Custom Reskilling', desc: 'Tailored cohorts for existing teams' },
-            { title: 'Retention Support', desc: 'Ongoing mentorship & community access' },
-            { title: 'National Competitiveness', desc: 'Scaling high-income AI careers locally' }
+            { title: 'Structured AI Upskilling', desc: 'Role-based & industry-specific AI courses' },
+            { title: 'Certification & Skills Assessment', desc: 'Competency verification for employers' },
+            { title: 'Talent Placement & Career Matching', desc: 'End-to-end hiring & placement services' },
+            { title: 'Corporate Reskilling & Internships', desc: 'Industry attachment & transformation' }
+          ]
+        },
+        {
+          label: '04 Revenue & KPI',
+          items: [
+            { title: 'Training, Certification & Placement', desc: 'Assessment fees, placement & corporate contracts' },
+            { title: 'Workforce Transformation Programmes', desc: 'Multi-cohort enterprise reskilling' },
+            { tag: '15%', title: 'Workforce Revenue Mix', desc: 'Share of NAIGC multi-revenue portfolio' },
+            { tag: 'KPI', title: '3,000+ Placed by Year 5', desc: '300+ (Y1) → 1,500+ (Y3) → 3,000+ (Y5) in projects/jobs' }
           ]
         }
       ]

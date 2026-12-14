@@ -16,7 +16,7 @@ import {
   x as Group,
   y as DirectionalLight
 } from './cabinet-D1bqaiP_.js';
-import { initNaigc3DPage } from './naigc-3d-page.js?v=bust167';
+import { initNaigc3DPage } from './naigc-3d-page.js?v=bust168';
 
 const PILLARS = [
   { id: '01', slug: 'academy.html', label: 'AI Academy' },
@@ -57,14 +57,17 @@ function createVisorDrawer(vm) {
     map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.65,
     roughness: 0.14, metalness: 0.08
   });
-  return (tMs) => {
+  return (tMs, lookX = 0, lookY = 0) => {
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#0a1632'; ctx.fillRect(0, 0, 512, 512);
     const blinkCycle = tMs % 2400;
     let blinkScale = 1;
     if (blinkCycle < 360) blinkScale = Math.max(0.05, 1 - Math.sin((blinkCycle / 360) * Math.PI) * 0.95);
     else if (blinkCycle >= 480 && blinkCycle < 820) blinkScale = Math.max(0.05, 1 - Math.sin(((blinkCycle - 480) / 340) * Math.PI) * 0.95);
+    const ox = Math.max(-22, Math.min(22, lookX * 18));
+    const oy = Math.max(-14, Math.min(14, lookY * 12));
     ctx.save();
+    ctx.translate(ox, oy);
     ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 10 + 10 * blinkScale; ctx.fillStyle = '#66f2ff';
     [-66, 66].forEach((dx) => {
       ctx.save(); ctx.translate(256 + dx, 130);
@@ -138,6 +141,20 @@ function rotateWorld(item, axis, angle) {
   }
 }
 
+function rotateWorld2(item, ax1, ang1, ax2, ang2) {
+  const n = item.node, Q = n.quaternion.constructor;
+  n.quaternion.copy(item.q);
+  if (n.parent) {
+    n.parent.updateMatrixWorld(true);
+    const pq = new Q(); n.parent.getWorldQuaternion(pq);
+    pq.invert();
+    const l1 = ax1.clone().applyQuaternion(pq).normalize();
+    const l2 = ax2.clone().applyQuaternion(pq).normalize();
+    n.quaternion.premultiply(new Q().setFromAxisAngle(l2, ang2));
+    n.quaternion.premultiply(new Q().setFromAxisAngle(l1, ang1));
+  }
+}
+
 async function mountPillarMascot(container) {
   if (!container) return;
   const canvas = document.createElement('canvas');
@@ -161,7 +178,7 @@ async function mountPillarMascot(container) {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(34, w / h, 0.05, 50);
-  camera.position.set(0, 0.12, 4.1);
+  camera.position.set(0, 0.1, 4.15);
 
   scene.add(new HemisphereLight(0xe0f2fe, 0x334155, 1.25));
   const dir = new DirectionalLight(0xffffff, 1.55);
@@ -184,10 +201,14 @@ async function mountPillarMascot(container) {
     camera.updateProjectionMatrix();
   }, { passive: true });
 
-  let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+  let targetHeadYaw = 0, targetHeadPitch = 0, targetHeadRoll = 0;
+  let curHeadYaw = 0, curHeadPitch = 0, curHeadRoll = 0;
   window.addEventListener('pointermove', (e) => {
-    mouseX = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
-    mouseY = (e.clientY / (window.innerHeight || 1)) * 2 - 1;
+    const nx = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
+    const ny = (e.clientY / (window.innerHeight || 1)) * 2 - 1;
+    targetHeadYaw = Math.max(-0.42, Math.min(0.42, nx * 0.38));
+    targetHeadPitch = Math.max(-0.12, Math.min(0.12, ny * 0.11));
+    targetHeadRoll = -nx * 0.045;
   }, { passive: true });
 
   const glbUrl = new URL('../../NAIGC_MASCOT_FINAL.glb', import.meta.url).href;
@@ -200,7 +221,9 @@ async function mountPillarMascot(container) {
 
   const root = new Group();
   const body = gltf.scene;
+  const rigJoints = {};
   let leftBoot = null, rightBoot = null, leftShoulder = null, rightShoulder = null, leftElbow = null, rightElbow = null;
+  let upperNeck = null, helmetGroup = null, headGroupItem = null;
   let drawVisor = null;
   const toRemove = [];
 
@@ -215,13 +238,31 @@ async function mountPillarMascot(container) {
     }
     if (sn === 'Left_Boot' && !leftBoot) leftBoot = e;
     else if (sn === 'Right_Boot' && !rightBoot) rightBoot = e;
+    if (!e.isMesh && sn === 'Helmet' && !helmetGroup) helmetGroup = e;
     if (sn && /Joint/i.test(sn)) {
       const hasChildElbow = e.children?.some((c) => /Elbow_Joint/i.test(c.name));
-      if (/^Left_Elbow_Joint/i.test(sn)) { if (hasChildElbow) leftShoulder = { node: e, q: e.quaternion.clone() }; else leftElbow = { node: e, q: e.quaternion.clone() }; }
+      if (sn === 'Upper_Neck_Joint') upperNeck = { node: e, q: e.quaternion.clone() };
+      else if (/^Left_Elbow_Joint/i.test(sn)) { if (hasChildElbow) leftShoulder = { node: e, q: e.quaternion.clone() }; else leftElbow = { node: e, q: e.quaternion.clone() }; }
       else if (/^Right_Elbow_Joint/i.test(sn)) { if (hasChildElbow) rightShoulder = { node: e, q: e.quaternion.clone() }; else rightElbow = { node: e, q: e.quaternion.clone() }; }
+      else if (!rigJoints[sn]) rigJoints[sn] = { node: e, rx: e.rotation.x, ry: e.rotation.y, rz: e.rotation.z };
     }
   });
   toRemove.forEach((n) => n.parent && n.parent.remove(n));
+
+  // Group Upper_Neck_Joint + Helmet so the head stays inside the helmet during cursor tracking
+  if (upperNeck) {
+    body.updateMatrixWorld(true);
+    const hg = new Group();
+    hg.name = 'NAIGC_Head_Helmet_Group';
+    const p = upperNeck.node.parent || body;
+    p.add(hg);
+    hg.position.copy(upperNeck.node.position);
+    hg.quaternion.copy(upperNeck.node.quaternion);
+    hg.scale.copy(upperNeck.node.scale);
+    hg.attach(upperNeck.node);
+    if (helmetGroup) hg.attach(helmetGroup);
+    headGroupItem = { node: hg, q: hg.quaternion.clone() };
+  }
 
   body.updateMatrixWorld(true);
   let fmBox = null;
@@ -231,48 +272,91 @@ async function mountPillarMascot(container) {
     const b = new (fmBox.geometry.boundingBox.constructor)().setFromObject(body);
     const sz = new Vector3(), ctr = new Vector3();
     b.getSize(sz); b.getCenter(ctr);
-    const normScale = 1.75 / Math.max(0.001, sz.y);
+    const normScale = 1.72 / Math.max(0.001, sz.y);
     body.scale.setScalar(normScale);
     body.position.set(-ctr.x * normScale, -ctr.y * normScale, -ctr.z * normScale);
   }
 
   const bf = createBootFire();
-  if (leftBoot) leftBoot.add(bf.makePlume(leftBoot));
-  if (rightBoot) rightBoot.add(bf.makePlume(rightBoot));
+  const fireL = leftBoot ? bf.makePlume(leftBoot) : null;
+  const fireR = rightBoot ? bf.makePlume(rightBoot) : null;
+  if (leftBoot && fireL) leftBoot.add(fireL);
+  if (rightBoot && fireR) rightBoot.add(fireR);
 
   root.add(body);
   scene.add(root);
 
   const axZ = new Vector3(0, 0, 1);
   const axX = new Vector3(1, 0, 0);
+  const axY = new Vector3(0, 1, 0);
   const start = performance.now();
+  let lastMs = start;
 
   const animate = (now) => {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now;
     const t = (now - start) * 0.001;
-    curX += (mouseX - curX) * 0.07;
-    curY += (mouseY - curY) * 0.07;
+    const s = 1 - Math.exp(-dt * 12.0);
 
-    if (drawVisor) drawVisor(now);
-    bf.draw(t);
+    // Friendly wave for 3.2s every 12s (starting at t = 1.2s)
+    const cyclePos = (t - 1.2 + 12.0) % 12.0;
+    const waveDur = 3.2;
+    let waveEnv = 0, waveOsc = 0;
+    if (t >= 1.2 && cyclePos <= waveDur) {
+      const ease = (u) => u * u * (3 - 2 * u);
+      if (cyclePos < 0.55) waveEnv = ease(cyclePos / 0.55);
+      else if (cyclePos > waveDur - 0.65) waveEnv = ease((waveDur - cyclePos) / 0.65);
+      else waveEnv = 1;
+      waveOsc = Math.sin(Math.max(0, cyclePos - 0.35) * 11.5) * 0.3 * waveEnv;
+    }
 
-    root.position.y = Math.sin(t * 2.1) * 0.09;
-    root.rotation.y = -0.24 + curX * 0.36 + Math.sin(t * 0.9) * 0.06;
-    root.rotation.x = curY * 0.16;
+    root.position.y = Math.sin(t * 2.1) * 0.075;
+    root.rotation.y = -0.22 + Math.sin(t * 0.65) * 0.04 + curHeadYaw * 0.14;
 
-    // Gentle friendly wave every ~8 seconds
-    const waveCycle = t % 8.0;
-    const waveWeight = waveCycle < 2.2 ? Math.sin((waveCycle / 2.2) * Math.PI) : 0;
-    if (leftShoulder) rotateWorld(leftShoulder, axZ, 0.92);
-    if (leftElbow) rotateWorld(leftElbow, axZ, 0.18);
+    if (rigJoints.Chest_Joint) rigJoints.Chest_Joint.node.rotation.x = rigJoints.Chest_Joint.rx + Math.sin(t * 2.1) * 0.022;
+    if (rigJoints.Stomach_Joint) rigJoints.Stomach_Joint.node.rotation.x = rigJoints.Stomach_Joint.rx + Math.sin(t * 2.1 - 0.4) * 0.015;
+
+    // Exact calibrated arm angles: both arms rest naturally DOWN, left arm waves forward
+    if (leftShoulder) {
+      const baseArm = -0.78 + Math.sin(t * 1.5) * 0.025;
+      const hiArm = 0.05 + waveOsc * 0.22;
+      rotateWorld(leftShoulder, axZ, baseArm + (hiArm - baseArm) * waveEnv);
+    }
     if (rightShoulder) {
-      const baseAngle = -0.92 + waveWeight * 1.45;
-      rotateWorld(rightShoulder, axZ, baseAngle);
+      rotateWorld(rightShoulder, axZ, 0.78 - Math.sin(t * 1.5) * 0.025);
+    }
+    if (leftElbow) {
+      const baseElb = 0.68 + Math.cos(t * 1.3) * 0.018;
+      const hiElb = 1.05 + waveOsc;
+      rotateWorld2(leftElbow, axX, -1.45 * waveEnv, axZ, baseElb + (hiElb - baseElb) * waveEnv);
     }
     if (rightElbow) {
-      const waveOsc = waveWeight * (0.45 + Math.sin(t * 9.0) * 0.28);
-      rotateWorld(rightElbow, axX, -waveWeight * 0.45);
-      rotateWorld(rightElbow, axZ, -0.18 + waveOsc);
+      rotateWorld(rightElbow, axZ, -0.68 - Math.cos(t * 1.3) * 0.018);
     }
+
+    curHeadYaw += (targetHeadYaw - curHeadYaw) * s;
+    curHeadPitch += (targetHeadPitch - curHeadPitch) * s;
+    curHeadRoll += (targetHeadRoll + waveEnv * 0.07 - curHeadRoll) * s;
+    if (headGroupItem) {
+      const n = headGroupItem.node, Q = n.quaternion.constructor;
+      n.quaternion.copy(headGroupItem.q);
+      if (n.parent) {
+        n.parent.updateMatrixWorld(true);
+        const pq = new Q(); n.parent.getWorldQuaternion(pq); pq.invert();
+        const ly = axY.clone().applyQuaternion(pq).normalize();
+        const lx = axX.clone().applyQuaternion(pq).normalize();
+        const lz = axZ.clone().applyQuaternion(pq).normalize();
+        n.quaternion.premultiply(new Q().setFromAxisAngle(ly, curHeadYaw + Math.sin(t * 0.85) * 0.012));
+        n.quaternion.premultiply(new Q().setFromAxisAngle(lx, curHeadPitch + Math.sin(t * 1.4) * 0.008));
+        n.quaternion.premultiply(new Q().setFromAxisAngle(lz, curHeadRoll));
+      }
+    }
+
+    if (drawVisor) drawVisor(now, curHeadYaw * 1.65, curHeadPitch * 2.8);
+    bf.draw(t);
+    const fl = 0.92 + Math.sin(t * 19) * 0.12, fr = 0.92 + Math.sin(t * 19 + 1.7) * 0.12;
+    if (fireL) fireL.scale.set(1 + Math.cos(t * 17) * 0.07, fl, 1 + Math.cos(t * 17) * 0.07);
+    if (fireR) fireR.scale.set(1 + Math.sin(t * 17) * 0.07, fr, 1 + Math.sin(t * 17) * 0.07);
 
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -283,7 +367,6 @@ async function mountPillarMascot(container) {
 export function initPillarPage(config) {
   const { nodeId, title, lead, tabs = [], contactTrack } = config;
 
-  // Render clean 1-screen stage with tabs + Mascot Guide + 01-08 switcher
   const modules = tabs.map((tab, idx) => ({
     html: `
       <div class="at-card-hero-head">
@@ -293,10 +376,11 @@ export function initPillarPage(config) {
       <div class="at-pillar-tabs" role="tablist">
         ${tabs.map((t, i) => `<button class="at-pillar-tab${i === idx ? ' is-active' : ''}" data-tab-idx="${i}">${t.label}</button>`).join('')}
       </div>
+      ${tab.banner ? `<div class="at-quote-banner" style="margin-bottom:14px;padding:13px 18px;font-size:15px;">${tab.banner}</div>` : ''}
       <div class="at-bento-grid">
         ${tab.items.map((item, j) => `
           <div class="at-bento-chip">
-            <span class="at-bento-idx">${String(j + 1).padStart(2, '0')}</span>
+            <span class="at-bento-idx">${item.tag || String(j + 1).padStart(2, '0')}</span>
             <div>
               <span class="at-bento-label">${item.title}</span>
               ${item.desc ? `<span class="at-bento-sub">${item.desc}</span>` : ''}
@@ -308,7 +392,6 @@ export function initPillarPage(config) {
       </div>`
   }));
 
-  // Render Quick-Switch 01-08 bar
   const switcher = document.getElementById('at-pillar-switcher');
   if (switcher) {
     switcher.innerHTML = PILLARS.map((p) =>
@@ -329,7 +412,6 @@ export function initPillarPage(config) {
     }
   });
 
-  // Mount 3D Mascot Guide in right stage column
   const mascotSlot = document.getElementById('at-pillar-mascot-slot');
   mountPillarMascot(mascotSlot).catch(() => {});
 }
