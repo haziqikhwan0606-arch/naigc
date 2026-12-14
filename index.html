@@ -207,49 +207,91 @@
       transform-origin: 28px 26px;
       animation: naigcRunBob 0.42s ease-in-out infinite alternate;
     }
+
     .naigc-runner-leg-f {
       transform-origin: 28px 34px;
       animation: naigcLegSwingF 0.42s ease-in-out infinite alternate;
     }
+
     .naigc-runner-leg-b {
       transform-origin: 25px 34px;
       animation: naigcLegSwingB 0.42s ease-in-out infinite alternate;
     }
+
     .naigc-runner-arm-f {
       transform-origin: 27px 25px;
       animation: naigcArmSwingF 0.42s ease-in-out infinite alternate;
     }
+
     .naigc-runner-arm-b {
       transform-origin: 28px 25px;
       animation: naigcArmSwingB 0.42s ease-in-out infinite alternate;
     }
+
     .naigc-runner-streak {
       animation: naigcStreak 0.42s linear infinite;
     }
 
     @keyframes naigcRunBob {
-      0% { transform: translateY(0px) rotate(6deg); }
-      100% { transform: translateY(-2.5px) rotate(9deg); }
+      0% {
+        transform: translateY(0px) rotate(6deg);
+      }
+
+      100% {
+        transform: translateY(-2.5px) rotate(9deg);
+      }
     }
+
     @keyframes naigcLegSwingF {
-      0% { transform: rotate(-36deg); }
-      100% { transform: rotate(34deg); }
+      0% {
+        transform: rotate(-36deg);
+      }
+
+      100% {
+        transform: rotate(34deg);
+      }
     }
+
     @keyframes naigcLegSwingB {
-      0% { transform: rotate(34deg); }
-      100% { transform: rotate(-36deg); }
+      0% {
+        transform: rotate(34deg);
+      }
+
+      100% {
+        transform: rotate(-36deg);
+      }
     }
+
     @keyframes naigcArmSwingF {
-      0% { transform: rotate(38deg); }
-      100% { transform: rotate(-34deg); }
+      0% {
+        transform: rotate(38deg);
+      }
+
+      100% {
+        transform: rotate(-34deg);
+      }
     }
+
     @keyframes naigcArmSwingB {
-      0% { transform: rotate(-34deg); }
-      100% { transform: rotate(38deg); }
+      0% {
+        transform: rotate(-34deg);
+      }
+
+      100% {
+        transform: rotate(38deg);
+      }
     }
+
     @keyframes naigcStreak {
-      0% { opacity: 0.9; transform: translateX(0px); }
-      100% { opacity: 0.15; transform: translateX(-5px); }
+      0% {
+        opacity: 0.9;
+        transform: translateX(0px);
+      }
+
+      100% {
+        opacity: 0.15;
+        transform: translateX(-5px);
+      }
     }
 
     .mq4-loader__label span {
@@ -1938,7 +1980,7 @@
     }
 
     /* ==========================================================================
-       OPTION A: FROSTED LIGHT GLASS 8-PILLAR CARDS + PORCELAIN BRAND PILL
+       OPTION B: REFINED DARK GLASS 8-PILLAR CARDS + BRAND PILL
        ========================================================================== */
     .naigc-hero-brand {
       display: inline-flex !important;
@@ -1946,11 +1988,11 @@
       gap: 12px !important;
       padding: 8px 16px 8px 14px !important;
       border-radius: 16px !important;
-      background: rgba(255, 255, 255, 0.86) !important;
+      background: rgba(6, 16, 38, 0.62) !important;
       backdrop-filter: blur(16px) !important;
       -webkit-backdrop-filter: blur(16px) !important;
-      border: 1px solid rgba(37, 99, 235, 0.2) !important;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 10px 28px rgba(2, 8, 23, 0.35) !important;
     }
 
     .naigc-hero-brand-name {
@@ -1958,9 +2000,9 @@
     }
 
     .naigc-hero-brand-coords {
-      color: #1E3A8A !important;
+      color: #E0F2FE !important;
       font-weight: 700 !important;
-      text-shadow: none !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important;
       letter-spacing: 0.11em !important;
     }
 
@@ -1973,35 +2015,35 @@
     }
 
     .naigc-holo-projection {
-      border-radius: 18px !important;
+      border-radius: 16px !important;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
     }
 
     .naigc-holo-projection:hover {
       filter: none !important;
-      box-shadow: 0 20px 44px -10px rgba(37, 99, 235, 0.28) !important;
+      box-shadow: 0 18px 42px -8px rgba(0, 217, 255, 0.32) !important;
     }
 
     .naigc-poly-border {
       clip-path: none !important;
-      border-radius: 18px !important;
-      padding: 1.5px !important;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.26)) !important;
-      box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(37, 99, 235, 0.1) !important;
+      border-radius: 16px !important;
+      padding: 1.25px !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(124, 58, 237, 0.45)) !important;
+      box-shadow: 0 14px 32px -6px rgba(2, 8, 23, 0.48) !important;
     }
 
     .naigc-holo-projection:hover .naigc-poly-border {
-      background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+      background: linear-gradient(135deg, #38BDF8, #A855F7) !important;
     }
 
     .naigc-poly-surface {
       clip-path: none !important;
-      border-radius: 16.5px !important;
-      padding: 0.92rem 1.25rem !important;
-      background: rgba(255, 255, 255, 0.88) !important;
+      border-radius: 15px !important;
+      padding: 0.88rem 1.2rem !important;
+      background: linear-gradient(135deg, rgba(8, 19, 44, 0.78), rgba(12, 26, 58, 0.72)) !important;
       backdrop-filter: blur(18px) !important;
       -webkit-backdrop-filter: blur(18px) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
       gap: 0.85rem !important;
     }
 
@@ -2010,9 +2052,9 @@
       flex-shrink: 0 !important;
       padding: 4px 8px !important;
       border-radius: 8px !important;
-      background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
-      border: none !important;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24) !important;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.85)) !important;
+      border: 1px solid rgba(147, 197, 253, 0.35) !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
       color: #ffffff !important;
     }
 
@@ -2025,11 +2067,11 @@
       width: 42px !important;
       height: 42px !important;
       min-width: 42px !important;
-      border-radius: 12px !important;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.14)) !important;
-      border: 1px solid rgba(37, 99, 235, 0.2) !important;
-      box-shadow: none !important;
-      color: #2563EB !important;
+      border-radius: 11px !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(124, 58, 237, 0.18)) !important;
+      border: 1px solid rgba(56, 189, 248, 0.32) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      color: #38BDF8 !important;
     }
 
     .naigc-icon-chamber svg {
@@ -2045,18 +2087,18 @@
     .naigc-poly-title,
     .naigc-theme-cyan .naigc-poly-title,
     .naigc-theme-gold .naigc-poly-title {
-      color: #0F172A !important;
-      -webkit-text-fill-color: #0F172A !important;
+      color: #F8FAFC !important;
+      -webkit-text-fill-color: #F8FAFC !important;
       background: none !important;
       -webkit-background-clip: initial !important;
-      text-shadow: none !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4) !important;
       font-size: clamp(0.84rem, 1.05vw, 0.98rem) !important;
       font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
+      letter-spacing: 0.04em !important;
     }
 
     .naigc-poly-desc {
-      color: #475569 !important;
+      color: #CBD5E1 !important;
       font-size: clamp(0.7rem, 0.84vw, 0.78rem) !important;
       line-height: 1.35 !important;
       white-space: normal !important;
@@ -2064,9 +2106,9 @@
     }
 
     .naigc-holo-readout {
-      color: #2563EB !important;
-      text-shadow: none !important;
-      opacity: 0.75 !important;
+      color: #38BDF8 !important;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5) !important;
+      opacity: 0.8 !important;
     }
 
     .naigc-holo-projection:hover .naigc-holo-readout {
@@ -2075,21 +2117,21 @@
     }
 
     .naigc-link-track {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.55), rgba(124, 58, 237, 0.45)) !important;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.55)) !important;
     }
 
     .naigc-link-tag {
-      background: rgba(255, 255, 255, 0.88) !important;
-      color: #2563EB !important;
-      border: 1px solid rgba(37, 99, 235, 0.25) !important;
+      background: rgba(6, 16, 38, 0.82) !important;
+      color: #7DD3FC !important;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
       border-radius: 999px !important;
       padding: 1px 6px !important;
       text-shadow: none !important;
     }
 
     .naigc-link-terminal {
-      background: #2563EB !important;
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.75) !important;
+      background: #38BDF8 !important;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9) !important;
     }
   </style>
   <script>
@@ -2223,46 +2265,51 @@
         <svg class="naigc-loader-runner" viewBox="0 0 56 52" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Speed streaks behind runner -->
           <g class="naigc-runner-streak" stroke="#00D9FF" stroke-linecap="round">
-            <line x1="3" y1="18" x2="12" y2="18" stroke-width="1.6" opacity="0.8"/>
-            <line x1="1" y1="26" x2="11" y2="26" stroke-width="1.4" opacity="0.6"/>
-            <line x1="5" y1="34" x2="13" y2="34" stroke-width="1.4" opacity="0.5"/>
+            <line x1="3" y1="18" x2="12" y2="18" stroke-width="1.6" opacity="0.8" />
+            <line x1="1" y1="26" x2="11" y2="26" stroke-width="1.4" opacity="0.6" />
+            <line x1="5" y1="34" x2="13" y2="34" stroke-width="1.4" opacity="0.5" />
           </g>
           <g class="naigc-runner-body">
             <!-- Back Arm -->
             <g class="naigc-runner-arm-b">
-              <path d="M27 25 L22 31 L25 34" stroke="#7C3AED" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="25" cy="34" r="2" fill="#F8FAFC"/>
+              <path d="M27 25 L22 31 L25 34" stroke="#7C3AED" stroke-width="3.4" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle cx="25" cy="34" r="2" fill="#F8FAFC" />
             </g>
             <!-- Back Leg -->
             <g class="naigc-runner-leg-b">
-              <path d="M25 34 L22 41 L25 45" stroke="#CBD5E1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="23" y="43.5" width="7" height="3.5" rx="1.6" fill="#7C3AED"/>
+              <path d="M25 34 L22 41 L25 45" stroke="#CBD5E1" stroke-width="3.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect x="23" y="43.5" width="7" height="3.5" rx="1.6" fill="#7C3AED" />
             </g>
             <!-- Torso -->
-            <rect x="22" y="23" width="12" height="12" rx="4.5" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.4"/>
-            <rect x="25" y="25.5" width="7.5" height="5.5" rx="2" fill="#0A64C8"/>
+            <rect x="22" y="23" width="12" height="12" rx="4.5" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.4" />
+            <rect x="25" y="25.5" width="7.5" height="5.5" rx="2" fill="#0A64C8" />
             <!-- Front Leg -->
             <g class="naigc-runner-leg-f">
-              <path d="M28 34 L31 41 L29 45" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="27" y="43.5" width="7.5" height="3.6" rx="1.7" fill="#2563EB"/>
+              <path d="M28 34 L31 41 L29 45" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect x="27" y="43.5" width="7.5" height="3.6" rx="1.7" fill="#2563EB" />
             </g>
             <!-- Head / Helmet facing RIGHT -->
             <g>
-              <rect x="19" y="5" width="21" height="18" rx="8.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+              <rect x="19" y="5" width="21" height="18" rx="8.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
               <!-- Top Purple Crest -->
-              <path d="M25 5.2 Q30 3.2 35 5.2" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M25 5.2 Q30 3.2 35 5.2" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round" />
               <!-- Side Ear Pod -->
-              <circle cx="22" cy="14" r="3.6" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.3"/>
+              <circle cx="22" cy="14" r="3.6" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.3" />
               <!-- Dark OLED Visor facing right -->
-              <rect x="26.5" y="8.2" width="12.5" height="11.6" rx="5" fill="#0A1632" stroke="#38BDF8" stroke-width="1.1"/>
+              <rect x="26.5" y="8.2" width="12.5" height="11.6" rx="5" fill="#0A1632" stroke="#38BDF8"
+                stroke-width="1.1" />
               <!-- Glowing Cyan Eye + Smile -->
-              <ellipse cx="34.5" cy="12.8" rx="1.7" ry="2.2" fill="#66F2FF"/>
-              <path d="M31.5 16.5 Q34.2 18.4 36.8 16.3" stroke="#66F2FF" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="34.5" cy="12.8" rx="1.7" ry="2.2" fill="#66F2FF" />
+              <path d="M31.5 16.5 Q34.2 18.4 36.8 16.3" stroke="#66F2FF" stroke-width="1.5" stroke-linecap="round" />
             </g>
             <!-- Front Arm -->
             <g class="naigc-runner-arm-f">
-              <path d="M28 25 L34 29 L37 26" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="37" cy="26" r="2.2" fill="#7C3AED"/>
+              <path d="M28 25 L34 29 L37 26" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle cx="37" cy="26" r="2.2" fill="#7C3AED" />
             </g>
           </g>
         </svg>
@@ -3002,7 +3049,7 @@
     }
 
     /* ==========================================================================
-       OPTION A: FROSTED LIGHT GLASS 8-PILLAR CARDS + PORCELAIN BRAND PILL
+       OPTION B: REFINED DARK GLASS 8-PILLAR CARDS + BRAND PILL
        ========================================================================== */
     .naigc-hero-brand {
       display: inline-flex !important;
@@ -3010,11 +3057,11 @@
       gap: 12px !important;
       padding: 8px 16px 8px 14px !important;
       border-radius: 16px !important;
-      background: rgba(255, 255, 255, 0.86) !important;
+      background: rgba(6, 16, 38, 0.62) !important;
       backdrop-filter: blur(16px) !important;
       -webkit-backdrop-filter: blur(16px) !important;
-      border: 1px solid rgba(37, 99, 235, 0.2) !important;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 10px 28px rgba(2, 8, 23, 0.35) !important;
     }
 
     .naigc-hero-brand-name {
@@ -3022,9 +3069,9 @@
     }
 
     .naigc-hero-brand-coords {
-      color: #1E3A8A !important;
+      color: #E0F2FE !important;
       font-weight: 700 !important;
-      text-shadow: none !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important;
       letter-spacing: 0.11em !important;
     }
 
@@ -3037,35 +3084,35 @@
     }
 
     .naigc-holo-projection {
-      border-radius: 18px !important;
+      border-radius: 16px !important;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
     }
 
     .naigc-holo-projection:hover {
       filter: none !important;
-      box-shadow: 0 20px 44px -10px rgba(37, 99, 235, 0.28) !important;
+      box-shadow: 0 18px 42px -8px rgba(0, 217, 255, 0.32) !important;
     }
 
     .naigc-poly-border {
       clip-path: none !important;
-      border-radius: 18px !important;
-      padding: 1.5px !important;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.26)) !important;
-      box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(37, 99, 235, 0.1) !important;
+      border-radius: 16px !important;
+      padding: 1.25px !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(124, 58, 237, 0.45)) !important;
+      box-shadow: 0 14px 32px -6px rgba(2, 8, 23, 0.48) !important;
     }
 
     .naigc-holo-projection:hover .naigc-poly-border {
-      background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+      background: linear-gradient(135deg, #38BDF8, #A855F7) !important;
     }
 
     .naigc-poly-surface {
       clip-path: none !important;
-      border-radius: 16.5px !important;
-      padding: 0.92rem 1.25rem !important;
-      background: rgba(255, 255, 255, 0.88) !important;
+      border-radius: 15px !important;
+      padding: 0.88rem 1.2rem !important;
+      background: linear-gradient(135deg, rgba(8, 19, 44, 0.78), rgba(12, 26, 58, 0.72)) !important;
       backdrop-filter: blur(18px) !important;
       -webkit-backdrop-filter: blur(18px) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
       gap: 0.85rem !important;
     }
 
@@ -3074,9 +3121,9 @@
       flex-shrink: 0 !important;
       padding: 4px 8px !important;
       border-radius: 8px !important;
-      background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
-      border: none !important;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24) !important;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.85)) !important;
+      border: 1px solid rgba(147, 197, 253, 0.35) !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
       color: #ffffff !important;
     }
 
@@ -3089,11 +3136,11 @@
       width: 42px !important;
       height: 42px !important;
       min-width: 42px !important;
-      border-radius: 12px !important;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.14)) !important;
-      border: 1px solid rgba(37, 99, 235, 0.2) !important;
-      box-shadow: none !important;
-      color: #2563EB !important;
+      border-radius: 11px !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(124, 58, 237, 0.18)) !important;
+      border: 1px solid rgba(56, 189, 248, 0.32) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      color: #38BDF8 !important;
     }
 
     .naigc-icon-chamber svg {
@@ -3109,18 +3156,18 @@
     .naigc-poly-title,
     .naigc-theme-cyan .naigc-poly-title,
     .naigc-theme-gold .naigc-poly-title {
-      color: #0F172A !important;
-      -webkit-text-fill-color: #0F172A !important;
+      color: #F8FAFC !important;
+      -webkit-text-fill-color: #F8FAFC !important;
       background: none !important;
       -webkit-background-clip: initial !important;
-      text-shadow: none !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4) !important;
       font-size: clamp(0.84rem, 1.05vw, 0.98rem) !important;
       font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
+      letter-spacing: 0.04em !important;
     }
 
     .naigc-poly-desc {
-      color: #475569 !important;
+      color: #CBD5E1 !important;
       font-size: clamp(0.7rem, 0.84vw, 0.78rem) !important;
       line-height: 1.35 !important;
       white-space: normal !important;
@@ -3128,9 +3175,9 @@
     }
 
     .naigc-holo-readout {
-      color: #2563EB !important;
-      text-shadow: none !important;
-      opacity: 0.75 !important;
+      color: #38BDF8 !important;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5) !important;
+      opacity: 0.8 !important;
     }
 
     .naigc-holo-projection:hover .naigc-holo-readout {
@@ -3139,21 +3186,21 @@
     }
 
     .naigc-link-track {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.55), rgba(124, 58, 237, 0.45)) !important;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.55)) !important;
     }
 
     .naigc-link-tag {
-      background: rgba(255, 255, 255, 0.88) !important;
-      color: #2563EB !important;
-      border: 1px solid rgba(37, 99, 235, 0.25) !important;
+      background: rgba(6, 16, 38, 0.82) !important;
+      color: #7DD3FC !important;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
       border-radius: 999px !important;
       padding: 1px 6px !important;
       text-shadow: none !important;
     }
 
     .naigc-link-terminal {
-      background: #2563EB !important;
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.75) !important;
+      background: #38BDF8 !important;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9) !important;
     }
   </style>
   <script>
@@ -3357,7 +3404,7 @@
     }
 
     /* ==========================================================================
-       OPTION A: FROSTED LIGHT GLASS 8-PILLAR CARDS + PORCELAIN BRAND PILL
+       OPTION B: REFINED DARK GLASS 8-PILLAR CARDS + BRAND PILL
        ========================================================================== */
     .naigc-hero-brand {
       display: inline-flex !important;
@@ -3365,11 +3412,11 @@
       gap: 12px !important;
       padding: 8px 16px 8px 14px !important;
       border-radius: 16px !important;
-      background: rgba(255, 255, 255, 0.86) !important;
+      background: rgba(6, 16, 38, 0.62) !important;
       backdrop-filter: blur(16px) !important;
       -webkit-backdrop-filter: blur(16px) !important;
-      border: 1px solid rgba(37, 99, 235, 0.2) !important;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 10px 28px rgba(2, 8, 23, 0.35) !important;
     }
 
     .naigc-hero-brand-name {
@@ -3377,9 +3424,9 @@
     }
 
     .naigc-hero-brand-coords {
-      color: #1E3A8A !important;
+      color: #E0F2FE !important;
       font-weight: 700 !important;
-      text-shadow: none !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important;
       letter-spacing: 0.11em !important;
     }
 
@@ -3392,35 +3439,35 @@
     }
 
     .naigc-holo-projection {
-      border-radius: 18px !important;
+      border-radius: 16px !important;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
     }
 
     .naigc-holo-projection:hover {
       filter: none !important;
-      box-shadow: 0 20px 44px -10px rgba(37, 99, 235, 0.28) !important;
+      box-shadow: 0 18px 42px -8px rgba(0, 217, 255, 0.32) !important;
     }
 
     .naigc-poly-border {
       clip-path: none !important;
-      border-radius: 18px !important;
-      padding: 1.5px !important;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.26)) !important;
-      box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(37, 99, 235, 0.1) !important;
+      border-radius: 16px !important;
+      padding: 1.25px !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(124, 58, 237, 0.45)) !important;
+      box-shadow: 0 14px 32px -6px rgba(2, 8, 23, 0.48) !important;
     }
 
     .naigc-holo-projection:hover .naigc-poly-border {
-      background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+      background: linear-gradient(135deg, #38BDF8, #A855F7) !important;
     }
 
     .naigc-poly-surface {
       clip-path: none !important;
-      border-radius: 16.5px !important;
-      padding: 0.92rem 1.25rem !important;
-      background: rgba(255, 255, 255, 0.88) !important;
+      border-radius: 15px !important;
+      padding: 0.88rem 1.2rem !important;
+      background: linear-gradient(135deg, rgba(8, 19, 44, 0.78), rgba(12, 26, 58, 0.72)) !important;
       backdrop-filter: blur(18px) !important;
       -webkit-backdrop-filter: blur(18px) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
       gap: 0.85rem !important;
     }
 
@@ -3429,9 +3476,9 @@
       flex-shrink: 0 !important;
       padding: 4px 8px !important;
       border-radius: 8px !important;
-      background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
-      border: none !important;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24) !important;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.85)) !important;
+      border: 1px solid rgba(147, 197, 253, 0.35) !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
       color: #ffffff !important;
     }
 
@@ -3444,11 +3491,11 @@
       width: 42px !important;
       height: 42px !important;
       min-width: 42px !important;
-      border-radius: 12px !important;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.14)) !important;
-      border: 1px solid rgba(37, 99, 235, 0.2) !important;
-      box-shadow: none !important;
-      color: #2563EB !important;
+      border-radius: 11px !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(124, 58, 237, 0.18)) !important;
+      border: 1px solid rgba(56, 189, 248, 0.32) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      color: #38BDF8 !important;
     }
 
     .naigc-icon-chamber svg {
@@ -3464,18 +3511,18 @@
     .naigc-poly-title,
     .naigc-theme-cyan .naigc-poly-title,
     .naigc-theme-gold .naigc-poly-title {
-      color: #0F172A !important;
-      -webkit-text-fill-color: #0F172A !important;
+      color: #F8FAFC !important;
+      -webkit-text-fill-color: #F8FAFC !important;
       background: none !important;
       -webkit-background-clip: initial !important;
-      text-shadow: none !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4) !important;
       font-size: clamp(0.84rem, 1.05vw, 0.98rem) !important;
       font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
+      letter-spacing: 0.04em !important;
     }
 
     .naigc-poly-desc {
-      color: #475569 !important;
+      color: #CBD5E1 !important;
       font-size: clamp(0.7rem, 0.84vw, 0.78rem) !important;
       line-height: 1.35 !important;
       white-space: normal !important;
@@ -3483,9 +3530,9 @@
     }
 
     .naigc-holo-readout {
-      color: #2563EB !important;
-      text-shadow: none !important;
-      opacity: 0.75 !important;
+      color: #38BDF8 !important;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5) !important;
+      opacity: 0.8 !important;
     }
 
     .naigc-holo-projection:hover .naigc-holo-readout {
@@ -3494,21 +3541,21 @@
     }
 
     .naigc-link-track {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.55), rgba(124, 58, 237, 0.45)) !important;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.55)) !important;
     }
 
     .naigc-link-tag {
-      background: rgba(255, 255, 255, 0.88) !important;
-      color: #2563EB !important;
-      border: 1px solid rgba(37, 99, 235, 0.25) !important;
+      background: rgba(6, 16, 38, 0.82) !important;
+      color: #7DD3FC !important;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
       border-radius: 999px !important;
       padding: 1px 6px !important;
       text-shadow: none !important;
     }
 
     .naigc-link-terminal {
-      background: #2563EB !important;
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.75) !important;
+      background: #38BDF8 !important;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9) !important;
     }
   </style>
   <script>
