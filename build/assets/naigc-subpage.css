@@ -787,19 +787,7 @@ body {
 }
 
 .at-pillar-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(37, 99, 235, 0.18);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-  align-self: center;
-  pointer-events: auto;
+  display: none !important;
 }
 
 .at-switcher-pill {

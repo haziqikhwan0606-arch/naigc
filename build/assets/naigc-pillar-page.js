@@ -668,11 +668,7 @@ export function initPillarPage(config) {
   }
 
   const switcher = document.getElementById('at-pillar-switcher');
-  if (switcher) {
-    switcher.innerHTML = PILLARS.map((p) =>
-      `<a href="./${p.slug}" class="at-switcher-pill${p.id === nodeId ? ' is-active' : ''}"><span>${p.id}</span> ${p.label}</a>`
-    ).join('');
-  }
+  if (switcher) switcher.remove();
 
   function goBack() {
     if (window.history.length > 1) {
