@@ -14,9 +14,14 @@
   --at-font-mono: 'Space Mono', monospace;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body {
+html,
+body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -106,7 +111,10 @@ html, body {
   transform: translateX(-2px);
 }
 
-.at-home-back-arrow { width: 14px; height: 14px; }
+.at-home-back-arrow {
+  width: 14px;
+  height: 14px;
+}
 
 .at-logo-group {
   display: flex;
@@ -121,7 +129,11 @@ html, body {
   gap: 8px;
 }
 
-.at-logo-img { height: 22px; width: auto; }
+.at-logo-img {
+  height: 22px;
+  width: auto;
+}
+
 .at-logo-title {
   font-family: var(--at-font-display);
   font-weight: 800;
@@ -129,6 +141,7 @@ html, body {
   letter-spacing: 0.12em;
   color: var(--at-ink);
 }
+
 .at-logo-sub {
   font-family: var(--at-font-mono);
   font-size: 10px;
@@ -247,8 +260,13 @@ html, body {
 }
 
 @keyframes atShimmerBar {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 .at-stage-card.is-switching {
@@ -267,6 +285,45 @@ html, body {
 
 .at-card-hero-head .at-card-title {
   margin-bottom: 0;
+}
+
+.at-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  font-family: var(--at-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #1E40AF;
+  text-transform: uppercase;
+}
+
+.at-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--at-cobalt), var(--at-lavender));
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55);
+  animation: atPulseDot 2.2s infinite;
+}
+
+@keyframes atPulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(37, 99, 235, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
 }
 
 .at-card-kicker {
@@ -580,9 +637,57 @@ html, body {
   .at-hub-split {
     grid-template-columns: 1fr;
   }
+
   .at-hub-map-wrap,
   .at-hub-map-iframe {
     min-height: 220px;
+  }
+}
+
+/* Split Card with Right-Side Fading Background Image */
+.at-vision-split {
+  position: relative;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+}
+
+.at-vision-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 60%;
+}
+
+.at-vision-copy .at-quote-banner {
+  margin-bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(244, 247, 251, 0.84));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.at-vision-bg-art {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  bottom: -40px;
+  width: 60%;
+  background-size: cover;
+  background-position: center right;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
+}
+
+@media (max-width: 760px) {
+  .at-vision-copy {
+    max-width: 100%;
+  }
+  .at-vision-bg-art {
+    width: 100%;
+    opacity: 0.25;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 90%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 90%);
   }
 }
 
@@ -593,7 +698,11 @@ html, body {
   gap: 14px 22px;
 }
 
-.at-bar-row { display: flex; flex-direction: column; gap: 6px; }
+.at-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
 .at-bar-meta {
   display: flex;
@@ -604,7 +713,9 @@ html, body {
   font-weight: 700;
 }
 
-.at-bar-meta strong { color: var(--at-cobalt); }
+.at-bar-meta strong {
+  color: var(--at-cobalt);
+}
 
 .at-bar-track {
   height: 9px;
@@ -660,8 +771,17 @@ html, body {
 }
 
 /* Contact Form */
-.at-form { display: grid; gap: 12px; }
-.at-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.at-form {
+  display: grid;
+  gap: 12px;
+}
+
+.at-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
 .at-field label {
   display: block;
   font-family: var(--at-font-mono);
@@ -672,7 +792,10 @@ html, body {
   color: var(--at-cobalt);
   margin-bottom: 5px;
 }
-.at-field input, .at-field select, .at-field textarea {
+
+.at-field input,
+.at-field select,
+.at-field textarea {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
@@ -683,10 +806,14 @@ html, body {
   font-size: 13px;
   outline: none;
 }
-.at-field input:focus, .at-field select:focus, .at-field textarea:focus {
+
+.at-field input:focus,
+.at-field select:focus,
+.at-field textarea:focus {
   border-color: var(--at-cobalt);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
+
 .at-submit-btn {
   padding: 11px 22px;
   border-radius: 999px;
@@ -730,7 +857,11 @@ html, body {
   letter-spacing: 0.1em;
 }
 
-.at-dial-dots { display: flex; align-items: center; gap: 8px; }
+.at-dial-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
 .at-dial-dot {
   width: 8px;
@@ -759,7 +890,8 @@ html, body {
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
-.at-dock-home-btn, .at-dock-node {
+.at-dock-home-btn,
+.at-dock-node {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -776,18 +908,32 @@ html, body {
   transition: all 0.2s ease;
 }
 
-.at-dock-home-icon { width: 13px; height: 13px; }
-.at-dock-home-btn:hover, .at-dock-node:hover {
+.at-dock-home-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.at-dock-home-btn:hover,
+.at-dock-node:hover {
   color: var(--at-cobalt);
   background: rgba(37, 99, 235, 0.08);
 }
+
 .at-dock-node.is-current {
   color: #ffffff;
   background: linear-gradient(135deg, var(--at-cobalt), var(--at-lavender));
 }
 
 @media (max-width: 860px) {
-  .at-workspace { grid-template-columns: 1fr; }
-  .at-left-console { display: none; }
-  .at-stage-card { max-height: 58vh; }
+  .at-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .at-left-console {
+    display: none;
+  }
+
+  .at-stage-card {
+    max-height: 58vh;
+  }
 }
