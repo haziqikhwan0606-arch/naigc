@@ -3241,68 +3241,94 @@
           tethers.style.opacity = '0.2';
         }
 
-        // Phase 1 (0 -> 520ms): Mascot floats/flies to the clicked pillar & raises both hands to hold it
+        // Phase 1 (0 -> 500ms): 7 other cards stay the same; mascot flies to clicked pillar & holds it with both hands
         link.style.zIndex = '45';
         link.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease';
-        link.style.transform = 'perspective(1000px) rotateY(0deg) scale(1.06)';
-        link.style.boxShadow = '0 0 40px rgba(56, 189, 248, 0.7), 0 0 22px rgba(168, 85, 247, 0.45)';
+        link.style.transform = 'perspective(1000px) rotateY(0deg) scale(1.05)';
+        link.style.boxShadow = '0 0 42px rgba(56, 189, 248, 0.72), 0 0 22px rgba(168, 85, 247, 0.45)';
 
+        if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(true);
         if (mascotCanvas) {
           mascotCanvas.style.willChange = 'transform, opacity';
           mascotCanvas.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
-          mascotCanvas.style.transform = `translate3d(${(dx * 0.56).toFixed(1)}px, ${(dy * 0.65).toFixed(1)}px, 0) scale(1.08) rotate(${isLeft ? -6 : 6}deg)`;
+          mascotCanvas.style.transform = `translate3d(${(dx * 0.66).toFixed(1)}px, ${(dy * 0.7).toFixed(1)}px, 0) scale(1.14) rotate(${isLeft ? -5 : 5}deg)`;
         }
-        setTimeout(() => {
-          if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(true);
-        }, 180);
 
-        // Phase 2 (540ms -> 1100ms): Mascot floats forward toward screen holding the card until it fills screen
+        // Phase 2 (500ms -> 1140ms): Mascot floats forward toward screen carrying the card as it expands to fill 100vw x 100vh
         setTimeout(() => {
+          const curR = link.getBoundingClientRect();
+          const morphCard = document.createElement('div');
+          morphCard.id = 'naigc-fullscreen-card-veil';
+          morphCard.style.cssText = [
+            'position:fixed',
+            `left:${curR.left.toFixed(1)}px`,
+            `top:${curR.top.toFixed(1)}px`,
+            `width:${curR.width.toFixed(1)}px`,
+            `height:${curR.height.toFixed(1)}px`,
+            'z-index:999998',
+            'border-radius:16px',
+            'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center',
+            'padding:2rem', 'text-align:center', 'pointer-events:none', 'box-sizing:border-box',
+            'background:linear-gradient(135deg, rgba(10, 18, 42, 0.92), rgba(18, 28, 58, 0.94))',
+            'border:1.5px solid rgba(56, 189, 248, 0.65)',
+            'box-shadow:0 24px 60px rgba(2, 8, 23, 0.65)',
+            'transition:left 0.62s cubic-bezier(0.22, 1, 0.36, 1), top 0.62s cubic-bezier(0.22, 1, 0.36, 1), width 0.62s cubic-bezier(0.22, 1, 0.36, 1), height 0.62s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.62s ease, background 0.45s ease 0.25s'
+          ].join(';');
+          morphCard.innerHTML = `
+            <span style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;color:#7DD3FC;margin-bottom:6px;transition:all 0.55s ease;">SYS//NODE.0${pillarNum}</span>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;letter-spacing:0.03em;margin:0 0 6px;color:#FFFFFF;white-space:nowrap;transition:all 0.55s cubic-bezier(0.22,1,0.36,1);">${nodeTitle}</h2>
+            <p style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;color:#CBD5E1;margin:0;transition:all 0.55s ease;">${nodeDesc}</p>
+          `;
+          document.body.appendChild(morphCard);
+          link.style.setProperty('opacity', '0', 'important');
+
           if (tethers) {
-            tethers.style.transition = 'opacity 0.3s ease';
+            tethers.style.transition = 'opacity 0.28s ease';
             tethers.style.opacity = '0';
           }
           allCards.forEach((c) => {
             if (c !== link) {
-              c.style.transition = 'opacity 0.38s ease';
+              c.style.transition = 'opacity 0.35s ease';
               c.style.setProperty('opacity', '0', 'important');
             }
           });
 
           if (mascotCanvas) {
-            mascotCanvas.style.transition = 'transform 0.56s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 0.32s ease 0.32s';
-            mascotCanvas.style.transform = 'translate3d(0px, 40px, 0) scale(1.85) rotate(0deg)';
+            mascotCanvas.style.transition = 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.36s';
+            mascotCanvas.style.transform = 'translate3d(0px, 50px, 0) scale(2.05) rotate(0deg)';
             mascotCanvas.style.opacity = '0';
           }
 
-          link.style.transition = 'transform 0.56s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 0.24s ease 0.34s';
-          link.style.transform = `translate3d(${(-dx).toFixed(1)}px, ${(-dy).toFixed(1)}px, 0) scale(3.4)`;
-          link.style.setProperty('opacity', '0', 'important');
+          void morphCard.offsetWidth;
+          morphCard.style.left = '0px';
+          morphCard.style.top = '0px';
+          morphCard.style.width = '100vw';
+          morphCard.style.height = '100vh';
+          morphCard.style.borderRadius = '0px';
+          const h2Init = morphCard.querySelector('h2');
+          const pInit = morphCard.querySelector('p');
+          if (h2Init) h2Init.style.fontSize = 'clamp(2rem, 4.2vw, 3.6rem)';
+          if (pInit) pInit.style.fontSize = 'clamp(1rem, 1.5vw, 1.3rem)';
+        }, 500);
 
-          // Create Phase 3 full-screen pillar text card that expands smoothly into full viewport
-          const veil = document.createElement('div');
-          veil.id = 'naigc-fullscreen-card-veil';
-          veil.style.cssText = [
-            'position:fixed', 'inset:0', 'z-index:999998',
-            'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center',
-            'padding:2rem', 'text-align:center', 'pointer-events:none',
-            'background:radial-gradient(circle at 80% 20%, rgba(124,58,237,0.12), transparent 50%), radial-gradient(circle at 20% 80%, rgba(37,99,235,0.12), transparent 50%), #F4F7FB',
-            'opacity:0', 'transition:opacity 0.34s ease 0.24s'
-          ].join(';');
-          veil.innerHTML = `
-            <span style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;letter-spacing:0.16em;color:#2563EB;margin-bottom:14px;">SYS//NODE.0${pillarNum}</span>
-            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2rem,4.5vw,3.8rem);font-weight:800;letter-spacing:0.02em;margin:0 0 12px;background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${nodeTitle}</h2>
-            <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1rem,1.6vw,1.35rem);color:#475569;margin:0;">${nodeDesc}</p>
-          `;
-          document.body.appendChild(veil);
-          void veil.offsetWidth;
-          veil.style.opacity = '1';
-        }, 540);
+        // Phase 3 (1140ms -> 1540ms): Fullscreen card text transitions smoothly into Porcelain pillar page
+        setTimeout(() => {
+          const morphCard = document.getElementById('naigc-fullscreen-card-veil');
+          if (morphCard) {
+            morphCard.style.background = 'radial-gradient(circle at 80% 20%, rgba(124,58,237,0.12), transparent 50%), radial-gradient(circle at 20% 80%, rgba(37,99,235,0.12), transparent 50%), #F4F7FB';
+            morphCard.style.border = 'none';
+            const sp = morphCard.querySelector('span');
+            const h2 = morphCard.querySelector('h2');
+            const p = morphCard.querySelector('p');
+            if (sp) sp.style.color = '#2563EB';
+            if (h2) h2.style.color = '#0F172A';
+            if (p) p.style.color = '#475569';
+          }
+        }, 1020);
 
-        // Phase 3 (1100ms -> 1480ms): Only card text is visible full-screen, then transition to pillar page
         setTimeout(() => {
           window.location.href = `${href}?from=${isLeft ? 'left' : 'right'}`;
-        }, 1480);
+        }, 1520);
       });
     })();
   </script>
