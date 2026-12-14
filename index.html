@@ -2000,6 +2000,8 @@
     }
 
     body.naigc-mascot-grabbing #mq-landing-v4 {
+      position: fixed !important;
+      inset: 0 !important;
       z-index: 46 !important;
     }
 
@@ -3143,6 +3145,7 @@
         }
         document.body.classList.remove('naigc-departing-left', 'naigc-departing-right', 'naigc-mascot-grabbing');
         if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(false);
+        if (typeof window.__setMascotFlight === 'function') window.__setMascotFlight({});
         const fsVeil = document.getElementById('naigc-fullscreen-card-veil');
         if (fsVeil) fsVeil.remove();
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
@@ -3196,6 +3199,7 @@
         }
         document.body.classList.remove('naigc-departing-left', 'naigc-departing-right', 'naigc-mascot-grabbing');
         if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(false);
+        if (typeof window.__setMascotFlight === 'function') window.__setMascotFlight({});
         const fsVeil = document.getElementById('naigc-fullscreen-card-veil');
         if (fsVeil) fsVeil.remove();
         const mcReset = document.querySelector('#mq-landing-v4 canvas');
@@ -3273,23 +3277,36 @@
           tethers.style.opacity = '0.2';
         }
 
-        // Phase 1 (0 -> 520ms): 7 other cards stay the same; mascot flies directly behind/above clicked pillar & grips both sides
+        const dyNorm = Math.max(-0.5, Math.min(0.5, dy / vh));
+        const setFlight = (cfg) => { if (typeof window.__setMascotFlight === 'function') window.__setMascotFlight(cfg); };
+        const setGrab = (on) => { if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(on); };
+
+        // Beat 1 (0 -> 220ms): 7 other cards stay the same; Mascot turns head & body to LOOK at the clicked pillar
         link.style.zIndex = '45';
-        link.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease';
+        link.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease';
         link.style.transform = 'perspective(1000px) rotateY(0deg) scale(1.04)';
         link.style.boxShadow = '0 0 42px rgba(56, 189, 248, 0.72), 0 0 22px rgba(168, 85, 247, 0.45)';
+        setFlight({ yaw: isLeft ? -0.58 : 0.58, pitch: dyNorm * 0.45, lean: 0.08, bank: 0, boost: 1.15 });
 
-        if (typeof window.__setMascotGrab === 'function') window.__setMascotGrab(true);
-        if (mascotCanvas) {
-          mascotCanvas.style.zIndex = '46';
-          mascotCanvas.style.position = 'relative';
-          mascotCanvas.style.willChange = 'transform, opacity';
-          mascotCanvas.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
-          mascotCanvas.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 18).toFixed(1)}px, 0) scale(1.06) rotate(0deg)`;
-        }
-
-        // Phase 2 (500ms -> 1140ms): Mascot floats forward toward screen carrying the card as it expands to fill 100vw x 100vh
+        // Beat 2 (220ms -> 680ms): Mascot banks & FLIES toward the clicked pillar
         setTimeout(() => {
+          setFlight({ yaw: isLeft ? -0.52 : 0.52, pitch: dyNorm * 0.28, lean: 0.24, bank: isLeft ? 0.24 : -0.24, boost: 1.65 });
+          if (mascotCanvas) {
+            mascotCanvas.style.willChange = 'transform, opacity';
+            mascotCanvas.style.transition = 'transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+            mascotCanvas.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy + 24).toFixed(1)}px, 0) scale(1.06)`;
+          }
+        }, 220);
+
+        // Beat 3 (680ms -> 1020ms): Mascot levels upright & GRABS the card with both hands
+        setTimeout(() => {
+          setFlight({ yaw: isLeft ? -0.14 : 0.14, pitch: 0, lean: 0.04, bank: 0, boost: 1.15 });
+          setGrab(true);
+        }, 680);
+
+        // Beat 4 (1020ms -> 1640ms): Mascot turns forward & FLIES toward screen holding the card as it fills 100vw x 100vh
+        setTimeout(() => {
+          setFlight({ yaw: 0, pitch: 0, lean: 0.18, bank: 0, boost: 1.75 });
           const curR = link.getBoundingClientRect();
           const morphCard = document.createElement('div');
           morphCard.id = 'naigc-fullscreen-card-veil';
@@ -3306,12 +3323,12 @@
             'background:linear-gradient(135deg, rgba(10, 18, 42, 0.92), rgba(18, 28, 58, 0.94))',
             'border:1.5px solid rgba(56, 189, 248, 0.65)',
             'box-shadow:0 24px 60px rgba(2, 8, 23, 0.65)',
-            'transition:left 0.62s cubic-bezier(0.22, 1, 0.36, 1), top 0.62s cubic-bezier(0.22, 1, 0.36, 1), width 0.62s cubic-bezier(0.22, 1, 0.36, 1), height 0.62s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.62s ease, background 0.45s ease 0.25s'
+            'transition:left 0.58s cubic-bezier(0.22, 1, 0.36, 1), top 0.58s cubic-bezier(0.22, 1, 0.36, 1), width 0.58s cubic-bezier(0.22, 1, 0.36, 1), height 0.58s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.58s ease, background 0.42s ease 0.22s'
           ].join(';');
           morphCard.innerHTML = `
-            <span style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;color:#7DD3FC;margin-bottom:6px;transition:all 0.55s ease;">SYS//NODE.0${pillarNum}</span>
-            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;letter-spacing:0.03em;margin:0 0 6px;color:#FFFFFF;white-space:nowrap;transition:all 0.55s cubic-bezier(0.22,1,0.36,1);">${nodeTitle}</h2>
-            <p style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;color:#CBD5E1;margin:0;transition:all 0.55s ease;">${nodeDesc}</p>
+            <span style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;color:#7DD3FC;margin-bottom:6px;transition:all 0.52s ease;">SYS//NODE.0${pillarNum}</span>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;letter-spacing:0.03em;margin:0 0 6px;color:#FFFFFF;white-space:nowrap;transition:all 0.52s cubic-bezier(0.22,1,0.36,1);">${nodeTitle}</h2>
+            <p style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;color:#CBD5E1;margin:0;transition:all 0.52s ease;">${nodeDesc}</p>
           `;
           document.body.appendChild(morphCard);
           link.style.setProperty('opacity', '0', 'important');
@@ -3322,14 +3339,14 @@
           }
           allCards.forEach((c) => {
             if (c !== link) {
-              c.style.transition = 'opacity 0.35s ease';
+              c.style.transition = 'opacity 0.34s ease';
               c.style.setProperty('opacity', '0', 'important');
             }
           });
 
           if (mascotCanvas) {
-            mascotCanvas.style.transition = 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.36s';
-            mascotCanvas.style.transform = 'translate3d(0px, 50px, 0) scale(2.05) rotate(0deg)';
+            mascotCanvas.style.transition = 'transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.34s';
+            mascotCanvas.style.transform = 'translate3d(0px, 50px, 0) scale(2.1)';
             mascotCanvas.style.opacity = '0';
           }
 
@@ -3343,9 +3360,9 @@
           const pInit = morphCard.querySelector('p');
           if (h2Init) h2Init.style.fontSize = 'clamp(2rem, 4.2vw, 3.6rem)';
           if (pInit) pInit.style.fontSize = 'clamp(1rem, 1.5vw, 1.3rem)';
-        }, 500);
+        }, 1020);
 
-        // Phase 3 (1140ms -> 1540ms): Fullscreen card text transitions smoothly into Porcelain pillar page
+        // Phase 3 settle (1440ms): Fullscreen shows only pillar card text in Porcelain theme -> navigate
         setTimeout(() => {
           const morphCard = document.getElementById('naigc-fullscreen-card-veil');
           if (morphCard) {
@@ -3358,11 +3375,11 @@
             if (h2) h2.style.color = '#0F172A';
             if (p) p.style.color = '#475569';
           }
-        }, 1020);
+        }, 1440);
 
         setTimeout(() => {
           window.location.href = `${href}?from=${isLeft ? 'left' : 'right'}`;
-        }, 1520);
+        }, 1820);
       });
     })();
   </script>
@@ -3376,6 +3393,8 @@
     }
 
     body.naigc-mascot-grabbing #mq-landing-v4 {
+      position: fixed !important;
+      inset: 0 !important;
       z-index: 46 !important;
     }
 
@@ -3863,6 +3882,8 @@
     }
 
     body.naigc-mascot-grabbing #mq-landing-v4 {
+      position: fixed !important;
+      inset: 0 !important;
       z-index: 46 !important;
     }
 
