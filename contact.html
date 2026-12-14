@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust163">
+  <link rel="stylesheet" href="./build/assets/naigc-subpage.css?v=bust164">
 </head>
 <body>
   <canvas id="at-canvas"></canvas>
@@ -47,7 +47,7 @@
   </div>
 
   <script type="module">
-    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust163';
+    import { initNaigc3DPage } from './build/assets/naigc-3d-page.js?v=bust164';
     initNaigc3DPage({
       modules: [
         {
@@ -79,12 +79,43 @@
         },
         {
           html: `
-            <h1 class="at-card-title">Kuala Lumpur, Malaysia</h1>
-            <div class="at-mini-grid">
-              <div class="at-mini-box"><span class="num">HUB LOCATION</span><h4>KLEH / Menara Olympia</h4><p>13,000 sqft (Conceptual) · 3°09'N 101°42'E</p></div>
-              <div class="at-mini-box"><span class="num">TRACK 01</span><h4>Industry Collaboration</h4><p>Co-development &amp; deployment</p></div>
-              <div class="at-mini-box"><span class="num">TRACK 02</span><h4>Government Engagement</h4><p>Strategic projects &amp; programmes</p></div>
-              <div class="at-mini-box"><span class="num">TRACK 03</span><h4>Ecosystem Partnership</h4><p>Tech, investors &amp; associations</p></div>
+            <div class="at-card-hero-head">
+              <h1 class="at-card-title">Kuala Lumpur, Malaysia</h1>
+              <span class="at-status-pill"><span class="at-status-dot"></span>MENARA OLYMPIA HUB</span>
+            </div>
+            <div class="at-hub-split">
+              <div class="at-hub-info">
+                <div class="at-hub-address-card">
+                  <span class="num">HUB LOCATION</span>
+                  <h3>KLEH / Menara Olympia</h3>
+                  <p class="at-hub-address-lines">No. 8, Jalan Raja Chulan<br>50200 Kuala Lumpur, Malaysia</p>
+                  <span class="at-hub-meta">13,000 sqft (Conceptual) &middot; 3&deg;09'N 101&deg;42'E</span>
+                  <a class="at-map-link-btn" href="https://maps.google.com/?q=Menara+Olympia,+No.+8,+Jalan+Raja+Chulan,+50200+Kuala+Lumpur" target="_blank" rel="noopener noreferrer">Open in Google Maps &nearr;</a>
+                </div>
+                <div class="at-hub-tracks-mini">
+                  <div class="at-bento-chip">
+                    <span class="at-bento-idx">01</span>
+                    <div><span class="at-bento-label">Industry Collaboration</span><span class="at-bento-sub">Co-development &amp; deployment</span></div>
+                  </div>
+                  <div class="at-bento-chip">
+                    <span class="at-bento-idx">02</span>
+                    <div><span class="at-bento-label">Government Engagement</span><span class="at-bento-sub">Strategic projects &amp; programmes</span></div>
+                  </div>
+                  <div class="at-bento-chip">
+                    <span class="at-bento-idx">03</span>
+                    <div><span class="at-bento-label">Ecosystem Partnership</span><span class="at-bento-sub">Tech, investors &amp; associations</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="at-hub-map-wrap">
+                <iframe
+                  class="at-hub-map-iframe"
+                  title="Menara Olympia Google Map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=Menara+Olympia,+No.+8,+Jalan+Raja+Chulan,+50200+Kuala+Lumpur&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+              </div>
             </div>`
         }
       ],
