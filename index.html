@@ -3106,7 +3106,14 @@
           portalWiper.style.visibility = 'hidden';
           portalWiper.style.transform = 'translate3d(-100vw, 0, 0)';
         }
-        document.body.classList.remove('naigc-departing-left', 'naigc-departing-right');
+        document.body.classList.remove('naigc-departing-left', 'naigc-departing-right', 'naigc-mascot-grabbing');
+        const mcReset = document.querySelector('#mq-landing-v4 canvas');
+        if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
+        const tethersReset = document.querySelector('.naigc-wings-tethers');
+        if (tethersReset) { tethersReset.style.transition = ''; tethersReset.style.opacity = ''; }
+        document.querySelectorAll('#naigc-pillars .naigc-holo-projection').forEach((c) => {
+          c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = '';
+        });
 
         var isReturning = false;
         var targetScroll = 5120;
@@ -3149,7 +3156,14 @@
           portalWiper.style.visibility = 'hidden';
           portalWiper.style.transform = 'translate3d(-100vw, 0, 0)';
         }
-        document.body.classList.remove('naigc-departing-left', 'naigc-departing-right');
+        document.body.classList.remove('naigc-departing-left', 'naigc-departing-right', 'naigc-mascot-grabbing');
+        const mcReset = document.querySelector('#mq-landing-v4 canvas');
+        if (mcReset) { mcReset.style.transition = ''; mcReset.style.transform = ''; mcReset.style.opacity = ''; }
+        const tethersReset = document.querySelector('.naigc-wings-tethers');
+        if (tethersReset) { tethersReset.style.transition = ''; tethersReset.style.opacity = ''; }
+        document.querySelectorAll('#naigc-pillars .naigc-holo-projection').forEach((c) => {
+          c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = '';
+        });
         handleReturnToStage();
       });
       if (document.readyState === 'loading') {
@@ -3167,15 +3181,16 @@
         }
       }, { passive: true });
 
-      // Delegated Click on Pillar Holograms
+      // Delegated Click on Pillar Holograms: Mascot flies to pillar -> grabs it -> zooms toward screen
+      let pillarTransitionBusy = false;
       document.addEventListener('click', (e) => {
         const link = e.target.closest('.naigc-holo-projection');
-        if (!link) return;
+        if (!link || pillarTransitionBusy) return;
         const href = link.getAttribute('href');
         if (!href) return;
         e.preventDefault();
+        pillarTransitionBusy = true;
 
-        // Save return stage info
         try {
           sessionStorage.setItem('naigc_return_to_stage', 'true');
           sessionStorage.setItem('naigc_stage_scroll', (window.scrollY || 5120).toString());
@@ -3186,18 +3201,85 @@
         const titleEl = link.querySelector('.naigc-poly-title');
         const nodeTitle = titleEl ? titleEl.innerText : `PILLAR 0${pillarNum}`;
 
-        if (portalTitle) portalTitle.innerText = `NODE.0${pillarNum} // ${nodeTitle}`;
-        if (portalWing) portalWing.innerText = isLeft ? '// ALPHA-WEST CORRIDOR [01-04] //' : '// BETA-EAST CORRIDOR [05-08] //';
+        const vw = window.innerWidth || 1440;
+        const vh = window.innerHeight || 900;
+        const r = link.getBoundingClientRect();
+        const cardCx = r.left + r.width * 0.5;
+        const cardCy = r.top + r.height * 0.5;
+        const dx = cardCx - vw * 0.5;
+        const dy = cardCy - vh * 0.5;
 
-        // Trigger ultra-smooth GPU wipe from left (1-4) or right (5-8)
-        if (portalWiper) portalWiper.className = isLeft ? 'wipe-in-left' : 'wipe-in-right';
+        const mascotCanvas = document.querySelector('#mq-landing-v4 canvas');
+        const tethers = document.querySelector('.naigc-wings-tethers');
+        const allCards = [...document.querySelectorAll('#naigc-pillars .naigc-holo-projection')];
 
-        // Subtle departure feedback on homepage cards
-        document.body.classList.add(isLeft ? 'naigc-departing-left' : 'naigc-departing-right');
+        document.body.classList.add('naigc-mascot-grabbing');
+        if (typeof window.__triggerHiWave === 'function') window.__triggerHiWave();
+
+        // Fade out tethers
+        if (tethers) {
+          tethers.style.transition = 'opacity 0.25s ease';
+          tethers.style.opacity = '0';
+        }
+
+        // Freeze all 8 cards' opacity before fading out the other 7
+        allCards.forEach((c) => {
+          c.style.animation = 'none';
+          c.style.opacity = '1';
+        });
+        void link.offsetWidth;
+
+        allCards.forEach((c) => {
+          if (c !== link) {
+            c.style.transition = 'opacity 0.26s ease, transform 0.3s ease';
+            c.style.opacity = '0';
+            c.style.transform = 'scale(0.82)';
+          }
+        });
+
+        // Beat 1 (0 -> 420ms): Mascot flies over to the clicked pillar
+        link.style.zIndex = '40';
+        link.style.setProperty('opacity', '1', 'important');
+        link.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease';
+        link.style.transform = `perspective(1000px) rotateY(0deg) scale(1.07)`;
+        link.style.boxShadow = '0 0 42px rgba(56, 189, 248, 0.72), 0 0 22px rgba(168, 85, 247, 0.45)';
+
+        if (mascotCanvas) {
+          mascotCanvas.style.willChange = 'transform, opacity';
+          mascotCanvas.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease';
+          mascotCanvas.style.transform = `translate3d(${(dx * 0.62).toFixed(1)}px, ${(dy * 0.68).toFixed(1)}px, 0) scale(1.12) rotate(${isLeft ? -7 : 7}deg)`;
+        }
+
+        // Beat 2 (430ms -> 780ms): Mascot grabs pillar & carries it toward center
+        setTimeout(() => {
+          link.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+          link.style.transform = `translate3d(${(-dx * 0.68).toFixed(1)}px, ${(-dy * 0.68).toFixed(1)}px, 0) scale(0.95)`;
+          if (mascotCanvas) {
+            mascotCanvas.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease';
+            mascotCanvas.style.transform = `translate3d(${(dx * 0.14).toFixed(1)}px, ${(dy * 0.14).toFixed(1)}px, 0) scale(1.26) rotate(0deg)`;
+          }
+        }, 430);
+
+        // Beat 3 (790ms -> 1240ms): Mascot + grabbed pillar zoom straight toward screen
+        setTimeout(() => {
+          link.style.transition = 'transform 0.44s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.36s ease';
+          link.style.transform = `translate3d(${(-dx * 0.85).toFixed(1)}px, ${(-dy * 0.85).toFixed(1)}px, 0) scale(2.2)`;
+          link.style.setProperty('opacity', '0', 'important');
+
+          if (mascotCanvas) {
+            mascotCanvas.style.transition = 'transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease';
+            mascotCanvas.style.transform = 'translate3d(0px, 0px, 0) scale(2.65)';
+            mascotCanvas.style.opacity = '0';
+          }
+
+          if (portalTitle) portalTitle.innerText = `NODE.0${pillarNum} // ${nodeTitle}`;
+          if (portalWing) portalWing.innerText = isLeft ? '// ALPHA-WEST CORRIDOR [01-04] //' : '// BETA-EAST CORRIDOR [05-08] //';
+          if (portalWiper) portalWiper.className = isLeft ? 'wipe-in-left' : 'wipe-in-right';
+        }, 790);
 
         setTimeout(() => {
           window.location.href = `${href}?from=${isLeft ? 'left' : 'right'}`;
-        }, 360);
+        }, 1240);
       });
     })();
   </script>
