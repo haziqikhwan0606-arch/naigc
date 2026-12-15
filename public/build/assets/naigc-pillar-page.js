@@ -677,12 +677,10 @@ export function initPillarPage(config) {
       </div>`
   }));
 
-  function renderModule(idx) {
+  function renderModule(idx, immediate = false) {
     if (!modules.length || !stageCard) return;
     activeIdx = (idx + modules.length) % modules.length;
-    bg?.triggerPulse();
-    stageCard.classList.add('is-switching');
-    setTimeout(() => {
+    const applyHtml = () => {
       stageCard.innerHTML = modules[activeIdx].html;
       stageCard.scrollTop = 0;
       stageCard.classList.remove('is-switching');
@@ -691,7 +689,14 @@ export function initPillarPage(config) {
           renderModule(Number(btn.getAttribute('data-tab-idx') || 0));
         });
       });
-    }, 150);
+    };
+    if (immediate) {
+      applyHtml();
+      return;
+    }
+    bg?.triggerPulse();
+    stageCard.classList.add('is-switching');
+    setTimeout(applyHtml, 150);
   }
 
   const switcher = document.getElementById('at-pillar-switcher');
@@ -730,6 +735,8 @@ export function initPillarPage(config) {
     } catch (e) { }
   }
 
+  renderModule(0, true);
+
   if (isWarpArrival && handoff) {
     document.body.classList.add('naigc-arrival-pending');
     let wipe = document.getElementById('naigc-arrival-wipe');
@@ -746,7 +753,7 @@ export function initPillarPage(config) {
         'position:fixed', 'inset:0', 'z-index:9999', 'pointer-events:none',
         'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC',
         'opacity:1',
-        'transition:opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
+        'transition:opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1)'
       ].join(';');
       wipe.innerHTML = `
         <div style="position:fixed;left:${destLeft.toFixed(1)}px;top:52%;width:${destW.toFixed(1)}px;min-height:${destH}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0);box-sizing:border-box;">
@@ -766,6 +773,8 @@ export function initPillarPage(config) {
         </div>
       `;
       document.body.appendChild(wipe);
+    } else {
+      wipe.style.transition = 'opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1)';
     }
 
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -775,7 +784,7 @@ export function initPillarPage(config) {
       setTimeout(() => {
         wipe.remove();
         document.body.classList.remove('naigc-arrival-reveal');
-      }, 380);
+      }, 500);
     }));
   }
 
@@ -785,6 +794,5 @@ export function initPillarPage(config) {
     document.body.classList.remove('naigc-arrival-pending', 'naigc-arrival-reveal');
   });
 
-  renderModule(0);
   mountPillarMascot(document.getElementById('at-pillar-mascot-slot'), { isWarpArrival }).catch(() => {});
 }

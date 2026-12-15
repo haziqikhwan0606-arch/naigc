@@ -3118,6 +3118,7 @@
       // --- ULTRA-SMOOTH HARDWARE-ACCELERATED DIRECTIONAL TRANSITION (120 FPS) ---
       // Pillars 1-4 sweep in from LEFT, Pillars 5-8 sweep in from RIGHT
       const prefetchCache = new Set();
+      let pillarAssetsPrefetched = false;
       function prefetchUrl(url) {
         if (!url || prefetchCache.has(url)) return;
         prefetchCache.add(url);
@@ -3125,6 +3126,15 @@
         link.rel = 'prefetch';
         link.href = url;
         document.head.appendChild(link);
+        if (!pillarAssetsPrefetched) {
+          pillarAssetsPrefetched = true;
+          ['build/assets/naigc-subpage.css?v=bust183', 'build/assets/naigc-pillar-page.js?v=bust183'].forEach((asset) => {
+            const al = document.createElement('link');
+            al.rel = 'prefetch';
+            al.href = asset;
+            document.head.appendChild(al);
+          });
+        }
       }
 
       // Inject Dedicated Hardware-Accelerated Spatial Transition Wiper
@@ -3376,6 +3386,7 @@
 
         const easeSnappy = (t) => t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
         const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const easeQuint = (t) => t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2;
         const easeOut = (t) => 1 - Math.pow(1 - t, 3);
         const clamp01 = (v) => Math.max(0, Math.min(1, v));
         const lerp = (a, b, t) => a + (b - a) * t;
@@ -3526,7 +3537,8 @@
 
           // --- PHASE 4: SEAMLESS CARD-UNFOLD MORPH INTO BRIGHT PILLAR WORKSPACE ---
           else {
-            const p4 = easeInOut(clamp01((ms - grabEndMs) / (zoomEndMs - grabEndMs)));
+            const rawP4 = clamp01((ms - grabEndMs) / (zoomEndMs - grabEndMs));
+            const p4 = easeQuint(rawP4);
             const isDesk = vw > 860;
             const destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
             const destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;

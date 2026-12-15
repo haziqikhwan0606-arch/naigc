@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust182">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust183">
 </head>
 <body>
   <script>
@@ -69,7 +69,7 @@
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust182';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust183';
     initPillarPage({
       nodeId: '05',
       title: 'AI Enterprise &amp; Govt',
