@@ -570,37 +570,27 @@ async function mountPillarMascot(container, opts = {}) {
     }
 
     const useArrival = isWarpArrival && !reducedMotion;
-    const dropDur = 0.44;
-    let arrivalY = 0;
+    let arrivalX = 0;
     let arrivalBoost = 1;
     let presentEnv = 0;
     if (useArrival) {
-      if (t < dropDur) {
-        const dp = t / dropDur;
-        const easeIn = dp * dp * dp;
-        arrivalY = (1 - easeIn) * 2.55;
-        arrivalBoost = 2.4 - 1.2 * dp;
-        body.scale.set(normScale * (1 - 0.06 * dp), normScale * (1 + 0.12 * (1 - dp)), normScale * (1 - 0.06 * dp));
-      } else if (t < dropDur + 0.34) {
-        const bp = (t - dropDur) / 0.34;
-        const squash = Math.sin(bp * Math.PI * 2.2) * Math.exp(-bp * 4.5);
-        arrivalY = -Math.max(0, squash) * 0.12;
-        arrivalBoost = 1.2 - 0.2 * bp;
-        body.scale.set(
-          normScale * (1 + squash * 0.14),
-          normScale * (1 - squash * 0.16),
-          normScale * (1 + squash * 0.14)
-        );
+      if (t < 0.42) {
+        const gp = t / 0.42;
+        const easeOut = 1 - Math.pow(1 - gp, 3);
+        arrivalX = (1 - easeOut) * -0.45;
+        arrivalBoost = 1.65 - 0.65 * easeOut;
+        body.scale.setScalar(normScale * (0.94 + 0.06 * easeOut));
       } else {
         body.scale.setScalar(normScale);
       }
-      if (t >= 0.32 && t <= 1.25) {
-        const pt = (t - 0.32) / 0.93;
+      if (t >= 0.25 && t <= 1.1) {
+        const pt = (t - 0.25) / 0.85;
         presentEnv = Math.sin(pt * Math.PI);
       }
     }
 
-    root.position.y = Math.sin(t * 2.1) * 0.075 + arrivalY;
+    root.position.x = arrivalX;
+    root.position.y = Math.sin(t * 2.1) * 0.075;
     root.rotation.y = -0.22 - presentEnv * 0.28 + Math.sin(t * 0.65) * 0.04 + curHeadYaw * 0.14;
 
     if (rigJoints.Chest_Joint) rigJoints.Chest_Joint.node.rotation.x = rigJoints.Chest_Joint.rx + Math.sin(t * 2.1) * 0.022;
@@ -740,35 +730,47 @@ export function initPillarPage(config) {
   if (isWarpArrival && handoff) {
     document.body.classList.add('naigc-arrival-pending');
     const vw = window.innerWidth || 1440;
+    const vh = window.innerHeight || 900;
     const isDesk = vw > 860;
-    const destW = isDesk ? Math.min(720, vw * 0.52) : Math.min(460, vw - 32);
-    const destLeft = isDesk ? Math.max(36, (vw - 1220) * 0.5 + 24) : (vw - destW) * 0.5;
+    const destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
+    const destH = Math.min(560, Math.round(vh * 0.68));
+    const destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;
     const wipe = document.createElement('div');
     wipe.id = 'naigc-arrival-wipe';
     wipe.style.cssText = [
       'position:fixed', 'inset:0', 'z-index:9999', 'pointer-events:none',
       'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC',
       'opacity:1',
-      'transition:opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1)'
+      'transition:opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
     ].join(';');
     wipe.innerHTML = `
-      <div style="position:fixed;left:${destLeft.toFixed(1)}px;top:50%;width:${destW.toFixed(1)}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0);box-sizing:border-box;">
+      <div style="position:fixed;left:${destLeft.toFixed(1)}px;top:52%;width:${destW.toFixed(1)}px;min-height:${destH}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0);box-sizing:border-box;">
         <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);margin-bottom:18px;"></div>
         <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.65rem,2.9vw,2.4rem);font-weight:800;letter-spacing:-0.01em;line-height:1.15;margin:0 0 10px;background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${handoff.title || title}</h2>
-        <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0;line-height:1.55;">${handoff.desc || lead}</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0 0 22px;line-height:1.55;">${handoff.desc || lead}</p>
+        <div style="display:flex;gap:8px;margin-bottom:18px;opacity:0.45;">
+          <span style="height:28px;width:110px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#7C3AED);"></span>
+          <span style="height:28px;width:96px;border-radius:999px;background:rgba(37,99,235,0.12);"></span>
+          <span style="height:28px;width:82px;border-radius:999px;background:rgba(37,99,235,0.12);"></span>
+        </div>
+        <div style="height:68px;border-radius:14px;background:rgba(124,58,237,0.07);margin-bottom:14px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;opacity:0.55;">
+          <div style="height:64px;border-radius:14px;background:rgba(37,99,235,0.06);"></div>
+          <div style="height:64px;border-radius:14px;background:rgba(37,99,235,0.06);"></div>
+        </div>
       </div>
     `;
     document.body.appendChild(wipe);
 
-    setTimeout(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       wipe.style.opacity = '0';
       document.body.classList.remove('naigc-arrival-pending');
       document.body.classList.add('naigc-arrival-reveal');
       setTimeout(() => {
         wipe.remove();
         document.body.classList.remove('naigc-arrival-reveal');
-      }, 420);
-    }, 90);
+      }, 380);
+    }));
   }
 
   window.addEventListener('pageshow', () => {

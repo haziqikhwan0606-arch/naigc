@@ -3397,18 +3397,28 @@
           cardBackdrop = document.createElement('div');
           cardBackdrop.id = 'naigc-card-backdrop';
           const isDesk = vw > 860;
-          const destW = isDesk ? Math.min(720, vw * 0.52) : Math.min(460, vw - 32);
-          const destLeft = isDesk ? Math.max(36, (vw - 1220) * 0.5 + 24) : (vw - destW) * 0.5;
+          const destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
+          const destH = Math.min(560, Math.round(vh * 0.68));
+          const destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;
           cardBackdrop.style.cssText = [
             'position:fixed', 'inset:0', 'z-index:49', 'pointer-events:none', 'opacity:0',
-            'display:flex', 'align-items:center', 'justify-content:flex-start',
             'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC'
           ].join(';');
           cardBackdrop.innerHTML = `
-            <div class="naigc-cb-lockup" style="position:fixed;left:${destLeft.toFixed(1)}px;top:50%;width:${destW.toFixed(1)}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0) scale(0.86);opacity:0;box-sizing:border-box;">
+            <div class="naigc-cb-lockup" style="position:fixed;left:${destLeft.toFixed(1)}px;top:52%;width:${destW.toFixed(1)}px;min-height:${destH}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0) scale(0.86);opacity:0;box-sizing:border-box;">
               <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);margin-bottom:18px;"></div>
               <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.65rem,2.9vw,2.4rem);font-weight:800;letter-spacing:-0.01em;line-height:1.15;margin:0 0 10px;background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${nodeTitle}</h2>
-              <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0;line-height:1.55;">${nodeDesc}</p>
+              <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0 0 22px;line-height:1.55;">${nodeDesc}</p>
+              <div style="display:flex;gap:8px;margin-bottom:18px;opacity:0.45;">
+                <span style="height:28px;width:110px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#7C3AED);"></span>
+                <span style="height:28px;width:96px;border-radius:999px;background:rgba(37,99,235,0.12);"></span>
+                <span style="height:28px;width:82px;border-radius:999px;background:rgba(37,99,235,0.12);"></span>
+              </div>
+              <div style="height:68px;border-radius:14px;background:rgba(124,58,237,0.07);margin-bottom:14px;"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;opacity:0.55;">
+                <div style="height:64px;border-radius:14px;background:rgba(37,99,235,0.06);"></div>
+                <div style="height:64px;border-radius:14px;background:rgba(37,99,235,0.06);"></div>
+              </div>
             </div>
           `;
           document.body.appendChild(cardBackdrop);
