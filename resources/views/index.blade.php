@@ -3396,17 +3396,19 @@
 
           cardBackdrop = document.createElement('div');
           cardBackdrop.id = 'naigc-card-backdrop';
+          const isDesk = vw > 860;
+          const destW = isDesk ? Math.min(720, vw * 0.52) : Math.min(460, vw - 32);
+          const destLeft = isDesk ? Math.max(36, (vw - 1220) * 0.5 + 24) : (vw - destW) * 0.5;
           cardBackdrop.style.cssText = [
             'position:fixed', 'inset:0', 'z-index:49', 'pointer-events:none', 'opacity:0',
-            'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center', 'text-align:center', 'padding:24px',
-            'background:radial-gradient(circle at 50% 42%, #132554 0%, #0D153A 48%, #070C20 100%)'
+            'display:flex', 'align-items:center', 'justify-content:flex-start',
+            'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC'
           ].join(';');
           cardBackdrop.innerHTML = `
-            <div class="naigc-cb-lockup" style="opacity:0;transform:scale(0.94);max-width:760px;">
-              <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(103,232,249,0.42);font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.18em;color:#67E8F9;margin-bottom:16px;box-shadow:0 0 24px rgba(56,189,248,0.28);">SYS//NODE.0${pillarNum}</div>
-              <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.1rem,4.6vw,3.8rem);font-weight:800;letter-spacing:0.03em;line-height:1.1;margin:0 0 12px;background:linear-gradient(135deg,#FFFFFF 0%,#BAE6FD 52%,#C4B5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px rgba(56,189,248,0.32));">${nodeTitle}</h2>
-              <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1rem,1.55vw,1.28rem);color:#CBD5E1;margin:0 auto 20px;letter-spacing:0.02em;">${nodeDesc}</p>
-              <div style="width:96px;height:3px;margin:0 auto;border-radius:999px;background:linear-gradient(90deg,#38BDF8,#A855F7);box-shadow:0 0 18px rgba(168,85,247,0.7);"></div>
+            <div class="naigc-cb-lockup" style="position:fixed;left:${destLeft.toFixed(1)}px;top:50%;width:${destW.toFixed(1)}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0) scale(0.86);opacity:0;box-sizing:border-box;">
+              <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);margin-bottom:18px;"></div>
+              <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.65rem,2.9vw,2.4rem);font-weight:800;letter-spacing:-0.01em;line-height:1.15;margin:0 0 10px;background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${nodeTitle}</h2>
+              <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0;line-height:1.55;">${nodeDesc}</p>
             </div>
           `;
           document.body.appendChild(cardBackdrop);
@@ -3512,48 +3514,45 @@
             flyingCard.style.transform = `translate3d(${lerp(0, -targetMX * 0.1, p3).toFixed(1)}px, ${liftY.toFixed(1)}px, 0) perspective(900px) rotateX(${tiltX.toFixed(2)}deg) scale(${pullScale.toFixed(3)})`;
           }
 
-          // --- PHASE 4: MASCOT FLIES TO CAMERA HOLDING CARD -> SYS//NODE.0X WIPE HANDOFF (1020 -> 1620ms) ---
+          // --- PHASE 4: SEAMLESS CARD-UNFOLD MORPH INTO BRIGHT PILLAR WORKSPACE ---
           else {
             const p4 = easeInOut(clamp01((ms - grabEndMs) / (zoomEndMs - grabEndMs)));
-            setFlight({ yaw: 0, pitch: 0, lean: 0.18 * (1 - p4 * 0.5), bank: 0, boost: boostZoom });
+            const isDesk = vw > 860;
+            const destCardCx = isDesk ? Math.max(36, (vw - 1220) * 0.5 + 24) + Math.min(720, vw * 0.52) * 0.5 : vw * 0.5;
+            const mascotEndX = isDesk ? vw * 0.25 : 0;
 
-            const mX = lerp(targetMX * 0.9, 0, p4);
-            const mY = lerp(targetMY + 6, 40, p4);
-            const mS = lerp(flyScale, 2.45, p4);
+            setFlight({ yaw: lerp(0, isDesk ? -0.22 : 0, p4), pitch: 0, lean: 0.14 * (1 - p4), bank: 0, boost: lerp(boostZoom, 1.05, p4) });
+
+            const mX = lerp(targetMX * 0.9, mascotEndX, p4);
+            const mY = lerp(targetMY + 6, 12, p4);
+            const mS = lerp(flyScale, isDesk ? 1.15 : 1.05, p4);
 
             if (mascotCanvas) {
               mascotCanvas.style.transform = `translate3d(${mX.toFixed(1)}px, ${mY.toFixed(1)}px, 0) scale(${mS.toFixed(3)})`;
-              if (p4 > 0.52) {
-                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.52) / 0.36)).toFixed(3);
+              if (p4 > 0.65) {
+                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.65) / 0.32)).toFixed(3);
               }
             }
 
             if (flyingCard) {
-              const targetScale = Math.min(2.6, Math.max(1.5, (vw * 0.72) / fcBaseW));
-              const cX = lerp(-targetMX * 0.1, -dx, p4);
+              const targetScale = isDesk ? 1.48 : 1.18;
+              const cX = lerp(-targetMX * 0.1, destCardCx - cardCx, p4);
               const cY = lerp(0, -dy, p4);
               const cS = lerp(0.96, targetScale, p4);
               flyingCard.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cS.toFixed(3)})`;
 
-              if (p4 > 0.58) {
-                const f = clamp01((p4 - 0.58) / 0.36);
+              if (p4 > 0.36) {
+                const f = clamp01((p4 - 0.36) / 0.56);
                 if (cardBackdrop) {
                   cardBackdrop.style.opacity = f.toFixed(3);
                   const lockup = cardBackdrop.querySelector('.naigc-cb-lockup');
                   if (lockup) {
-                    const lf = clamp01((f - 0.3) / 0.7);
+                    const lf = clamp01((f - 0.15) / 0.85);
                     lockup.style.opacity = lf.toFixed(3);
-                    lockup.style.transform = `scale(${lerp(0.94, 1, lf).toFixed(3)})`;
+                    lockup.style.transform = `translate3d(0,-50%,0) scale(${lerp(0.84, 1, lf).toFixed(3)})`;
                   }
                 }
-                const badge = flyingCard.querySelector('.naigc-fc-badge');
-                const icon = flyingCard.querySelector('.naigc-fc-icon');
-                if (badge) badge.style.opacity = (1 - f).toFixed(3);
-                if (icon) icon.style.opacity = (1 - f).toFixed(3);
-                flyingCard.style.opacity = (1 - clamp01((f - 0.3) / 0.7)).toFixed(3);
-                flyingCard.style.borderColor = `rgba(168, 85, 247, ${(0.85 * (1 - f)).toFixed(3)})`;
-                flyingCard.style.boxShadow = `0 0 42px rgba(168, 85, 247, ${(0.65 * (1 - f)).toFixed(3)})`;
-                flyingCard.style.background = `linear-gradient(135deg, rgba(16, 26, 62, ${(0.92 * (1 - f)).toFixed(3)}), rgba(32, 24, 72, ${(0.9 * (1 - f)).toFixed(3)}))`;
+                flyingCard.style.opacity = (1 - clamp01(f * 1.35)).toFixed(3);
               }
             }
 

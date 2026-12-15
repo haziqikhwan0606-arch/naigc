@@ -739,35 +739,36 @@ export function initPillarPage(config) {
 
   if (isWarpArrival && handoff) {
     document.body.classList.add('naigc-arrival-pending');
+    const vw = window.innerWidth || 1440;
+    const isDesk = vw > 860;
+    const destW = isDesk ? Math.min(720, vw * 0.52) : Math.min(460, vw - 32);
+    const destLeft = isDesk ? Math.max(36, (vw - 1220) * 0.5 + 24) : (vw - destW) * 0.5;
     const wipe = document.createElement('div');
     wipe.id = 'naigc-arrival-wipe';
     wipe.style.cssText = [
       'position:fixed', 'inset:0', 'z-index:9999', 'pointer-events:none',
-      'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center', 'text-align:center', 'padding:24px',
-      'background:radial-gradient(circle at 50% 42%, #132554 0%, #0D153A 48%, #070C20 100%)',
-      'opacity:1', 'transform:scale(1)',
-      'transition:opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+      'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC',
+      'opacity:1',
+      'transition:opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1)'
     ].join(';');
     wipe.innerHTML = `
-      <div style="max-width:760px;">
-        <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(103,232,249,0.42);font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.18em;color:#67E8F9;margin-bottom:16px;box-shadow:0 0 24px rgba(56,189,248,0.28);">SYS//NODE.${handoff.nodeId || nodeId}</div>
-        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.1rem,4.6vw,3.8rem);font-weight:800;letter-spacing:0.03em;line-height:1.1;margin:0 0 12px;background:linear-gradient(135deg,#FFFFFF 0%,#BAE6FD 52%,#C4B5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${handoff.title || title}</h2>
-        <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1rem,1.55vw,1.28rem);color:#CBD5E1;margin:0 auto 20px;letter-spacing:0.02em;">${handoff.desc || lead}</p>
-        <div style="width:96px;height:3px;margin:0 auto;border-radius:999px;background:linear-gradient(90deg,#38BDF8,#A855F7);box-shadow:0 0 18px rgba(168,85,247,0.7);"></div>
+      <div style="position:fixed;left:${destLeft.toFixed(1)}px;top:50%;width:${destW.toFixed(1)}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0);box-sizing:border-box;">
+        <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);margin-bottom:18px;"></div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.65rem,2.9vw,2.4rem);font-weight:800;letter-spacing:-0.01em;line-height:1.15;margin:0 0 10px;background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${handoff.title || title}</h2>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0;line-height:1.55;">${handoff.desc || lead}</p>
       </div>
     `;
     document.body.appendChild(wipe);
 
     setTimeout(() => {
       wipe.style.opacity = '0';
-      wipe.style.transform = 'scale(1.04)';
       document.body.classList.remove('naigc-arrival-pending');
       document.body.classList.add('naigc-arrival-reveal');
       setTimeout(() => {
         wipe.remove();
         document.body.classList.remove('naigc-arrival-reveal');
-      }, 480);
-    }, 120);
+      }, 420);
+    }, 90);
   }
 
   window.addEventListener('pageshow', () => {
