@@ -3295,7 +3295,7 @@
         selectEndMs: 280,
         flyEndMs: 900,
         grabEndMs: 1450,
-        zoomEndMs: 2400,
+        zoomEndMs: 2550,
         reducedMotionMs: 250,
         boostFly: 1.85,
         boostZoom: 2.0
@@ -3322,8 +3322,8 @@
         const titleEl = link.querySelector('.naigc-poly-title');
         const descEl = link.querySelector('.naigc-poly-desc');
         const iconEl = link.querySelector('.naigc-icon-chamber');
-        const nodeTitle = titleEl ? titleEl.innerText : `PILLAR 0${pillarNum}`;
-        const nodeDesc = descEl ? descEl.innerText : '';
+        const nodeTitle = titleEl ? titleEl.textContent.trim() : `PILLAR 0${pillarNum}`;
+        const nodeDesc = descEl ? descEl.textContent.trim() : '';
         const iconHtml = iconEl ? iconEl.innerHTML : '';
 
         const vw = window.innerWidth || 1440;
@@ -3528,7 +3528,10 @@
           else {
             const p4 = easeInOut(clamp01((ms - grabEndMs) / (zoomEndMs - grabEndMs)));
             const isDesk = vw > 860;
-            const destCardCx = isDesk ? Math.max(36, (vw - 1220) * 0.5 + 24) + Math.min(720, vw * 0.52) * 0.5 : vw * 0.5;
+            const destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
+            const destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;
+            const destCardCx = destLeft + destW * 0.5;
+            const destCardCy = vh * 0.52;
             const mascotEndX = isDesk ? vw * 0.25 : 0;
 
             setFlight({ yaw: lerp(0, isDesk ? -0.22 : 0, p4), pitch: 0, lean: 0.14 * (1 - p4), bank: 0, boost: lerp(boostZoom, 1.05, p4) });
@@ -3539,30 +3542,31 @@
 
             if (mascotCanvas) {
               mascotCanvas.style.transform = `translate3d(${mX.toFixed(1)}px, ${mY.toFixed(1)}px, 0) scale(${mS.toFixed(3)})`;
-              if (p4 > 0.65) {
-                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.65) / 0.32)).toFixed(3);
+              if (p4 > 0.45) {
+                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.45) / 0.35)).toFixed(3);
               }
             }
 
             if (flyingCard) {
-              const targetScale = isDesk ? 1.48 : 1.18;
-              const cX = lerp(-targetMX * 0.1, destCardCx - cardCx, p4);
-              const cY = lerp(0, -dy, p4);
-              const cS = lerp(0.96, targetScale, p4);
+              const morphP = clamp01(p4 / 0.78);
+              const targetScale = destW / Math.max(1, fcBaseW);
+              const cX = lerp(-targetMX * 0.1, destCardCx - cardCx, morphP);
+              const cY = lerp(0, destCardCy - cardCy, morphP);
+              const cS = lerp(0.96, targetScale, morphP);
               flyingCard.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cS.toFixed(3)})`;
 
-              if (p4 > 0.36) {
-                const f = clamp01((p4 - 0.36) / 0.56);
-                if (cardBackdrop) {
-                  cardBackdrop.style.opacity = f.toFixed(3);
-                  const lockup = cardBackdrop.querySelector('.naigc-cb-lockup');
-                  if (lockup) {
-                    const lf = clamp01((f - 0.15) / 0.85);
-                    lockup.style.opacity = lf.toFixed(3);
-                    lockup.style.transform = `translate3d(0,-50%,0) scale(${lerp(0.84, 1, lf).toFixed(3)})`;
-                  }
+              const bdP = clamp01((p4 - 0.16) / 0.56);
+              if (cardBackdrop) {
+                cardBackdrop.style.opacity = bdP.toFixed(3);
+                const lockup = cardBackdrop.querySelector('.naigc-cb-lockup');
+                if (lockup) {
+                  const lf = clamp01((p4 - 0.24) / 0.56);
+                  lockup.style.opacity = lf.toFixed(3);
+                  lockup.style.transform = `translate3d(0,-50%,0) scale(${lerp(0.86, 1, lf).toFixed(3)})`;
                 }
-                flyingCard.style.opacity = (1 - clamp01(f * 1.35)).toFixed(3);
+              }
+              if (p4 > 0.28) {
+                flyingCard.style.opacity = (1 - clamp01((p4 - 0.28) / 0.44)).toFixed(3);
               }
             }
 

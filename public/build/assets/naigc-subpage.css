@@ -224,6 +224,10 @@ body {
   pointer-events: auto;
 }
 
+.at-stage-card:empty {
+  opacity: 0;
+}
+
 .at-stage-card {
   position: relative;
   padding: clamp(26px, 3.2vw, 40px);
@@ -793,12 +797,12 @@ body {
 /* Guided Content Reveal for Mascot Arrival */
 body.naigc-arrival-pending .at-stage-card {
   opacity: 0 !important;
-  transform: translate3d(-28px, 0, 0) scale(0.985) !important;
+  transform: none !important;
 }
 body.naigc-arrival-reveal .at-stage-card {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: none;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.naigc-arrival-pending .at-bento-chip {
   opacity: 0;
