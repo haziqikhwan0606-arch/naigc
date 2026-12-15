@@ -744,9 +744,9 @@ export function initPillarPage(config) {
     wipe.style.cssText = [
       'position:fixed', 'inset:0', 'z-index:9999', 'pointer-events:none',
       'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center', 'text-align:center', 'padding:24px',
-      'background:radial-gradient(circle at 50% 44%, rgba(56,189,248,0.22), rgba(168,85,247,0.18) 38%, rgba(7,12,32,0.99) 76%)',
-      'clip-path:inset(0 0 0 0)',
-      'transition:clip-path 0.38s cubic-bezier(0.76, 0, 0.24, 1)'
+      'background:radial-gradient(circle at 50% 42%, #132554 0%, #0D153A 48%, #070C20 100%)',
+      'opacity:1', 'transform:scale(1)',
+      'transition:opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
     ].join(';');
     wipe.innerHTML = `
       <div style="max-width:760px;">
@@ -756,24 +756,18 @@ export function initPillarPage(config) {
         <div style="width:96px;height:3px;margin:0 auto;border-radius:999px;background:linear-gradient(90deg,#38BDF8,#A855F7);box-shadow:0 0 18px rgba(168,85,247,0.7);"></div>
       </div>
     `;
-    const beam = document.createElement('div');
-    beam.id = 'naigc-wipe-beam';
-    beam.style.cssText = 'position:fixed;top:0;bottom:0;left:-8px;width:14px;z-index:10000;pointer-events:none;background:linear-gradient(180deg,#38BDF8,#FFFFFF,#A855F7);box-shadow:0 0 38px 12px rgba(56,189,248,0.75);opacity:0;transition:transform 0.38s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.14s ease;';
     document.body.appendChild(wipe);
-    document.body.appendChild(beam);
 
     setTimeout(() => {
-      beam.style.opacity = '1';
-      wipe.style.clipPath = 'inset(0 0 0 100%)';
-      beam.style.transform = `translate3d(${(window.innerWidth || 1440) + 24}px, 0, 0)`;
+      wipe.style.opacity = '0';
+      wipe.style.transform = 'scale(1.04)';
       document.body.classList.remove('naigc-arrival-pending');
       document.body.classList.add('naigc-arrival-reveal');
       setTimeout(() => {
         wipe.remove();
-        beam.remove();
         document.body.classList.remove('naigc-arrival-reveal');
-      }, 420);
-    }, 150);
+      }, 480);
+    }, 120);
   }
 
   window.addEventListener('pageshow', () => {

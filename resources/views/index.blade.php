@@ -3399,7 +3399,7 @@
           cardBackdrop.style.cssText = [
             'position:fixed', 'inset:0', 'z-index:49', 'pointer-events:none', 'opacity:0',
             'display:flex', 'flex-direction:column', 'align-items:center', 'justify-content:center', 'text-align:center', 'padding:24px',
-            'background:radial-gradient(circle at 50% 44%, rgba(56,189,248,0.22), rgba(168,85,247,0.18) 38%, rgba(7,12,32,0.99) 76%)'
+            'background:radial-gradient(circle at 50% 42%, #132554 0%, #0D153A 48%, #070C20 100%)'
           ].join(';');
           cardBackdrop.innerHTML = `
             <div class="naigc-cb-lockup" style="opacity:0;transform:scale(0.94);max-width:760px;">
