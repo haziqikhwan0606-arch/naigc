@@ -1999,6 +1999,15 @@
       touch-action: none !important;
     }
 
+    body.naigc-stage-pinned .mq4-stage {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      height: 100vh !important;
+    }
+
     body.naigc-mascot-grabbing .mq4-stage {
       z-index: 46 !important;
     }
@@ -3049,10 +3058,12 @@
         if (isStage !== stageWasActive) {
           stageWasActive = isStage;
           if (isStage) {
+            document.body.classList.add('naigc-stage-pinned');
             cachedPillars.classList.add('is-stage-active');
             // Keep bright video background unobscured (no dark atmosphere overlay)
             cachedAtmo.classList.remove('is-active');
           } else {
+            document.body.classList.remove('naigc-stage-pinned');
             cachedPillars.classList.remove('is-stage-active');
             cachedAtmo.classList.remove('is-active');
           }
@@ -3577,6 +3588,15 @@
       touch-action: none !important;
     }
 
+    body.naigc-stage-pinned .mq4-stage {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      height: 100vh !important;
+    }
+
     body.naigc-mascot-grabbing .mq4-stage {
       z-index: 46 !important;
     }
@@ -4067,6 +4087,15 @@
     body {
       overscroll-behavior: none !important;
       touch-action: none !important;
+    }
+
+    body.naigc-stage-pinned .mq4-stage {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      height: 100vh !important;
     }
 
     body.naigc-mascot-grabbing .mq4-stage {
