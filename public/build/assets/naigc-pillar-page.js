@@ -753,28 +753,16 @@ export function initPillarPage(config) {
         'position:fixed', 'inset:0', 'z-index:9999', 'pointer-events:none',
         'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC',
         'opacity:1',
-        'transition:opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1)'
+        'transition:opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1)'
       ].join(';');
       wipe.innerHTML = `
         <div style="position:fixed;left:${destLeft.toFixed(1)}px;top:52%;width:${destW.toFixed(1)}px;min-height:${destH}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0);box-sizing:border-box;">
-          <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);margin-bottom:18px;"></div>
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.65rem,2.9vw,2.4rem);font-weight:800;letter-spacing:-0.01em;line-height:1.15;margin:0 0 10px;background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${handoff.title || title}</h2>
-          <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#475569;margin:0 0 22px;line-height:1.55;">${handoff.desc || lead}</p>
-          <div style="display:flex;gap:8px;margin-bottom:18px;opacity:0.45;">
-            <span style="height:28px;width:110px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#7C3AED);"></span>
-            <span style="height:28px;width:96px;border-radius:999px;background:rgba(37,99,235,0.12);"></span>
-            <span style="height:28px;width:82px;border-radius:999px;background:rgba(37,99,235,0.12);"></span>
-          </div>
-          <div style="height:68px;border-radius:14px;background:rgba(124,58,237,0.07);margin-bottom:14px;"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;opacity:0.55;">
-            <div style="height:64px;border-radius:14px;background:rgba(37,99,235,0.06);"></div>
-            <div style="height:64px;border-radius:14px;background:rgba(37,99,235,0.06);"></div>
-          </div>
+          <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);"></div>
         </div>
       `;
       document.body.appendChild(wipe);
     } else {
-      wipe.style.transition = 'opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1)';
+      wipe.style.transition = 'opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1)';
     }
 
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -784,7 +772,7 @@ export function initPillarPage(config) {
       setTimeout(() => {
         wipe.remove();
         document.body.classList.remove('naigc-arrival-reveal');
-      }, 500);
+      }, 560);
     }));
   }
 
