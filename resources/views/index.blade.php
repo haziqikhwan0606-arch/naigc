@@ -3128,7 +3128,7 @@
         document.head.appendChild(link);
         if (!pillarAssetsPrefetched) {
           pillarAssetsPrefetched = true;
-          ['build/assets/naigc-subpage.css?v=bust184', 'build/assets/naigc-pillar-page.js?v=bust184'].forEach((asset) => {
+          ['build/assets/naigc-subpage.css?v=bust247', 'build/assets/naigc-pillar-page.js?v=bust247'].forEach((asset) => {
             const al = document.createElement('link');
             al.rel = 'prefetch';
             al.href = asset;
@@ -3174,6 +3174,7 @@
         if (typeof window.__setMascotEyeExpr === 'function') window.__setMascotEyeExpr('idle');
         const fsVeil = document.getElementById('naigc-flying-card') || document.getElementById('naigc-fullscreen-card-veil');
         if (fsVeil) fsVeil.remove();
+        document.getElementById('naigc-zoom-symbol')?.remove();
         const fsBd = document.getElementById('naigc-card-backdrop') || document.getElementById('naigc-warp-bridge');
         if (fsBd) fsBd.remove();
         const fsBd2 = document.getElementById('naigc-warp-bridge');
@@ -3261,6 +3262,7 @@
         if (typeof window.__setMascotEyeExpr === 'function') window.__setMascotEyeExpr('idle');
         const fsVeil = document.getElementById('naigc-flying-card') || document.getElementById('naigc-fullscreen-card-veil');
         if (fsVeil) fsVeil.remove();
+        document.getElementById('naigc-zoom-symbol')?.remove();
         const fsBd = document.getElementById('naigc-card-backdrop') || document.getElementById('naigc-warp-bridge');
         if (fsBd) fsBd.remove();
         const fsBd2 = document.getElementById('naigc-warp-bridge');
@@ -3300,15 +3302,17 @@
         }
       }, { passive: true });
 
-      // Centralized Transition Choreography Config (Mascot Behind Card + Two-Handed Grab + Warp Handoff)
+      // Centralized Transition Choreography Config (Look -> Fly -> Grab -> Face Camera -> Seamless Symbol Handoff)
       const NAIGC_TRANSITION_CFG = {
-        selectEndMs: 280,
-        flyEndMs: 900,
-        grabEndMs: 1450,
-        zoomEndMs: 2550,
+        lookEndMs: 280,
+        flyEndMs: 760,
+        grabEndMs: 1140,
+        centerEndMs: 1520,
+        approachEndMs: 2260,
+        zoomEndMs: 2280,
         reducedMotionMs: 250,
         boostFly: 1.85,
-        boostZoom: 2.0
+        boostZoom: 2.05
       };
 
       // Unified 60fps Mascot-Behind-Card Grab + Camera Fly + Warp Handoff Transition
@@ -3338,6 +3342,12 @@
 
         const vw = window.innerWidth || 1440;
         const vh = window.innerHeight || 900;
+
+        // Mobile: skip mascot-grabbing card animation and go straight to pillar page
+        if (vw < 768) {
+          window.location.href = `${href}?from=${isLeft ? 'left' : 'right'}`;
+          return;
+        }
         const r = link.getBoundingClientRect();
         const cardCx = r.left + r.width * 0.5;
         const cardCy = r.top + r.height * 0.5;
@@ -3407,63 +3417,63 @@
 
           cardBackdrop = document.createElement('div');
           cardBackdrop.id = 'naigc-card-backdrop';
-          const isDesk = vw > 860;
-          const destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
-          const destH = Math.min(560, Math.round(vh * 0.68));
-          const destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;
           cardBackdrop.style.cssText = [
-            'position:fixed', 'inset:0', 'z-index:9990', 'pointer-events:none', 'opacity:0',
-            'background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC'
+            'position:fixed', 'inset:0', 'z-index:49', 'pointer-events:none', 'opacity:0', 'will-change:opacity',
+            'background:radial-gradient(circle at 50% 50%, #1b3164 0%, #162252 55%, #0D153A 100%)'
           ].join(';');
           cardBackdrop.innerHTML = `
-            <div class="naigc-cb-lockup" style="position:fixed;left:${destLeft.toFixed(1)}px;top:52%;width:${destW.toFixed(1)}px;min-height:${destH}px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0) scale(0.94);opacity:0;box-sizing:border-box;">
-              <div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);"></div>
-            </div>
+            <div id="naigc-cb-hq-sym" style="position:fixed;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:130px;background:linear-gradient(135deg,rgba(27,49,100,0.94),rgba(40,35,93,0.94));border:15px solid rgba(125,211,252,0.45);box-shadow:0 0 160px rgba(56,189,248,0.22);display:flex;align-items:center;justify-content:center;color:#67E8F9;box-sizing:border-box;opacity:0;">${iconHtml}</div>
           `;
+          const cbSvg = cardBackdrop.querySelector('svg');
+          if (cbSvg) { cbSvg.style.width = '240px'; cbSvg.style.height = '240px'; cbSvg.setAttribute('shape-rendering', 'geometricPrecision'); }
           document.body.appendChild(cardBackdrop);
 
-          // Flying card at z-index: 9995 so mascot (.mq4-stage z-index: 46) stays strictly BEHIND the card
-          flyingCard = document.createElement('div');
+          // Clone the exact clicked pillar card at z-index: 50 so appearance never changes on click
+          flyingCard = link.cloneNode(true);
           flyingCard.id = 'naigc-flying-card';
-          flyingCard.style.cssText = [
-            'position:fixed',
-            `left:${curR.left.toFixed(1)}px`,
-            `top:${curR.top.toFixed(1)}px`,
-            `width:${curR.width.toFixed(1)}px`,
-            `height:${curR.height.toFixed(1)}px`,
-            'z-index:9995',
-            'border-radius:16px',
-            'padding:1.05rem 1.25rem',
-            'display:flex', 'align-items:center', 'gap:0.95rem',
-            'box-sizing:border-box', 'pointer-events:none',
-            'background:linear-gradient(135deg, rgba(16, 26, 62, 0.92), rgba(32, 24, 72, 0.9))',
-            'border:1.5px solid rgba(168, 85, 247, 0.85)',
-            'box-shadow:0 0 42px rgba(168, 85, 247, 0.65), 0 0 24px rgba(56, 189, 248, 0.45)',
-            'transform-origin:center center'
-          ].join(';');
-          flyingCard.innerHTML = `
-            <span class="naigc-fc-badge" style="position:absolute;top:9px;${isLeft ? 'left:14px' : 'right:14px'};font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:#C4B5FD;">0${pillarNum}</span>
-            <div class="naigc-fc-icon" style="width:44px;height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(168,85,247,0.22));border:1px solid rgba(125,211,252,0.45);color:#67E8F9;">${iconHtml}</div>
-            <div class="naigc-fc-text" style="min-width:0;flex:1;text-align:left;">
-              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(0.84rem,1vw,0.96rem);font-weight:800;color:#FFFFFF;letter-spacing:0.04em;">${nodeTitle}</div>
-              <div style="font-family:'Space Grotesk',sans-serif;font-size:0.78rem;color:#CBD5E1;margin-top:2px;">${nodeDesc}</div>
-            </div>
-          `;
+          flyingCard.removeAttribute('href');
+          flyingCard.style.setProperty('position', 'fixed', 'important');
+          flyingCard.style.setProperty('left', `${curR.left.toFixed(1)}px`, 'important');
+          flyingCard.style.setProperty('top', `${curR.top.toFixed(1)}px`, 'important');
+          flyingCard.style.setProperty('width', `${curR.width.toFixed(1)}px`, 'important');
+          flyingCard.style.setProperty('height', `${curR.height.toFixed(1)}px`, 'important');
+          flyingCard.style.setProperty('margin', '0', 'important');
+          flyingCard.style.setProperty('z-index', '50', 'important');
+          flyingCard.style.setProperty('pointer-events', 'none', 'important');
+          flyingCard.style.setProperty('transform-origin', 'center center', 'important');
+          flyingCard.style.setProperty('transition', 'none', 'important');
+          flyingCard.style.setProperty('animation', 'none', 'important');
+          flyingCard.style.setProperty('will-change', 'transform, opacity', 'important');
+          flyingCard.style.setProperty('opacity', '1', 'important');
+          const fcSurface = flyingCard.querySelector('.naigc-poly-surface');
+          if (fcSurface) {
+            fcSurface.style.setProperty('backdrop-filter', 'none', 'important');
+            fcSurface.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+          }
+          flyingCard.style.transform = 'scale(1)';
           document.body.appendChild(flyingCard);
           link.style.setProperty('opacity', '0', 'important');
         };
 
+        let zoomSymbol = null;
+        let symStartCx = cardCx;
+        let symStartCy = cardCy;
+        let symStartScale = 1;
+        let iconOffX = 0;
+        let iconOffY = 0;
+        let iconOffReady = false;
+
         const t0 = performance.now();
-        const { selectEndMs, flyEndMs, grabEndMs, zoomEndMs, boostFly, boostZoom } = NAIGC_TRANSITION_CFG;
+        const { lookEndMs, flyEndMs, grabEndMs, centerEndMs, approachEndMs, zoomEndMs, boostFly, boostZoom } = NAIGC_TRANSITION_CFG;
 
         const step = (now) => {
           const ms = now - t0;
 
-          // --- PHASE 1: PILLAR SELECTION & ANTICIPATION (0 -> 220ms) ---
-          if (ms < selectEndMs) {
-            const p1 = easeOut(clamp01(ms / selectEndMs));
+          // --- PHASE 1: MASCOT LOOKS AT CARD (0 -> 320ms) ---
+          if (ms < lookEndMs) {
+            const p1 = easeOut(clamp01(ms / lookEndMs));
             if (eyeState !== 'excited') { eyeState = 'excited'; setEye('excited'); }
-            setFlight({ yaw: (isLeft ? -0.52 : 0.52) * p1, pitch: dyNorm * 0.42 * p1, lean: 0.08 * p1, bank: 0, boost: 1.35 });
+            setFlight({ yaw: (isLeft ? -0.58 : 0.58) * p1, pitch: dyNorm * 0.45 * p1, lean: 0.08 * p1, bank: 0, boost: 1.3 });
             link.style.zIndex = '45';
             link.style.transform = `perspective(1000px) rotateY(${lerp(isLeft ? 14 : -14, 0, p1).toFixed(2)}deg) scale(${lerp(1, 1.06, p1).toFixed(3)})`;
             link.style.boxShadow = `0 0 ${Math.round(42 * p1)}px rgba(168, 85, 247, ${(0.85 * p1).toFixed(2)}), 0 0 ${Math.round(24 * p1)}px rgba(56, 189, 248, ${(0.75 * p1).toFixed(2)})`;
@@ -3474,11 +3484,11 @@
             });
           }
 
-          // --- PHASE 2: MASCOT FLIES BEHIND CARD (220 -> 680ms) ---
+          // --- PHASE 2: MASCOT FLIES TO CARD (320 -> 840ms) ---
           else if (ms < flyEndMs) {
             ensureFlyingCard();
             if (eyeState !== 'focus') { eyeState = 'focus'; setEye('focus'); }
-            const p2 = easeSnappy(clamp01((ms - selectEndMs) / (flyEndMs - selectEndMs)));
+            const p2 = easeSnappy(clamp01((ms - lookEndMs) / (flyEndMs - lookEndMs)));
             const curX = lerp(0, targetMX, p2);
             const curY = lerp(0, targetMY, p2);
             const curS = lerp(1, flyScale, p2);
@@ -3486,13 +3496,13 @@
             const leanAmt = Math.sin(p2 * Math.PI) * 0.28 + 0.06;
 
             setFlight({
-              yaw: lerp(isLeft ? -0.52 : 0.52, isLeft ? -0.16 : 0.16, p2),
-              pitch: lerp(dyNorm * 0.42, 0, p2),
+              yaw: lerp(isLeft ? -0.58 : 0.58, isLeft ? -0.18 : 0.18, p2),
+              pitch: lerp(dyNorm * 0.45, 0, p2),
               lean: leanAmt,
               bank: bankAmt,
               boost: boostFly
             });
-            if (p2 > 0.45 && !grabStarted) {
+            if (p2 > 0.48 && !grabStarted) {
               grabStarted = true;
               setGrab(true);
             }
@@ -3506,7 +3516,7 @@
             if (tethers) tethers.style.opacity = lerp(1, 0, p2).toFixed(3);
           }
 
-          // --- PHASE 3: MASCOT HOLDS CARD WITH BOTH HANDS (680 -> 1020ms) ---
+          // --- PHASE 3: MASCOT HOLDS CARD WITH BOTH HANDS (840 -> 1260ms) ---
           else if (ms < grabEndMs) {
             ensureFlyingCard();
             if (tethers) tethers.style.opacity = '0';
@@ -3515,7 +3525,7 @@
             const liftY = -12 * Math.sin(p3 * Math.PI);
             const tiltX = 8 * Math.sin(p3 * Math.PI);
             const pullScale = lerp(1.04, 0.96, p3);
-            setFlight({ yaw: lerp(isLeft ? -0.16 : 0.16, 0, p3), pitch: 0, lean: 0.05, bank: 0, boost: 1.35 });
+            setFlight({ yaw: lerp(isLeft ? -0.18 : 0.18, isLeft ? -0.1 : 0.1, p3), pitch: 0, lean: 0.05, bank: 0, boost: 1.35 });
 
             if (mascotCanvas) {
               mascotCanvas.style.transform = `translate3d(${lerp(targetMX, targetMX * 0.9, p3).toFixed(1)}px, ${lerp(targetMY, targetMY + 6, p3).toFixed(1)}px, 0) scale(${flyScale.toFixed(3)})`;
@@ -3523,50 +3533,76 @@
             flyingCard.style.transform = `translate3d(${lerp(0, -targetMX * 0.1, p3).toFixed(1)}px, ${liftY.toFixed(1)}px, 0) perspective(900px) rotateX(${tiltX.toFixed(2)}deg) scale(${pullScale.toFixed(3)})`;
           }
 
-          // --- PHASE 4: SEAMLESS CARD-UNFOLD MORPH INTO BRIGHT PILLAR WORKSPACE ---
-          else {
-            const rawP4 = clamp01((ms - grabEndMs) / (zoomEndMs - grabEndMs));
-            const p4 = easeQuint(rawP4);
-            const isDesk = vw > 860;
-            const destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
-            const destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;
-            const destCardCx = destLeft + destW * 0.5;
-            const destCardCy = vh * 0.52;
-            const mascotEndX = isDesk ? vw * 0.25 : 0;
+          // --- PHASE 4: MASCOT TURNS TO FACE CENTER CAMERA WHILE HOLDING CARD (1260 -> 1680ms) ---
+          else if (ms < centerEndMs) {
+            ensureFlyingCard();
+            setGrab(true);
+            if (eyeState !== 'excited') { eyeState = 'excited'; setEye('excited'); }
+            const p4 = easeInOut(clamp01((ms - grabEndMs) / (centerEndMs - grabEndMs)));
+            setFlight({ yaw: lerp(isLeft ? -0.1 : 0.1, 0, p4), pitch: 0, lean: lerp(0.05, 0.08, p4), bank: 0, boost: 1.45 });
 
-            setFlight({ yaw: lerp(0, isDesk ? -0.22 : 0, p4), pitch: 0, lean: 0.14 * (1 - p4), bank: 0, boost: lerp(boostZoom, 1.05, p4) });
-
-            const mX = lerp(targetMX * 0.9, mascotEndX, p4);
-            const mY = lerp(targetMY + 6, 12, p4);
-            const mS = lerp(flyScale, isDesk ? 1.15 : 1.05, p4);
-
+            const mX = lerp(targetMX * 0.9, 0, p4);
+            const mY = lerp(targetMY + 6, 16, p4);
+            const mS = lerp(flyScale, flyScale * 1.12, p4);
             if (mascotCanvas) {
               mascotCanvas.style.transform = `translate3d(${mX.toFixed(1)}px, ${mY.toFixed(1)}px, 0) scale(${mS.toFixed(3)})`;
-              if (p4 > 0.45) {
-                mascotCanvas.style.opacity = lerp(1, 0, clamp01((p4 - 0.45) / 0.35)).toFixed(3);
+            }
+
+            const cX = lerp(-targetMX * 0.1, -dx, p4);
+            const cY = lerp(0, -dy, p4);
+            const cS = lerp(0.96, 1.14, p4);
+            flyingCard.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cS.toFixed(3)})`;
+          }
+
+          // --- PHASE 5: MASCOT + CARD FLY TOGETHER TOWARD CAMERA, SYMBOL FILLS SCREEN & HOLDS (1680 -> 2640ms) ---
+          else {
+            const p5 = clamp01((ms - centerEndMs) / (approachEndMs - centerEndMs));
+            setFlight({ yaw: 0, pitch: 0, lean: lerp(0.08, 0.22, p5), bank: 0, boost: boostZoom });
+
+            if (!iconOffReady && flyingCard) {
+              iconOffReady = true;
+              const fcIcon = flyingCard.querySelector('.naigc-icon-chamber');
+              if (fcIcon) {
+                const cr = flyingCard.getBoundingClientRect();
+                const ir = fcIcon.getBoundingClientRect();
+                iconOffX = ((ir.left + ir.width * 0.5) - (cr.left + cr.width * 0.5)) / 1.14;
+                iconOffY = ((ir.top + ir.height * 0.5) - (cr.top + cr.height * 0.5)) / 1.14;
               }
             }
 
-            if (flyingCard) {
-              const morphP = clamp01(p4 / 0.78);
-              const targetScale = destW / Math.max(1, fcBaseW);
-              const cX = lerp(-targetMX * 0.1, destCardCx - cardCx, morphP);
-              const cY = lerp(0, destCardCy - cardCy, morphP);
-              const cS = lerp(0.96, targetScale, morphP);
-              flyingCard.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cS.toFixed(3)})`;
+            // Smooth optical perspective approach (no sudden end-of-curve whip)
+            const p5Ease = easeInOut(p5);
+            const perspScale = Math.exp(lerp(0, Math.log(9.58), p5Ease));
+            const cS = 1.14 * perspScale;
+            const centerAlign = easeInOut(clamp01(p5 / 0.72));
+            const symShiftX = -iconOffX * cS * centerAlign;
+            const symShiftY = -iconOffY * cS * centerAlign;
 
-              const bdP = clamp01((p4 - 0.16) / 0.56);
-              if (cardBackdrop) {
-                cardBackdrop.style.opacity = bdP.toFixed(3);
-                const lockup = cardBackdrop.querySelector('.naigc-cb-lockup');
-                if (lockup) {
-                  const lf = clamp01((p4 - 0.18) / 0.54);
-                  lockup.style.opacity = lf.toFixed(3);
-                  lockup.style.transform = `translate3d(0,-50%,0) scale(${lerp(0.94, 1, lf).toFixed(3)})`;
-                }
-              }
-              if (p4 > 0.28) {
-                flyingCard.style.opacity = (1 - clamp01((p4 - 0.28) / 0.44)).toFixed(3);
+            const mY = lerp(16, 48, p5Ease) + symShiftY;
+            const mS = flyScale * 1.12 * perspScale;
+
+            if (mascotCanvas) {
+              const mScaleCapped = Math.min(mS, 5.2);
+              mascotCanvas.style.transform = `translate3d(${symShiftX.toFixed(1)}px, ${mY.toFixed(1)}px, 0) scale(${mScaleCapped.toFixed(3)})`;
+              mascotCanvas.style.opacity = p5 > 0.45 ? lerp(1, 0, clamp01((p5 - 0.45) / 0.25)).toFixed(3) : '1';
+            }
+
+            if (flyingCard) {
+              flyingCard.style.transform = `translate3d(${(-dx + symShiftX).toFixed(1)}px, ${(-dy + symShiftY).toFixed(1)}px, 0) scale(${cS.toFixed(3)})`;
+              flyingCard.style.opacity = p5 > 0.56 ? (1 - clamp01((p5 - 0.56) / 0.22)).toFixed(3) : '1';
+              const cardFade = p5 > 0.42 ? 1 - clamp01((p5 - 0.42) / 0.26) : 1;
+              const fcBadge = flyingCard.querySelector('.naigc-badge-capsule');
+              const fcText = flyingCard.querySelector('.naigc-poly-content');
+              if (fcBadge) fcBadge.style.opacity = cardFade.toFixed(3);
+              if (fcText) fcText.style.opacity = cardFade.toFixed(3);
+            }
+
+            if (cardBackdrop) {
+              const bdP = clamp01((p5 - 0.45) / 0.36);
+              cardBackdrop.style.opacity = bdP.toFixed(3);
+              const hqSym = cardBackdrop.querySelector('#naigc-cb-hq-sym');
+              if (hqSym) {
+                hqSym.style.opacity = p5 > 0.7 ? clamp01((p5 - 0.7) / 0.22).toFixed(3) : '0';
               }
             }
 
@@ -3577,6 +3613,7 @@
                   nodeId: '0' + pillarNum,
                   title: nodeTitle,
                   desc: nodeDesc,
+                  iconHtml,
                   ts: Date.now()
                 }));
               } catch (err) { }

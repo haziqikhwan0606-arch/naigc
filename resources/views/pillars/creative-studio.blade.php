@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust184">
+  <link rel="stylesheet" href="../build/assets/naigc-subpage.css?v=bust247">
 </head>
 <body>
   <script>
@@ -22,19 +22,21 @@
         sessionStorage.removeItem('naigc_warp_handoff');
         window.__naigcEarlyHandoff = parsed;
         document.body.classList.add('naigc-arrival-pending');
-        var vw = window.innerWidth || 1440, vh = window.innerHeight || 900, isDesk = vw > 860;
-        var destW = isDesk ? Math.min(716, (Math.min(1220, vw - 48) - 36) * 0.625) : Math.min(460, vw - 32);
-        var destH = Math.min(560, Math.round(vh * 0.68));
-        var destLeft = isDesk ? Math.max(24, (vw - Math.min(1220, vw - 48)) * 0.5) : (vw - destW) * 0.5;
         var w = document.createElement('div');
         w.id = 'naigc-arrival-wipe';
-        w.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(circle at 78% 24%, rgba(168,85,247,0.16), transparent 48%), radial-gradient(circle at 18% 82%, rgba(56,189,248,0.16), transparent 52%), #F0F5FC;opacity:1;transition:opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
-        w.innerHTML = '<div style="position:fixed;left:' + destLeft.toFixed(1) + 'px;top:52%;width:' + destW.toFixed(1) + 'px;min-height:' + destH + 'px;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,0.92);border:1px solid rgba(37,99,235,0.22);box-shadow:0 32px 80px -18px rgba(37,99,235,0.16),0 14px 36px -8px rgba(15,23,42,0.07);transform:translate3d(0,-50%,0);box-sizing:border-box;"><div style="height:3px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2563EB,#7C3AED);"></div></div>';
+        w.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(circle at 50% 50%, #1b3164 0%, #162252 55%, #0D153A 100%);opacity:1';
+        var sym = document.createElement('div');
+        sym.id = 'naigc-arrival-symbol';
+        sym.style.cssText = 'position:fixed;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:130px;background:linear-gradient(135deg,rgba(27,49,100,0.94),rgba(40,35,93,0.94));border:15px solid rgba(125,211,252,0.45);box-shadow:0 0 160px rgba(56,189,248,0.22);display:flex;align-items:center;justify-content:center;color:#67E8F9;box-sizing:border-box;transform:translate3d(0,0,0) scale(1);opacity:1';
+        sym.innerHTML = parsed.iconHtml || '';
+        var svg = sym.querySelector('svg');
+        if (svg) { svg.style.width = '240px'; svg.style.height = '240px'; svg.setAttribute('shape-rendering', 'geometricPrecision'); }
+        w.appendChild(sym);
         document.body.appendChild(w);
       } catch (e) {}
     })();
   </script>
-  <canvas id="at-canvas"></canvas>
+<canvas id="at-canvas"></canvas>
   <div class="at-vignette"></div>
 
   <div class="at-hud-layer">
@@ -69,7 +71,7 @@
   </div>
 
   <script type="module">
-    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust184';
+    import { initPillarPage } from '../build/assets/naigc-pillar-page.js?v=bust247';
     initPillarPage({
       nodeId: '02',
       title: 'AI Creative Studio',
